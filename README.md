@@ -1,52 +1,58 @@
-# Everwild — A Voxel World
+# Everwild — refined edition
 
-A single-player Minecraft-inspired sandbox built for this Astra presentation. It runs entirely in a modern browser with WebGL, and its assets are included locally.
+A playable single-player voxel sandbox with Survival and Creative modes, a classic pixel interface, and locally bundled assets.
 
-## Play locally
+## Play
 
-Install Node.js if needed, then double-click `Start-Everwild.cmd` on Windows. On any platform, run `node serve.mjs` in this folder and open http://127.0.0.1:4174. Keep the terminal open while playing. Opening `index.html` directly from the filesystem will not load ES modules.
+Online: https://everwild-voxel-jluke.jenwin2.chatgpt.site — sign in with the account that owns this private game.
 
-## Your first day
+For local play, extract the game archive, install Node.js if needed, and double-click `Start-Everwild.cmd` on Windows. On other platforms run `node serve.mjs` in the extracted Everwild folder, then open http://127.0.0.1:4174. Keep the server running. ES modules require a local web server; opening `index.html` directly is insufficient.
 
-Choose **Survival** to start with empty pockets. Gather a log, turn it into planks, make sticks and a crafting table, then place the table and right-click it for tool recipes. The nearby cottage chest contains a few supplies. Mine coal for torches and stone for stronger tools; smelt ore in a furnace. Harvest wheat for bread. Find shelter before nightfall.
-
-Choose **Creative** for an unlimited catalog, flight, and time/weather controls. **World tour** on the title screen starts a cinematic orbit. You can enter a number or word in Settings to generate a different world.
+## Controls
 
 | Control | Action |
 |---|---|
 | WASD / mouse | Move / look |
-| Space | Jump, swim up; double-tap to toggle creative flight |
-| Ctrl / Shift | Sprint / sneak; Shift descends in flight |
-| Hold left mouse | Mine / attack |
-| Right mouse | Place / use / eat |
-| 1–9 / mouse wheel | Select hotbar slot |
-| E | Inventory and recipe book |
+| Space | Jump or swim up; double-tap for Creative flight |
+| Ctrl / Shift | Sprint / sneak; Shift descends while flying |
+| Hold left mouse | Mine or attack |
+| Right mouse | Place a block or use a workstation |
+| Hold right mouse | Eat, draw a bow, or raise a shield |
+| Release right mouse | Shoot the drawn bow |
+| 1–9 / wheel | Select a hotbar slot |
+| E | Inventory |
+| F | Swap main hand and offhand |
+| F5 | First-person, rear, and front camera views |
 | Q | Drop one item |
-| Esc | Pause / close panel |
-| H | Help |
-| F2 / F3 / F6 | Screenshot / debug information / world tour |
+| Esc / H | Pause / help |
+| F2 / F3 / F6 | Screenshot / debug / world tour |
 
-Touch devices have movement, look, jump, mine, place and inventory controls. Landscape orientation provides more room. A mouse and keyboard give the best experience.
+Inventory: left click moves stacks; right click splits or places one; drag distributes; double click collects matching items. Shift-click transfers or equips. Hover a slot and press 1–9 to swap with the hotbar, F to swap with offhand, or Q to drop. The recipe book fills a crafting grid; take the output to craft. Shift-click the output crafts as many batches as fit. Creative has item categories and search.
 
-## Systems
+## Start a world
 
-- Seeded chunk terrain with six biome types, forests, rivers, caves, ores and underground lava.
-- A starting settlement with cottages, a well, farm, storage and a supported mine entrance.
-- Survival and Creative modes, progressive mining, harvest tiers, four tool materials and durability.
-- 36 inventory slots, stack splitting, manual 2×2 and 3×3 crafting, a searchable recipe book and creative catalog.
-- Storage chests, timed furnace smelting, food, farming, water buckets and flowing water.
-- Two-block doors and beds, slabs, fences, transparent glass, torches, and TNT.
-- Animated pigs, cows, sheep and chickens; hostile night creatures, combat, health, hunger, drowning, falling, death and respawning.
-- Day/night lighting, stars, sun and moon, clouds, rain, nearby torch lights, ambient occlusion and block particles.
-- Local autosave, Continue, JSON export and import. Export important worlds from the pause menu; browser storage is specific to the site and browser profile.
-- Material footsteps and impacts, field-recorded animal calls, birds/wind ambience and optional ambient music.
+Survival starts empty. Gather logs, craft planks and sticks, and make a crafting table. Place it and use it to craft tools and equipment. Cottage chests contain supplies. Mine coal and stone, smelt ores, harvest wheat, cook food, and build shelter before dark. Craft a bed to set your respawn point and sleep through a quiet night.
 
-This is an original, compact sandbox inspired by Minecraft. It is not the commercial game and does not implement multiplayer, redstone, other dimensions, villagers, or the full Minecraft item and progression systems. Chunk geometry is generated around the player; long sessions exploring large distances retain generated world data in memory.
+Creative provides unlimited items, flight, and time/weather controls. Settings accepts a number or word as the next world's seed. Touch controls are available; a keyboard and mouse give the fullest control set.
 
-## Files and assets
+## What changed
 
-`dist/` contains the complete source and locally vendored assets. `game.js` connects world generation, rendering, controls, UI, inventory, effects, creatures, audio and persistence; each system has its own ES module. There is no build step and no account or backend is required for local play.
+- A consistent 16×16 texture collection, detailed item sprites, a pixel font, brighter daylight, and stair-shaped village roofs.
+- A compact nine-slot hotbar; pixel hearts, hunger, armor, breath, XP and attack charge; equipment slots, offhand, a character preview, recipe grids, and inventory shortcuts.
+- Fixed-tick movement with camera interpolation, calibrated walking/sprinting/jumping, crouching and ledge protection, ladders, swimming, ice inertia, fall damage, saturation, exhaustion, and timed eating.
+- Four armor sets, shields that block frontal attacks, charged bows, arrows with gravity, skeleton archers, and additional tool and equipment recipes.
+- Oriented stairs, slabs, doors, trapdoors, logs, beds and ladders; combined slabs; glass panes, wool colors, storage blocks, pumpkins, melons, and more building choices.
+- Falling sand and gravel; growing saplings and leaf decay; bone meal; basic redstone dust carrying power up to 15 blocks to lamps and doors; visible furnace activity and ten-second smelting.
+- Equipment and block state persist in saves. Earlier Everwild saves receive the new default fields. JSON export/import, autosave, death and respawning remain available.
 
-Online texture and sound sources are documented in `dist/assets/licenses/`. Selected textures and sounds are CC0. Three.js is MIT-licensed, with its license in `dist/vendor/`. Additional pixel sprites, creatures, world generation and game logic were created for this project. No proprietary Minecraft assets are included.
+Terrain includes six biomes, forests, rivers, caves, ores and underground lava. Animals, hostile creatures, flowing water, TNT, farms, chests, torches, weather, day/night, material sounds and optional ambient music remain part of the game.
+
+This is a compact original sandbox inspired by Minecraft. It does not include Minecraft's complete progression, multiplayer, other dimensions, villagers, pistons, repeaters, or full redstone rules. Generated chunks remain in memory during a session. Export important worlds from the pause menu; browser saves belong to that browser profile and site origin.
+
+## Source and asset credits
+
+`dist/` contains the browser source and assets. There is no build step. Game systems are separated into ES modules; Three.js is locally bundled under its MIT license.
+
+Pixel Perfection textures and adaptations by Hugh “XSSheep” Rutland and contributors use CC BY-SA 4.0. Monocraft by Idrees Hassan uses SIL OFL 1.1. Existing Kenney sound effects and ambient/animal recordings retain their CC0 credits. Full source links, adaptations and licenses are in `dist/assets/licenses/`; the font license is also in `dist/assets/fonts/`. The original game logic and functional UI graphics are separate from those third-party assets.
 
 Independent project; not affiliated with Mojang or Microsoft.

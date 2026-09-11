@@ -1,0 +1,2634 @@
+{
+  "source_code_read": "C:\\Users\\jluke\\Documents\\Codex\\2026-09-10\\a\\work\\voxel-game\\dist\\blocks.js",
+  "source_code_sha256": "4fa983446b113f665522752e2827bf78339363267d5292123c0b7dcbb289d911",
+  "license": "CC-BY-SA-4.0",
+  "font_license": "OFL-1.1",
+  "blocks": {
+    "grass_top": {
+      "source": "pixel-perfection/default/default_grass.png",
+      "operation": "copy",
+      "file": "ready/blocks/grass_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 439,
+      "sha256": "c20722f5efab11df3d866f41966473a9dd171f8b70b4cc924f48238a977774e6"
+    },
+    "dirt": {
+      "source": "pixel-perfection/default/default_dirt.png",
+      "operation": "copy",
+      "file": "ready/blocks/dirt.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 348,
+      "sha256": "a6ed9810470616c8295a489e531aa3cdc2b5696275cf59a11a2ac6d156a5e9d7"
+    },
+    "stone_generic": {
+      "source": "pixel-perfection/default/default_stone.png",
+      "operation": "copy",
+      "file": "ready/blocks/stone_generic.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 345,
+      "sha256": "85cc9a1ae5490dfee0f3044ed282b9c1f18e251a4d6febbff48a653119746f1a"
+    },
+    "sand_ugly_2": {
+      "source": "pixel-perfection/default/default_sand.png",
+      "operation": "copy",
+      "file": "ready/blocks/sand_ugly_2.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 358,
+      "sha256": "52fdf30f609c4484546badd02f688738c2b2f61a252f6a744bab87706f6988db"
+    },
+    "oak_log_side": {
+      "source": "pixel-perfection/default/default_tree.png",
+      "operation": "copy",
+      "file": "ready/blocks/oak_log_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 347,
+      "sha256": "b36ebe1581065c5a4cb39f86bf18928dce97c9330a49f17916c2dd5b2707f3ba"
+    },
+    "oak_log_top": {
+      "source": "pixel-perfection/default/default_tree_top.png",
+      "operation": "copy",
+      "file": "ready/blocks/oak_log_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 286,
+      "sha256": "331387d3fd9fcffbb7c8bffc86896ccab14dea2fc764d6e9d7e1b4767e3ad83e"
+    },
+    "oak_planks": {
+      "source": "pixel-perfection/default/default_wood.png",
+      "operation": "copy",
+      "file": "ready/blocks/oak_planks.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 322,
+      "sha256": "838bf8d6be093b427a88eeba64666d4351b253c3bc8fe8f5ac525372bcc5dee8"
+    },
+    "oak_leaves": {
+      "source": "pixel-perfection/default/default_leaves.png",
+      "operation": "copy",
+      "file": "ready/blocks/oak_leaves.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        5,
+        255
+      ],
+      "bytes": 473,
+      "sha256": "dd1a5ceddcc90586565f1168b5944df18e7ce9cef06ec1fe9931a7d210243719"
+    },
+    "cobblestone": {
+      "source": "pixel-perfection/default/default_cobble.png",
+      "operation": "copy",
+      "file": "ready/blocks/cobblestone.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 348,
+      "sha256": "ffd7ea33ce37f49aae7525ba40a834de075303130cb542f53ef107589f595a7c"
+    },
+    "glass": {
+      "source": "pixel-perfection/default/default_glass.png",
+      "operation": "copy",
+      "file": "ready/blocks/glass.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 309,
+      "sha256": "3b20818f50cab34ff34565b3e07174a24d7b42fdf210add501591c9445b755f5"
+    },
+    "cobblestone_bricks": {
+      "source": "pixel-perfection/default/default_stone_brick.png",
+      "operation": "copy",
+      "file": "ready/blocks/cobblestone_bricks.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 341,
+      "sha256": "a33b386794d7c217fc8c0bffa4caad63a5368308e45bb58014d825494659e1f2"
+    },
+    "snow": {
+      "source": "pixel-perfection/default/default_snow.png",
+      "operation": "copy",
+      "file": "ready/blocks/snow.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 315,
+      "sha256": "5b4c674acc6bd43059d138c6c7aa4585bd7e95caafb83a980e6013d20f774158"
+    },
+    "pine_log_side": {
+      "source": "pixel-perfection/default/default_pine_tree.png",
+      "operation": "copy",
+      "file": "ready/blocks/pine_log_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 350,
+      "sha256": "2627f25ef21042f395ddc3374e0260a0b0a559137bd2580998c00618a0ca9921"
+    },
+    "pine_log_top": {
+      "source": "pixel-perfection/default/default_pine_tree_top.png",
+      "operation": "copy",
+      "file": "ready/blocks/pine_log_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 374,
+      "sha256": "e9588cbb1d012c543c5d404fbb105172a31637ffb9510c7c364c21a7a6cb134d"
+    },
+    "pine_leaves": {
+      "source": "pixel-perfection/default/default_pine_needles.png",
+      "operation": "copy",
+      "file": "ready/blocks/pine_leaves.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        5,
+        255
+      ],
+      "bytes": 460,
+      "sha256": "556bdf23d3f210803729a0be938c9e5c4967cf16595b6d43d4454c85727cd017"
+    },
+    "pine_planks": {
+      "source": "pixel-perfection/default/default_pine_wood.png",
+      "operation": "copy",
+      "file": "ready/blocks/pine_planks.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 314,
+      "sha256": "8c64f6ec3caca757dd42af329a2cc40cd7a11a42998b9af206c96a4c0c9eed78"
+    },
+    "beech_log_side": {
+      "source": "pixel-perfection/default/default_aspen_tree.png",
+      "operation": "copy",
+      "file": "ready/blocks/beech_log_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 342,
+      "sha256": "b61920408f677105b5ecb439e63b913513d32eebfc5898e5954dd3d10cbea780"
+    },
+    "beech_log_top": {
+      "source": "pixel-perfection/default/default_aspen_tree_top.png",
+      "operation": "copy",
+      "file": "ready/blocks/beech_log_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 373,
+      "sha256": "f5bbf6e3760d40e6095f55f8384a7f08bc752045c88c1f6f5525474cc68ef3c9"
+    },
+    "beech_leaves": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/birch_leaves.png",
+      "operation": "foliage_luminance_tint",
+      "tint": [
+        154,
+        190,
+        90
+      ],
+      "note": "Original birch leaf pixels have their biome color baked to warm green.",
+      "adapted": true,
+      "file": "ready/blocks/beech_leaves.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 438,
+      "sha256": "c98029269e5793562c6cbad195f99678ed681eb4d9fdc00b1c833878f9bef3d1"
+    },
+    "birch_planks": {
+      "source": "pixel-perfection/default/default_aspen_wood.png",
+      "operation": "copy",
+      "file": "ready/blocks/birch_planks.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 339,
+      "sha256": "01cfd0cb22cbb590c8f43e0745e6e2a07f09200c69ec63eb63985316ed077e8a"
+    },
+    "furnace_side": {
+      "source": "pixel-perfection/default/default_furnace_side.png",
+      "operation": "copy",
+      "file": "ready/blocks/furnace_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 356,
+      "sha256": "a84ea7f02fec11f2c55524e47a9a6f2d1cdffe970e860181d0825d4476e98616"
+    },
+    "furnace_front": {
+      "source": "pixel-perfection/default/default_furnace_front.png",
+      "operation": "copy",
+      "file": "ready/blocks/furnace_front.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 386,
+      "sha256": "0deee90effd54166f2b4251376582c1e26863d73bb283f85e7f76037e347112f"
+    },
+    "furnace_front_active": {
+      "source": "pixel-perfection/default/default_furnace_front_active.png",
+      "operation": "copy",
+      "file": "ready/blocks/furnace_front_active.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 448,
+      "sha256": "0a21846754d05221a8eede7d9749ea05e769bc351eba17b5b9af9ea6ee93a90f"
+    },
+    "furnace_top": {
+      "source": "pixel-perfection/default/default_furnace_top.png",
+      "operation": "copy",
+      "file": "ready/blocks/furnace_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 312,
+      "sha256": "1dc2a2caa0bc9fb6edb694c29761c7ddcfc628e263c4965e5a719cdcb574b118"
+    },
+    "furnace_bottom": {
+      "source": "pixel-perfection/default/default_furnace_bottom.png",
+      "operation": "copy",
+      "file": "ready/blocks/furnace_bottom.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 312,
+      "sha256": "1dc2a2caa0bc9fb6edb694c29761c7ddcfc628e263c4965e5a719cdcb574b118"
+    },
+    "gravel": {
+      "source": "pixel-perfection/default/default_gravel.png",
+      "operation": "copy",
+      "file": "ready/blocks/gravel.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 386,
+      "sha256": "7af08888b7015a7f0d673e15a66b174645f78bd63c18b698db432ee687cdaa3a"
+    },
+    "sandstone": {
+      "source": "pixel-perfection/default/default_sandstone.png",
+      "operation": "copy",
+      "file": "ready/blocks/sandstone.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 339,
+      "sha256": "f0326a3bb88158486a32a210b420c9b3bc1f79396dfe2a4103b3e3d0922d869c"
+    },
+    "obsidian": {
+      "source": "pixel-perfection/default/default_obsidian.png",
+      "operation": "copy",
+      "file": "ready/blocks/obsidian.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 332,
+      "sha256": "f03593447022d952b26e16d08533076dbff2f5ef4d6cabead242c041e141a52f"
+    },
+    "mud_bricks": {
+      "source": "pixel-perfection/default/default_brick.png",
+      "operation": "copy",
+      "file": "ready/blocks/mud_bricks.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 352,
+      "sha256": "ba1c2de72ce75dd4008d666874667f3eebf2e87d2e5b7fe7ad6fd054edb58890"
+    },
+    "bookshelf": {
+      "source": "pixel-perfection/default/default_bookshelf.png",
+      "operation": "copy",
+      "file": "ready/blocks/bookshelf.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 524,
+      "sha256": "4f37b613774884ce49018cfbab822d9d38f5b5b4130f1e7e5f9c1056ca98e5c7"
+    },
+    "ice_glacier": {
+      "source": "pixel-perfection/default/default_ice.png",
+      "operation": "copy",
+      "file": "ready/blocks/ice_glacier.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        186,
+        186
+      ],
+      "bytes": 441,
+      "sha256": "042e43511220806d502315536c315fa9eebbf3c588ca4cd79eb260fcab53b83c"
+    },
+    "cactus": {
+      "source": "pixel-perfection/default/default_cactus_side.png",
+      "operation": "copy",
+      "file": "ready/blocks/cactus.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 510,
+      "sha256": "b8c673155a14dbae3d637d7b7428703585b29033896d656a290e9c27ceab9333"
+    },
+    "cactus_top": {
+      "source": "pixel-perfection/default/default_cactus_top.png",
+      "operation": "copy",
+      "file": "ready/blocks/cactus_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 593,
+      "sha256": "71cccb6616f6fd24bc4e05d2df3a2d7c13a6b54f3a46f3942512341323197050"
+    },
+    "sapling": {
+      "source": "pixel-perfection/default/default_sapling.png",
+      "operation": "copy",
+      "file": "ready/blocks/sapling.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 382,
+      "sha256": "3b6b8210a04caa62972fe985d15076b851436718efeedaaeaa19734d4faa509d"
+    },
+    "ladder": {
+      "source": "pixel-perfection/default/default_ladder_wood.png",
+      "operation": "copy",
+      "file": "ready/blocks/ladder.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 305,
+      "sha256": "46e434c0ca29919d24f35086a25806ab4f9b558dc30ff2cc275485774fa2d163"
+    },
+    "iron_block": {
+      "source": "pixel-perfection/default/default_steel_block.png",
+      "operation": "copy",
+      "file": "ready/blocks/iron_block.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 315,
+      "sha256": "7fef6a329aa3a1f68c97267c39504407766bda4a22fce8edbebc7f6acd329b33"
+    },
+    "gold_block": {
+      "source": "pixel-perfection/default/default_gold_block.png",
+      "operation": "copy",
+      "file": "ready/blocks/gold_block.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 324,
+      "sha256": "1685da00d9f63cee8531f76e4a74f3c3e0031cd0e070d33e5fd261249e350022"
+    },
+    "diamond_block": {
+      "source": "pixel-perfection/default/default_diamond_block.png",
+      "operation": "copy",
+      "file": "ready/blocks/diamond_block.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 314,
+      "sha256": "b6e0026cd1e74f71a04823fc8f1b92aa8df88f29ba0c6b1ba01909539c316f72"
+    },
+    "mossy_cobble": {
+      "source": "pixel-perfection/default/default_mossycobble.png",
+      "operation": "copy",
+      "file": "ready/blocks/mossy_cobble.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 397,
+      "sha256": "9cbdb487bfdf36b1946321d114b2d5af72557c4043f73b30164dfdf02ea11634"
+    },
+    "torch": {
+      "source": "pixel-perfection/default/default_torch_on_floor.png",
+      "operation": "copy",
+      "file": "ready/blocks/torch.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 431,
+      "sha256": "42fc4047df4d89ff8a48c2718d3b44fa458ae01a6ad42f832b446c46faf4806c"
+    },
+    "plants/grass_tall": {
+      "source": "pixel-perfection/default/default_grass_5.png",
+      "operation": "copy",
+      "file": "ready/blocks/plants/grass_tall.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 409,
+      "sha256": "e2aa5e04b79f785aeecc87c77f35519712332e78b1df135e11594106c04fa2ad"
+    },
+    "craft_side": {
+      "source": "pixel-perfection/crafting/crafting_work_bench_side.png",
+      "operation": "copy",
+      "file": "ready/blocks/craft_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 385,
+      "sha256": "9fa0287fbb92122b4ed96784f1660dc380f9678ff312be5242c46dfcc22af5f5"
+    },
+    "craft_top": {
+      "source": "pixel-perfection/crafting/crafting_work_bench_top.png",
+      "operation": "copy",
+      "file": "ready/blocks/craft_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 351,
+      "sha256": "b15e15859203f7db7735998502efef0f80501beeff26a0c848d3b9bf48cb5d90"
+    },
+    "craft_bottom": {
+      "source": "pixel-perfection/crafting/crafting_work_bench_bottom.png",
+      "operation": "copy",
+      "file": "ready/blocks/craft_bottom.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 365,
+      "sha256": "de05e7ed1a20669daf347772fed4eccee6577ffd346621c2fd1d6464f2b79782"
+    },
+    "farmland": {
+      "source": "pixel-perfection/farming/farming_soil.png",
+      "operation": "copy",
+      "file": "ready/blocks/farmland.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 350,
+      "sha256": "b824dc5f0668db1d06cfa5b979b8cfcba9e8453ea2b8a70f7045723364facb5a"
+    },
+    "farmland_wet": {
+      "source": "pixel-perfection/farming/farming_soil_wet.png",
+      "operation": "copy",
+      "file": "ready/blocks/farmland_wet.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 351,
+      "sha256": "228ae90cc56c558fb4401ae0310d3c719f655602346eb7f22333ffe1193b5504"
+    },
+    "hay_side": {
+      "source": "pixel-perfection/farming/farming_straw.png",
+      "operation": "copy",
+      "file": "ready/blocks/hay_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 395,
+      "sha256": "cc6fce5eae2b1d95f0fdec3d1a354bf06186824e0c9997aa8e8cf57fad1d3045"
+    },
+    "hay_top": {
+      "source": "pixel-perfection/farming/farming_straw_top.png",
+      "operation": "copy",
+      "file": "ready/blocks/hay_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 372,
+      "sha256": "40a71570b7e299c1a8c5791956671fe1f431a5dd6edab12d29046df4b9185044"
+    },
+    "wheat": {
+      "source": "pixel-perfection/farming/farming_wheat_8.png",
+      "operation": "copy",
+      "file": "ready/blocks/wheat.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 341,
+      "sha256": "38cbbdc79c7276a253bed48e765034294608a9ce23ef4a3ccaa03e9d25ffda76"
+    },
+    "wool": {
+      "source": "pixel-perfection/wool/wool_white.png",
+      "operation": "copy",
+      "file": "ready/blocks/wool.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 358,
+      "sha256": "9c2f10aa190f7810c867f45027bf2b66b690671cf7910717efe977b5cc74a351"
+    },
+    "red_wool": {
+      "source": "pixel-perfection/wool/wool_red.png",
+      "operation": "copy",
+      "file": "ready/blocks/red_wool.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 346,
+      "sha256": "495fe1c1ffdbf8224477a5bea94bda4aceb394ea8aa39edb1b4c3d94abcfcb1b"
+    },
+    "blue_wool": {
+      "source": "pixel-perfection/wool/wool_blue.png",
+      "operation": "copy",
+      "file": "ready/blocks/blue_wool.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 360,
+      "sha256": "15a35af66bdb6493bf39e4370234d8a0a2acff1b71fd74ce7c85f90ce4004c37"
+    },
+    "yellow_wool": {
+      "source": "pixel-perfection/wool/wool_yellow.png",
+      "operation": "copy",
+      "file": "ready/blocks/yellow_wool.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 357,
+      "sha256": "c94342b2640707bc92e7394b626bd96d389b4ea5cd0a9b16a589e3f8dd95aa6e"
+    },
+    "green_wool": {
+      "source": "pixel-perfection/wool/wool_green.png",
+      "operation": "copy",
+      "file": "ready/blocks/green_wool.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 362,
+      "sha256": "3bf3c116b5e2ef29e97ddb53ce7422d9eec3ac7953f9d77e412e3830edda4432"
+    },
+    "black_wool": {
+      "source": "pixel-perfection/wool/wool_black.png",
+      "operation": "copy",
+      "file": "ready/blocks/black_wool.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 352,
+      "sha256": "67eaf032f3a1afdd8cb5ba49b4166198b99386ed34990718a95e165ddcad5e67"
+    },
+    "basalt": {
+      "source": "pixel-perfection/bedrock/bedrock.png",
+      "operation": "copy",
+      "file": "ready/blocks/basalt.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 333,
+      "sha256": "5fd3a8d3b7208d76af04d27d02847defa4cbb50752fd38d6068867eaf1e9ad2b"
+    },
+    "plants/aster": {
+      "source": "pixel-perfection/flowers/flowers_geranium.png",
+      "operation": "copy",
+      "file": "ready/blocks/plants/aster.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 373,
+      "sha256": "7e698985e9522475e52f93c5755e79f605e4a50ab896fcaf29f4d740f0097903"
+    },
+    "plants/poppy": {
+      "source": "pixel-perfection/flowers/flowers_rose.png",
+      "operation": "copy",
+      "file": "ready/blocks/plants/poppy.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 327,
+      "sha256": "098876b095c803cef802b706e27fdba55309a8f552666d47a1b2acf35f32d9a0"
+    },
+    "tnt_side": {
+      "source": "pixel-perfection/tnt/tnt_side.png",
+      "operation": "copy",
+      "file": "ready/blocks/tnt_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 383,
+      "sha256": "5f266d4fdcd94a66d76c4185aab989ed003abf3dfc5505c06ff8fdce5dfd6037"
+    },
+    "tnt_top": {
+      "source": "pixel-perfection/tnt/tnt_top.png",
+      "operation": "copy",
+      "file": "ready/blocks/tnt_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 366,
+      "sha256": "eeaa8e94e3a6f35c6876087bddba2c0e6dbd153bb39336fc2e8a418a3653888d"
+    },
+    "tnt_bottom": {
+      "source": "pixel-perfection/tnt/tnt_bottom.png",
+      "operation": "copy",
+      "file": "ready/blocks/tnt_bottom.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 380,
+      "sha256": "b3095d94c0bc6e1f0198866368926c4702a7fb209254d8d88ca72255735770bd"
+    },
+    "bed_top": {
+      "source": "pixel-perfection/beds/beds_bed_top1.png",
+      "operation": "copy",
+      "file": "ready/blocks/bed_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 454,
+      "sha256": "e1181894067389cba73809ac0d1fa5c2dc78c5b94180837e3daafb3f4266371b"
+    },
+    "bed_head": {
+      "source": "pixel-perfection/beds/beds_bed_top2.png",
+      "operation": "copy",
+      "file": "ready/blocks/bed_head.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 503,
+      "sha256": "901ab883af19ba23de0aaa844c33075d03fb72f2ecabce6419651e34b1c34fdb"
+    },
+    "bed_side": {
+      "source": "pixel-perfection/beds/beds_bed_side_bottom.png",
+      "operation": "bed_side_fit",
+      "note": "Visible 16x9 mattress/frame/legs strip cropped and resized to the square tile for the game's 0.5625-block bed height.",
+      "adapted": true,
+      "file": "ready/blocks/bed_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 280,
+      "sha256": "c2025be81ec30f5ce4b5cb68ad05b5c13bb5bbcfd3977e4fb8fd64860367e45f"
+    },
+    "bed_head_side": {
+      "source": "pixel-perfection/beds/beds_bed_side_top_l.png",
+      "operation": "bed_side_fit",
+      "note": "Visible head mattress/frame strip cropped and resized for half-height bed geometry.",
+      "adapted": true,
+      "file": "ready/blocks/bed_head_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 274,
+      "sha256": "2c1ab39f4161d960df1de0c1f3204c2ace13dabcbfab5781358408cce29d7b15"
+    },
+    "door_lower": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/oak_door_bottom.png",
+      "operation": "copy",
+      "file": "ready/blocks/door_lower.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 288,
+      "sha256": "720594071434c10234be06b7fd0d2ecad656767d54823ee127644551ab2fad25"
+    },
+    "door_upper": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/oak_door_top.png",
+      "operation": "copy",
+      "file": "ready/blocks/door_upper.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 312,
+      "sha256": "b4e43dc38980dfc7f3147e2538935dc3c81f903e441dafbba8ff2c1419a70c91"
+    },
+    "trapdoor": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/oak_trapdoor.png",
+      "operation": "copy",
+      "file": "ready/blocks/trapdoor.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 305,
+      "sha256": "08c11a1f245c5674f3d392ce4fadbf5ffda0e0b5134277168dd0b329b1147024"
+    },
+    "lever": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/lever.png",
+      "operation": "copy",
+      "file": "ready/blocks/lever.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 184,
+      "sha256": "2d129811638e6de33242ab778c5f1e2e86782f9fee58b97cbb21092675eb154c"
+    },
+    "glowstone": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/glowstone.png",
+      "operation": "copy",
+      "file": "ready/blocks/glowstone.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 267,
+      "sha256": "24eb12a005e5749fe39c7ed3900316d7a04af8b3aef18766da483e63fec9beb6"
+    },
+    "redstone_ore": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/redstone_ore.png",
+      "operation": "copy",
+      "file": "ready/blocks/redstone_ore.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 339,
+      "sha256": "bb9d8b5412dab5064d641d6d00980c053ba29b1a67ecfc005c51759fd0ba3fbd"
+    },
+    "redstone_lamp": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/redstone_lamp.png",
+      "operation": "copy",
+      "file": "ready/blocks/redstone_lamp.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 294,
+      "sha256": "fb3fe638e42cb53c7b03e102050e35448b993e09b48d3f2b5fef950952bd4ba2"
+    },
+    "redstone_lamp_on": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/redstone_lamp_on.png",
+      "operation": "copy",
+      "file": "ready/blocks/redstone_lamp_on.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 321,
+      "sha256": "c10d9f69188051d82a0931d6fe1955e19b4f70bfdb744f55636a53495bac4c43"
+    },
+    "pumpkin_side": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/pumpkin_side.png",
+      "operation": "copy",
+      "file": "ready/blocks/pumpkin_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 280,
+      "sha256": "34c8b4b24e626e3a5ca8b4dd4d2ef22aa5dc7214420e11836e50b9462f835023"
+    },
+    "pumpkin_top": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/pumpkin_top.png",
+      "operation": "copy",
+      "file": "ready/blocks/pumpkin_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 312,
+      "sha256": "9f9206336e8ab704b390a394cab7c1190f2637ebbae862d1c92a384695d2d291"
+    },
+    "pumpkin_front": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/carved_pumpkin.png",
+      "operation": "copy",
+      "file": "ready/blocks/pumpkin_front.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 316,
+      "sha256": "9ee1a157160ee7fa12826925ebea42e72487449b21dfc7e8583d7962baa35eff"
+    },
+    "melon_side": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/melon_side.png",
+      "operation": "copy",
+      "file": "ready/blocks/melon_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 271,
+      "sha256": "aa82d55d56a377bd88868f0ff01175aa065d00283f3707ae6da5f4248618f484"
+    },
+    "melon_top": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/melon_top.png",
+      "operation": "copy",
+      "file": "ready/blocks/melon_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 296,
+      "sha256": "a8f6dfdde0145a53065d15671357bcef2ecde5ac34bc9cce2bb28f9d7503e5ad"
+    },
+    "vines": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/vine.png",
+      "operation": "foliage_luminance_tint",
+      "tint": [
+        83,
+        128,
+        76
+      ],
+      "note": "Baked green foliage color for a renderer without biome colormaps.",
+      "adapted": true,
+      "file": "ready/blocks/vines.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 389,
+      "sha256": "207a1e7b216f16629b1a74bfdfe83bfc33f7c6a6f86aa37f6becb147507a3c73"
+    },
+    "white_concrete": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/white_concrete.png",
+      "operation": "copy",
+      "file": "ready/blocks/white_concrete.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 246,
+      "sha256": "0981c3e8591137deff5de76b663399f18291eddb6ee45e95e7d29accf5eaea50"
+    },
+    "grass_side": {
+      "source": "pixel-perfection/default/default_grass_side.png",
+      "base": "pixel-perfection/default/default_dirt.png",
+      "operation": "alpha_composite",
+      "adapted": true,
+      "file": "ready/blocks/grass_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 505,
+      "sha256": "8437b2538f024a677b43e7f453e524870097e136d61ad634641bf0b62d66fc69"
+    },
+    "grass_snowy_side": {
+      "source": "pixel-perfection/default/default_snow_side.png",
+      "base": "pixel-perfection/default/default_dirt.png",
+      "operation": "alpha_composite",
+      "adapted": true,
+      "file": "ready/blocks/grass_snowy_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 581,
+      "sha256": "f5e91e32d9d04bab03ce31e20b7534f53e40604404cacf588ac89d1ef877e257"
+    },
+    "coal_ore": {
+      "source": "pixel-perfection/default/default_mineral_coal.png",
+      "base": "pixel-perfection/default/default_stone.png",
+      "operation": "alpha_composite",
+      "adapted": true,
+      "file": "ready/blocks/coal_ore.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 734,
+      "sha256": "c1fba04156e6e78fc39f6af02cb80168686d58c102883f41e8c00e79fffc591f"
+    },
+    "iron_ore": {
+      "source": "pixel-perfection/default/default_mineral_iron.png",
+      "base": "pixel-perfection/default/default_stone.png",
+      "operation": "alpha_composite",
+      "adapted": true,
+      "file": "ready/blocks/iron_ore.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 687,
+      "sha256": "e1cef62a7b0109a3525d5e3b3000a39ff26145a6e6750c43f11ab03a59644986"
+    },
+    "gold_ore": {
+      "source": "pixel-perfection/default/default_mineral_gold.png",
+      "base": "pixel-perfection/default/default_stone.png",
+      "operation": "alpha_composite",
+      "adapted": true,
+      "file": "ready/blocks/gold_ore.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 731,
+      "sha256": "e8c4dc533932f8a9827a03e5a8dd46d18ef6710b4a4281c9ea8a824fbada3139"
+    },
+    "diamond_ore": {
+      "source": "pixel-perfection/default/default_mineral_diamond.png",
+      "base": "pixel-perfection/default/default_stone.png",
+      "operation": "alpha_composite",
+      "adapted": true,
+      "file": "ready/blocks/diamond_ore.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 719,
+      "sha256": "12fa1a5168bb41a5fad420cea5ce7c0834be6ac8a0113f94185a064a7bf64b7b"
+    },
+    "copper_ore": {
+      "source": "pixel-perfection/default/default_mineral_copper.png",
+      "base": "pixel-perfection/default/default_stone.png",
+      "operation": "alpha_composite",
+      "adapted": true,
+      "file": "ready/blocks/copper_ore.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 726,
+      "sha256": "101c34b49b25ca1ae68c31e77f654422386ab5f8a3db468949b87b2bb4eb031f"
+    },
+    "chest_front": {
+      "source": "pixel-perfection/default/default_chest_front.png",
+      "operation": "pad_edges_14_to_16",
+      "adapted": true,
+      "file": "ready/blocks/chest_front.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 391,
+      "sha256": "0102bb97ef04b8a5c7509973c1876ef0a93db68000a1f644d879ad76940fd16c"
+    },
+    "chest_side": {
+      "source": "pixel-perfection/default/default_chest_side.png",
+      "operation": "pad_edges_14_to_16",
+      "adapted": true,
+      "file": "ready/blocks/chest_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 360,
+      "sha256": "9c3d3ab5617915f98475546a658d692a00392d92d88472a26ebf97490eb33850"
+    },
+    "chest_top": {
+      "source": "pixel-perfection/default/default_chest_top.png",
+      "operation": "pad_edges_14_to_16",
+      "adapted": true,
+      "file": "ready/blocks/chest_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 358,
+      "sha256": "740381ec33deb1ca2b287dd0d1b1b072a6c19f8f947aedd29246ceee0e863b62"
+    },
+    "water": {
+      "source": "pixel-perfection/default/default_water_source_animated.png",
+      "operation": "first_16px_frame",
+      "animation": "ready/animations/water.png",
+      "adapted": true,
+      "file": "ready/blocks/water.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        176,
+        186
+      ],
+      "bytes": 485,
+      "sha256": "f97d1b91cab7534420c8060fa1b401511a8220e0a7c46dc8a263aba5f5322253"
+    },
+    "water_flowing": {
+      "source": "pixel-perfection/default/default_water_flowing_animated.png",
+      "operation": "first_16px_frame",
+      "animation": "ready/animations/water_flowing.png",
+      "adapted": true,
+      "file": "ready/blocks/water_flowing.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        195,
+        210
+      ],
+      "bytes": 350,
+      "sha256": "c65235cbb380039601239da7ccc4aa53c6b04ca1cabfe761c3004ba7b56d53e3"
+    },
+    "lava": {
+      "source": "pixel-perfection/default/default_lava_source_animated.png",
+      "operation": "first_16px_frame",
+      "animation": "ready/animations/lava.png",
+      "adapted": true,
+      "file": "ready/blocks/lava.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 388,
+      "sha256": "00b5ee5c9169ff8d3a3a0a1ebd4258c2868aa5641be84472273ea592f09f7e8f"
+    },
+    "redstone_wire": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/redstone_dust_line0.png",
+      "source2": "pixel-perfection-ce/assets/minecraft/textures/block/redstone_dust_line1.png",
+      "source3": "pixel-perfection-ce/assets/minecraft/textures/block/redstone_dust_dot.png",
+      "operation": "cross_composite_and_tint",
+      "tint": [
+        116,
+        15,
+        19
+      ],
+      "adapted": true,
+      "file": "ready/blocks/redstone_wire.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 331,
+      "sha256": "08f53106e73107e934bb0b814b33b4f44a8a8bf1ba36716e87c54f0b1bf9c554"
+    },
+    "redstone_wire_on": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/block/redstone_dust_line0.png",
+      "source2": "pixel-perfection-ce/assets/minecraft/textures/block/redstone_dust_line1.png",
+      "source3": "pixel-perfection-ce/assets/minecraft/textures/block/redstone_dust_dot.png",
+      "operation": "cross_composite_and_tint",
+      "tint": [
+        246,
+        37,
+        37
+      ],
+      "adapted": true,
+      "file": "ready/blocks/redstone_wire_on.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 330,
+      "sha256": "7f27d194436bbf51c2b5bf636a97ac308f9e036ee95fc06d437bad7c31944776"
+    },
+    "maple_leaves": {
+      "source": "pixel-perfection/default/default_aspen_leaves.png",
+      "operation": "copy",
+      "note": "Deliberate species alias: the pack's autumn-red aspen leaf design is used for maple.",
+      "file": "ready/blocks/maple_leaves.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        5,
+        255
+      ],
+      "bytes": 548,
+      "sha256": "adf35de203342713d72aaffab0e5b42333ed48241173a5251ff66b2db5a7c79f"
+    },
+    "maple_log_side": {
+      "source": "pixel-perfection/default/default_tree.png",
+      "operation": "copy",
+      "note": "Deliberate species alias: oak bark/end grain used for maple; the pack has no native maple log.",
+      "file": "ready/blocks/maple_log_side.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 347,
+      "sha256": "b36ebe1581065c5a4cb39f86bf18928dce97c9330a49f17916c2dd5b2707f3ba"
+    },
+    "maple_log_top": {
+      "source": "pixel-perfection/default/default_tree_top.png",
+      "operation": "copy",
+      "note": "Deliberate species alias: oak bark/end grain used for maple; the pack has no native maple log.",
+      "file": "ready/blocks/maple_log_top.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bytes": 286,
+      "sha256": "331387d3fd9fcffbb7c8bffc86896ccab14dea2fc764d6e9d7e1b4767e3ad83e"
+    }
+  },
+  "items": {
+    "apple": {
+      "source": "pixel-perfection/default/default_apple.png",
+      "operation": "copy",
+      "file": "ready/items/apple.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 453,
+      "sha256": "f09ec57d4113f6868dd10f72a99e8fc514e3cc3f215e06c57fdfabf8e4a18ae1"
+    },
+    "stick": {
+      "source": "pixel-perfection/default/default_stick.png",
+      "operation": "copy",
+      "file": "ready/items/stick.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 261,
+      "sha256": "0c4bee3e9fb573ae17dd7ab6295c7ef250e20b218f7c7d8579b83118deb4f5eb"
+    },
+    "coal": {
+      "source": "pixel-perfection/default/default_coal_lump.png",
+      "operation": "copy",
+      "file": "ready/items/coal.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 288,
+      "sha256": "4a8491c70fbe3f32cebd6358a9dcd76dbc19a2b50cd6c47f555ecff109dce956"
+    },
+    "iron_ingot": {
+      "source": "pixel-perfection/default/default_steel_ingot.png",
+      "operation": "copy",
+      "file": "ready/items/iron_ingot.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 291,
+      "sha256": "63b265e05834e2c77599d324a1727727dce69c6f5316e9cbc4813c7129de6163"
+    },
+    "gold_ingot": {
+      "source": "pixel-perfection/default/default_gold_ingot.png",
+      "operation": "copy",
+      "file": "ready/items/gold_ingot.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 315,
+      "sha256": "29ab3a432f5eaa54978d1741d0687cd3c4a8be7fbf40ad379599d8f50886ad4c"
+    },
+    "diamond": {
+      "source": "pixel-perfection/default/default_diamond.png",
+      "operation": "copy",
+      "file": "ready/items/diamond.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 270,
+      "sha256": "fb8e5e417f0eaf3eb5e3dd1bbc74f3d61642a7db1c7f37fb3f80352611a23ffd"
+    },
+    "raw_gold": {
+      "source": "pixel-perfection/default/default_gold_lump.png",
+      "operation": "copy",
+      "file": "ready/items/raw_gold.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 236,
+      "sha256": "84b7fbbe99a3055949e69d945955d8f99cfba4a59cec20fd41ee2be9d9ec7e84"
+    },
+    "raw_iron": {
+      "source": "pixel-perfection/default/default_mineral_iron.png",
+      "operation": "copy",
+      "note": "Original iron mineral overlay used as a loose mineral item icon.",
+      "file": "ready/items/raw_iron.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 1242,
+      "sha256": "538f769433d3f7caebd3d427b2c0161154112810755afd613b84f061f31672bf"
+    },
+    "wheat": {
+      "source": "pixel-perfection/farming/farming_wheat.png",
+      "operation": "copy",
+      "file": "ready/items/wheat.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 376,
+      "sha256": "0f5df37275edd772483a880d173556aedb9a921da42e0c8c25bdbacdb5ace5e5"
+    },
+    "seed": {
+      "source": "pixel-perfection/farming/farming_wheat_seed.png",
+      "operation": "copy",
+      "file": "ready/items/seed.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 187,
+      "sha256": "ce765e7517abb1f1f2df9b09b3903934a944fb28e425907daeff29d293a42222"
+    },
+    "bread": {
+      "source": "pixel-perfection/farming/farming_bread.png",
+      "operation": "copy",
+      "file": "ready/items/bread.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 359,
+      "sha256": "096eb0ae7d51a19f49f6ae692f16b3a9e735445894b2713f37dfc26bdbe252cf"
+    },
+    "bow": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/bow.png",
+      "operation": "copy",
+      "file": "ready/items/bow.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 293,
+      "sha256": "95f2f0054b15cc5c0e5ce2eda98b7ab6d877e8c4aa2ec1deba88dc78efcd21bd"
+    },
+    "arrow": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/arrow.png",
+      "operation": "copy",
+      "file": "ready/items/arrow.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 312,
+      "sha256": "1f2d66777456064469d46965fa8aff9fdeeddd388877256de1d0f5c7cd5e42b4"
+    },
+    "bone": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/bone.png",
+      "operation": "copy",
+      "file": "ready/items/bone.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 262,
+      "sha256": "7eeb4663e6402560004d51761d026b1600d7c982ca0ed44098a6c0334bf91261"
+    },
+    "bone_meal": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/bone_meal.png",
+      "operation": "copy",
+      "file": "ready/items/bone_meal.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 166,
+      "sha256": "fac79b2f818c92a2dd0b54c52a43821abc8762df10a35094e206331da0642c9e"
+    },
+    "feather": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/feather.png",
+      "operation": "copy",
+      "file": "ready/items/feather.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 267,
+      "sha256": "f1dc1967ca31718dbca182792f87a02917d7e86b87747e5013d07e31b1b7159d"
+    },
+    "leather": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/leather.png",
+      "operation": "copy",
+      "file": "ready/items/leather.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 326,
+      "sha256": "aa4b2f8b131745417f9dedae91f4775b43d1c681dc559f0ce83e72d4874b4d1c"
+    },
+    "raw_meat": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/porkchop.png",
+      "operation": "copy",
+      "file": "ready/items/raw_meat.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 312,
+      "sha256": "2c7949ecb4c773e0322b6365fae17a656dfd6305a7dc5342be55bb1e2572f7b1"
+    },
+    "cooked_meat": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/cooked_porkchop.png",
+      "operation": "copy",
+      "file": "ready/items/cooked_meat.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 309,
+      "sha256": "7ddbe0b2ebf79b8a500f908e8c2c15668cc74a59e9206c86dacffcdc87e52e4f"
+    },
+    "raw_chicken": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/chicken.png",
+      "operation": "copy",
+      "file": "ready/items/raw_chicken.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 305,
+      "sha256": "25853b7908fb77082b654d9b6953334e91c657e130c2dc9cc8fd3e384d83caeb"
+    },
+    "cooked_chicken": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/cooked_chicken.png",
+      "operation": "copy",
+      "file": "ready/items/cooked_chicken.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 296,
+      "sha256": "dccd9456e4378d4d18fd95cfa1bd84241e2ada0e9e907b7e2a734269d955d051"
+    },
+    "beef": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/beef.png",
+      "operation": "copy",
+      "file": "ready/items/beef.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 285,
+      "sha256": "d788354ad8e05244eb69b82e3e4e972cc1e9cd56e12cb299b08d3dcbdf792826"
+    },
+    "steak": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/cooked_beef.png",
+      "operation": "copy",
+      "file": "ready/items/steak.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 290,
+      "sha256": "1e9eb8899ffb74b60c3128e407f97b9ec471e66ded4e39649952848c1a43ec14"
+    },
+    "mutton": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/mutton.png",
+      "operation": "copy",
+      "file": "ready/items/mutton.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 253,
+      "sha256": "2538fd7e864af59e7edfcf09c0b45ec4cea606ae47312e4d99b260079dca012d"
+    },
+    "cooked_mutton": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/cooked_mutton.png",
+      "operation": "copy",
+      "file": "ready/items/cooked_mutton.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 256,
+      "sha256": "b5c1ac7847f60230cb34badff937c9da524718753379ee85768a7f86f22d0480"
+    },
+    "melon_slice": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/melon_slice.png",
+      "operation": "copy",
+      "file": "ready/items/melon_slice.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 302,
+      "sha256": "01bd077de7f67ce9cd500e785245b1ad2e10b48d4096af91163821971ec4ea95"
+    },
+    "bucket": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/bucket.png",
+      "operation": "copy",
+      "file": "ready/items/bucket.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 288,
+      "sha256": "25391dae7b467753e2cf135641a85a83416bb3d6a8f3ab88842f933357ff3d26"
+    },
+    "water_bucket": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/water_bucket.png",
+      "operation": "copy",
+      "file": "ready/items/water_bucket.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 308,
+      "sha256": "47ae5314e4daeedf14a5ae81c12ff92975aeb2612308a11836db7977e4881ac9"
+    },
+    "compass": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/compass_16.png",
+      "operation": "copy",
+      "file": "ready/items/compass.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 314,
+      "sha256": "12defd901dc6358875f29b3c7454be310d762effed1c42610d851a5cb1da6ab6"
+    },
+    "redstone": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/redstone.png",
+      "operation": "copy",
+      "file": "ready/items/redstone.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 256,
+      "sha256": "401ef87d40f1e1809a09c1eef6acc4ef295d6854e168d5db5db4bc91de37ae89"
+    },
+    "flint": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/flint.png",
+      "operation": "copy",
+      "file": "ready/items/flint.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 281,
+      "sha256": "4a5265ca33fdb63900cc86ed0716f044634cc842e1aad0b4931d50ad8a50da94"
+    },
+    "flint_and_steel": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/flint_and_steel.png",
+      "operation": "copy",
+      "file": "ready/items/flint_and_steel.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 295,
+      "sha256": "95f6f5c4954e2de978a762993523be21d29a243f30381cea7484ffce71217405"
+    },
+    "gunpowder": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/gunpowder.png",
+      "operation": "copy",
+      "file": "ready/items/gunpowder.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 202,
+      "sha256": "977217404d142a6163ed8b9ec060fc5c45a3f45b1226b9253b03292527c9b852"
+    },
+    "string": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/string.png",
+      "operation": "copy",
+      "file": "ready/items/string.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 301,
+      "sha256": "fda903c48e025663c9fef226dfc48a392993a7b1eba6480e21f67bf20d87ff6f"
+    },
+    "snowball": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/snowball.png",
+      "operation": "copy",
+      "file": "ready/items/snowball.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 206,
+      "sha256": "eb2f2cd9b59b95dc085e1b13f29beb72a001f430307433d1d86dc8af186f755d"
+    },
+    "clay_ball": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/clay_ball.png",
+      "operation": "copy",
+      "file": "ready/items/clay_ball.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 198,
+      "sha256": "04316ecc3c719706c57652da6331745e7e1457e0de07491e87404b389391bf80"
+    },
+    "clay_brick": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/brick.png",
+      "operation": "copy",
+      "file": "ready/items/clay_brick.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 276,
+      "sha256": "2750d3cb108ffe893a14e0fc39c9b247c7845ef1ab5e7e47633bddd9ccf29ee4"
+    },
+    "charcoal": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/charcoal.png",
+      "operation": "copy",
+      "file": "ready/items/charcoal.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 264,
+      "sha256": "f8a0a2bfe64aaa76b77d35d3de92514d93e555d9ad1aca43c4d969cabdb0bf97"
+    },
+    "wood_pickaxe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/wooden_pickaxe.png",
+      "operation": "copy",
+      "file": "ready/items/wood_pickaxe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 317,
+      "sha256": "0e77c911b17b143022d20dd609dd471199c63fa59d1160d7fe4e0ce704a99e2a"
+    },
+    "wood_axe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/wooden_axe.png",
+      "operation": "copy",
+      "file": "ready/items/wood_axe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 319,
+      "sha256": "f932cfbdf7388176def32291f87b02db047dd9b28e842f17e35abead22ce4ca0"
+    },
+    "wood_shovel": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/wooden_shovel.png",
+      "operation": "copy",
+      "file": "ready/items/wood_shovel.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 308,
+      "sha256": "92ee604e8f78e752da5ce8c9b0d50705694da3d835b4f107de97d08ceb059bfd"
+    },
+    "wood_sword": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/wooden_sword.png",
+      "operation": "copy",
+      "file": "ready/items/wood_sword.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 319,
+      "sha256": "e1edbafe4b879d343bd1692b971eb20cf9f10bd798b6b69b3ca66a3a632afd94"
+    },
+    "wood_hoe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/wooden_hoe.png",
+      "operation": "copy",
+      "file": "ready/items/wood_hoe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 303,
+      "sha256": "2d0e304d5ae137199ab47288f9c4d5a4921c8a4f717c18afe48301824a33de6a"
+    },
+    "stone_pickaxe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/stone_pickaxe.png",
+      "operation": "copy",
+      "file": "ready/items/stone_pickaxe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 325,
+      "sha256": "197601249035ce35a957c8b7455676b24010bb25cbfd6d4ccff034c5480a28cc"
+    },
+    "stone_axe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/stone_axe.png",
+      "operation": "copy",
+      "file": "ready/items/stone_axe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 319,
+      "sha256": "966b1ce8673de1fbf1d2e4ec50795d2954208a1ae81eac411e5f1920632c01ef"
+    },
+    "stone_shovel": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/stone_shovel.png",
+      "operation": "copy",
+      "file": "ready/items/stone_shovel.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 323,
+      "sha256": "d3019bb889d752d93c7f9942258e1e235bd332e2e8b8749e0a2efb20fab71a3c"
+    },
+    "stone_sword": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/stone_sword.png",
+      "operation": "copy",
+      "file": "ready/items/stone_sword.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 305,
+      "sha256": "cbc0eda0015b9fc1bc2a018fff4dbb703b4ada70c65e18c4412ade5b6db75cbd"
+    },
+    "stone_hoe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/stone_hoe.png",
+      "operation": "copy",
+      "file": "ready/items/stone_hoe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 327,
+      "sha256": "e436abe205c663e0c7b9b8a892bf2818ada5bf8bf84d1747b9634a47b36bb0cf"
+    },
+    "iron_pickaxe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/iron_pickaxe.png",
+      "operation": "copy",
+      "file": "ready/items/iron_pickaxe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 320,
+      "sha256": "4c9c4cbc90feae2f56c19ec86098013c7d697a1c13b895d20f48b8f417a3de0a"
+    },
+    "iron_axe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/iron_axe.png",
+      "operation": "copy",
+      "file": "ready/items/iron_axe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 307,
+      "sha256": "e0e2056824824b1e9c0a5f6b168818c453a66a198187af2b62e041062b273ff0"
+    },
+    "iron_shovel": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/iron_shovel.png",
+      "operation": "copy",
+      "file": "ready/items/iron_shovel.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 311,
+      "sha256": "91ec04fbaa0d3100d532c1d799394892e0fe754908b29d535377772f28d2da89"
+    },
+    "iron_sword": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/iron_sword.png",
+      "operation": "copy",
+      "file": "ready/items/iron_sword.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 307,
+      "sha256": "c49f8ad6a4d2e7726c595a2d97dbd431ad822e703fb55edf76d8861cc20065e4"
+    },
+    "iron_hoe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/iron_hoe.png",
+      "operation": "copy",
+      "file": "ready/items/iron_hoe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 298,
+      "sha256": "db12ebd0870d395d0b51ff7d0359d84b694ec93e93124d5d06fd3bf67df77a7d"
+    },
+    "diamond_pickaxe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/diamond_pickaxe.png",
+      "operation": "copy",
+      "file": "ready/items/diamond_pickaxe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 339,
+      "sha256": "470e7de92d93f064de0124cbf89dea0468fe710d2ff2dd80760de78143175357"
+    },
+    "diamond_axe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/diamond_axe.png",
+      "operation": "copy",
+      "file": "ready/items/diamond_axe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 330,
+      "sha256": "093dfcf743bab008cfd70b5ac393bf4e225a8c960beb214139c0fd6b225c04ba"
+    },
+    "diamond_shovel": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/diamond_shovel.png",
+      "operation": "copy",
+      "file": "ready/items/diamond_shovel.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 315,
+      "sha256": "03032b23ee4c42ec4a325e80b7d3b4c1eca13239307c94f9ec6bfe437de3da60"
+    },
+    "diamond_sword": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/diamond_sword.png",
+      "operation": "copy",
+      "file": "ready/items/diamond_sword.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 312,
+      "sha256": "75228b7078b333a689e5b958f2d14ed5484fd12660e133e6a96cd308a43f8c35"
+    },
+    "diamond_hoe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/diamond_hoe.png",
+      "operation": "copy",
+      "file": "ready/items/diamond_hoe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 309,
+      "sha256": "767edb197fe70dff0d5c75fe6214aea10fae7a9471a84c3ea4cba0f06236d160"
+    },
+    "gold_pickaxe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/golden_pickaxe.png",
+      "operation": "copy",
+      "file": "ready/items/gold_pickaxe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 326,
+      "sha256": "26453cc3fd46fa23ec960ffe30801fdcbfb3602f99a97d2c875fc0b5c72a842d"
+    },
+    "gold_axe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/golden_axe.png",
+      "operation": "copy",
+      "file": "ready/items/gold_axe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 324,
+      "sha256": "4d16f35b309277de817b57ef2e71b42c8f0d09c242105577504b03c6446572b4"
+    },
+    "gold_shovel": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/golden_shovel.png",
+      "operation": "copy",
+      "file": "ready/items/gold_shovel.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 320,
+      "sha256": "82077a92ebea94826c6ff37bee0edd325552819a4d408de072484593a71df905"
+    },
+    "gold_sword": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/golden_sword.png",
+      "operation": "copy",
+      "file": "ready/items/gold_sword.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 294,
+      "sha256": "06e2038df90894fabd669c393a4df7dbfa207eed8fdb8b996f33bf42298f008a"
+    },
+    "gold_hoe": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/golden_hoe.png",
+      "operation": "copy",
+      "file": "ready/items/gold_hoe.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 335,
+      "sha256": "759605e118b2a7efec42e30a2df6c9a930cebbbe90c37fa576132ef53e6f3015"
+    },
+    "iron_helmet": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/iron_helmet.png",
+      "operation": "copy",
+      "file": "ready/items/iron_helmet.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 286,
+      "sha256": "ba4948c1385729fb8920ead27e175fc90458ea551f4771ce37ce029d1c3c45c8"
+    },
+    "iron_chestplate": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/iron_chestplate.png",
+      "operation": "copy",
+      "file": "ready/items/iron_chestplate.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 326,
+      "sha256": "94da989d8d0bab53b31079eb23e0d24398c22b96701136200cdb75ce591e4cf1"
+    },
+    "iron_leggings": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/iron_leggings.png",
+      "operation": "copy",
+      "file": "ready/items/iron_leggings.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 302,
+      "sha256": "7b090d0c5e83d10456720700f571cab52ec5f6575d44d0d14eadfa8d3369ebc4"
+    },
+    "iron_boots": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/iron_boots.png",
+      "operation": "copy",
+      "file": "ready/items/iron_boots.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 290,
+      "sha256": "b2f8c7b0613891c5c933074effc9e21573c0cdfb58c25766729299d775e52caf"
+    },
+    "diamond_helmet": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/diamond_helmet.png",
+      "operation": "copy",
+      "file": "ready/items/diamond_helmet.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 292,
+      "sha256": "7c96c3840eab4e31046366302868c40da13cbeeab814a52e201ba6abd3120adf"
+    },
+    "diamond_chestplate": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/diamond_chestplate.png",
+      "operation": "copy",
+      "file": "ready/items/diamond_chestplate.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 327,
+      "sha256": "d1f2f9a791e2ed33af31279e81bf01ad704773ca823156eab154a37686af71b5"
+    },
+    "diamond_leggings": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/diamond_leggings.png",
+      "operation": "copy",
+      "file": "ready/items/diamond_leggings.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 320,
+      "sha256": "c64da0248926dedbea68c0a0dadf48238cf2d8fc3d3dcdcbec774270b81d58b4"
+    },
+    "diamond_boots": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/diamond_boots.png",
+      "operation": "copy",
+      "file": "ready/items/diamond_boots.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 295,
+      "sha256": "d0c7fda013ce5620e5caa75ed502cfd6cc667e691da73a219c7603f9545b0d19"
+    },
+    "gold_helmet": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/golden_helmet.png",
+      "operation": "copy",
+      "file": "ready/items/gold_helmet.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 300,
+      "sha256": "2aee0d8cddc566d91d65f59f43efe2a21abce71a8240a1697e28dbe6a45830e4"
+    },
+    "gold_chestplate": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/golden_chestplate.png",
+      "operation": "copy",
+      "file": "ready/items/gold_chestplate.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 307,
+      "sha256": "46ea9245695978d1fa2738b738a8e4d7ffc11c4d69133ba1d7cb01d6f3367524"
+    },
+    "gold_leggings": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/golden_leggings.png",
+      "operation": "copy",
+      "file": "ready/items/gold_leggings.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 328,
+      "sha256": "508c9da0220d72a023a9323322a4d24e1a0987eeccee97ad90dc0f0eb53c7833"
+    },
+    "gold_boots": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/golden_boots.png",
+      "operation": "copy",
+      "file": "ready/items/gold_boots.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 259,
+      "sha256": "01a6239c60c97ae09e8960ac45ee6c2dacc300674f1616eb153cba3da134f1f3"
+    },
+    "leather_helmet": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/leather_helmet.png",
+      "operation": "copy",
+      "file": "ready/items/leather_helmet.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 283,
+      "sha256": "c6840d08204d156f03a943305e05486ba495bc751935f83ceff86572bbeedf7a"
+    },
+    "leather_chestplate": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/leather_chestplate.png",
+      "operation": "copy",
+      "file": "ready/items/leather_chestplate.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 304,
+      "sha256": "8cba4d07a49be679892a9c50735a3ebdfafb18d54a10fb10161980349af5085b"
+    },
+    "leather_leggings": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/leather_leggings.png",
+      "operation": "copy",
+      "file": "ready/items/leather_leggings.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 282,
+      "sha256": "af193a5051a8122ec23cf31edf58f55443cf8607eda6d5cdee486c68b96caa53"
+    },
+    "leather_boots": {
+      "source": "pixel-perfection-ce/assets/minecraft/textures/item/leather_boots.png",
+      "operation": "copy",
+      "file": "ready/items/leather_boots.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 285,
+      "sha256": "6abc1db64b7bdef136b8bba6dc4d1ff009ab9faccc001541377d7e75a1d97df7"
+    }
+  },
+  "ui": {
+    "heart": {
+      "source": "pixel-perfection/gui/heart.png",
+      "file": "ready/ui/heart.png",
+      "width": 9,
+      "height": 9,
+      "operation": "copy"
+    },
+    "bubble": {
+      "source": "pixel-perfection/gui/bubble.png",
+      "file": "ready/ui/bubble.png",
+      "width": 9,
+      "height": 9,
+      "operation": "copy"
+    },
+    "hunger": {
+      "source": "pixel-perfection/hunger_ng/hunger_ng_hunger_bar_image.png",
+      "file": "ready/ui/hunger.png",
+      "width": 18,
+      "height": 18,
+      "operation": "copy"
+    },
+    "hotbar": {
+      "source": "pixel-perfection/gui/gui_hotbar.png",
+      "file": "ready/ui/hotbar.png",
+      "width": 162,
+      "height": 22,
+      "operation": "copy"
+    },
+    "hotbar_selected": {
+      "source": "pixel-perfection/gui/gui_hotbar_selected.png",
+      "file": "ready/ui/hotbar_selected.png",
+      "width": 24,
+      "height": 24,
+      "operation": "copy"
+    },
+    "crosshair": {
+      "source": "pixel-perfection/gui/crosshair.png",
+      "file": "ready/ui/crosshair.png",
+      "width": 6,
+      "height": 6,
+      "operation": "copy"
+    },
+    "panel": {
+      "source": "pixel-perfection/gui/gui_formbg.png",
+      "file": "ready/ui/panel.png",
+      "width": 165,
+      "height": 170,
+      "operation": "copy"
+    }
+  },
+  "existing_texture_keys": [
+    "basalt",
+    "bed_head",
+    "bed_side",
+    "bed_top",
+    "beech_leaves",
+    "beech_log_side",
+    "beech_log_top",
+    "black_wool",
+    "blue_wool",
+    "bookshelf",
+    "cactus",
+    "chest_front",
+    "chest_side",
+    "chest_top",
+    "coal_ore",
+    "cobblestone",
+    "cobblestone_bricks",
+    "craft_side",
+    "craft_top",
+    "diamond_block",
+    "diamond_ore",
+    "dirt",
+    "door_lower",
+    "door_upper",
+    "farmland",
+    "furnace_front",
+    "furnace_side",
+    "furnace_top",
+    "glass",
+    "glowstone",
+    "gold_block",
+    "gold_ore",
+    "grass_side",
+    "grass_top",
+    "gravel",
+    "green_wool",
+    "hay_side",
+    "hay_top",
+    "ice_glacier",
+    "iron_block",
+    "iron_ore",
+    "ladder",
+    "lava",
+    "lever",
+    "maple_leaves",
+    "maple_log_side",
+    "maple_log_top",
+    "melon_side",
+    "melon_top",
+    "mossy_cobble",
+    "mud_bricks",
+    "oak_leaves",
+    "oak_log_side",
+    "oak_log_top",
+    "oak_planks",
+    "obsidian",
+    "pine_leaves",
+    "pine_log_side",
+    "pine_log_top",
+    "pine_planks",
+    "plants/aster",
+    "plants/grass_tall",
+    "plants/poppy",
+    "pumpkin_front",
+    "pumpkin_side",
+    "pumpkin_top",
+    "red_wool",
+    "redstone_lamp",
+    "redstone_lamp_on",
+    "redstone_ore",
+    "redstone_wire",
+    "redstone_wire_on",
+    "sand_ugly_2",
+    "sandstone",
+    "sapling",
+    "snow",
+    "stone_generic",
+    "tnt_side",
+    "tnt_top",
+    "torch",
+    "trapdoor",
+    "vines",
+    "water",
+    "wheat",
+    "white_concrete",
+    "wool",
+    "yellow_wool"
+  ],
+  "existing_keys_covered": [
+    "basalt",
+    "bed_head",
+    "bed_side",
+    "bed_top",
+    "beech_leaves",
+    "beech_log_side",
+    "beech_log_top",
+    "black_wool",
+    "blue_wool",
+    "bookshelf",
+    "cactus",
+    "chest_front",
+    "chest_side",
+    "chest_top",
+    "coal_ore",
+    "cobblestone",
+    "cobblestone_bricks",
+    "craft_side",
+    "craft_top",
+    "diamond_block",
+    "diamond_ore",
+    "dirt",
+    "door_lower",
+    "door_upper",
+    "farmland",
+    "furnace_front",
+    "furnace_side",
+    "furnace_top",
+    "glass",
+    "glowstone",
+    "gold_block",
+    "gold_ore",
+    "grass_side",
+    "grass_top",
+    "gravel",
+    "green_wool",
+    "hay_side",
+    "hay_top",
+    "ice_glacier",
+    "iron_block",
+    "iron_ore",
+    "ladder",
+    "lava",
+    "lever",
+    "maple_leaves",
+    "maple_log_side",
+    "maple_log_top",
+    "melon_side",
+    "melon_top",
+    "mossy_cobble",
+    "mud_bricks",
+    "oak_leaves",
+    "oak_log_side",
+    "oak_log_top",
+    "oak_planks",
+    "obsidian",
+    "pine_leaves",
+    "pine_log_side",
+    "pine_log_top",
+    "pine_planks",
+    "plants/aster",
+    "plants/grass_tall",
+    "plants/poppy",
+    "pumpkin_front",
+    "pumpkin_side",
+    "pumpkin_top",
+    "red_wool",
+    "redstone_lamp",
+    "redstone_lamp_on",
+    "redstone_ore",
+    "redstone_wire",
+    "redstone_wire_on",
+    "sand_ugly_2",
+    "sandstone",
+    "sapling",
+    "snow",
+    "stone_generic",
+    "tnt_side",
+    "tnt_top",
+    "torch",
+    "trapdoor",
+    "vines",
+    "water",
+    "wheat",
+    "white_concrete",
+    "wool",
+    "yellow_wool"
+  ],
+  "uncovered_existing_keys": [],
+  "new_texture_keys": [
+    "bed_head_side",
+    "birch_planks",
+    "cactus_top",
+    "copper_ore",
+    "craft_bottom",
+    "farmland_wet",
+    "furnace_bottom",
+    "furnace_front_active",
+    "grass_snowy_side",
+    "tnt_bottom",
+    "water_flowing"
+  ],
+  "known_item_gaps": [
+    "shield",
+    "bed"
+  ],
+  "deliberate_species_aliases": [
+    "maple_log_side",
+    "maple_log_top",
+    "maple_leaves"
+  ],
+  "notes": [
+    "All ready block and item tiles are 16x16.",
+    "Grass side and mineral overlays are already composited.",
+    "Chest faces are edge-padded from 14x14 to 16x16.",
+    "Water and lava static tiles use frame zero; original animation strips remain in ready/animations.",
+    "Birch log aliases use the white-barked aspen logs from the Minetest port; birch leaf colors are baked from the explicit birch leaf sprite.",
+    "Maple uses oak log faces and the port's autumn-red aspen foliage, as explicit species aliases.",
+    "Wildflower alias uses geranium; poppy alias uses rose.",
+    "Compass is a static north-oriented resource sprite, not a dynamic compass."
+  ]
+}

@@ -1,4 +1,4 @@
-import{B,solid}from './blocks.js';
+import{B,solid}from './blocks.js?v=7';
 const key=(x,y,z)=>[x,y,z].join(',');
 export class Fluids{
  constructor(world){this.world=world;this.queue=[];this.clock=0;this.ensure();}

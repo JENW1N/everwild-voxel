@@ -1,4 +1,4 @@
-import{B,BLOCKS}from './blocks.js';
+import{B,BLOCKS}from './blocks.js?v=7';
 export class GameAudio{
  constructor(){this.ctx=null;this.buffers=new Map();this.volume=.55;this.musicVolume=.2;this.ambient=null;this.music=null;this.lastVariant=-1;}
  async init(){if(this.ctx){await this.ctx.resume();return;}this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.master=this.ctx.createGain();this.master.gain.value=this.volume;this.master.connect(this.ctx.destination);this.ambient=new Audio('./assets/audio/birds-wind.ogg');this.ambient.loop=true;this.ambient.volume=this.volume*.24;this.ambient.play().catch(()=>{});const names=['select_001','open_001','close_001','drop_001','confirmation_001','error_001','chop','pig','cow','sheep','chicken_0','chicken_1','chicken_2','monster'];for(let i=0;i<3;i++)for(const n of ['footstep_grass','footstep_concrete','footstep_wood','footstep_snow','impactMining','impactWood_light','impactSoft_medium','impactGeneric_light','impactGlass_light'])names.push(n+'_'+String(i).padStart(3,'0'));await Promise.allSettled(names.map(n=>this.load(n)));}
@@ -11,6 +11,6 @@ export class GameAudio{
  hit(id){this.variant(id===B.GLASS?'impactGlass_light':BLOCKS[id]?.tool==='axe'?'impactWood_light':BLOCKS[id]?.tool==='pickaxe'?'impactMining':'impactSoft_medium',.45);}
  place(){this.variant('impactGeneric_light',.45);}
  tone(frequency=600,length=.08,type='sine',volume=.1){if(!this.ctx)return;const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type;o.frequency.setValueAtTime(frequency,this.ctx.currentTime);o.frequency.exponentialRampToValueAtTime(frequency*.65,this.ctx.currentTime+length);g.gain.setValueAtTime(volume,this.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,this.ctx.currentTime+length);o.connect(g);g.connect(this.master);o.start();o.stop(this.ctx.currentTime+length);}
- animal(kind){const clip=kind==='chicken'?'chicken_'+Math.floor(Math.random()*3):kind==='zombie'||kind==='crawler'?'monster':kind;this.play(clip,.36,.94+Math.random()*.12);}
+ animal(kind){const clip=kind==='chicken'?'chicken_'+Math.floor(Math.random()*3):kind==='zombie'||kind==='crawler'||kind==='skeleton'?'monster':kind;this.play(clip,.36,.94+Math.random()*.12);}
  underwater(inside){if(this.ambient)this.ambient.volume=this.volume*(inside?.04:.24);}
 }
