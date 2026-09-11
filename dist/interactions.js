@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {B,BLOCKS,ITEMS,solid} from './blocks.js?v=10';
-import {newStack} from './inventory.js?v=10';
+import {B,BLOCKS,ITEMS,solid} from './blocks.js?v=11';
+import {newStack} from './inventory.js?v=11';
 const positionKey=p=>[p.x,p.y,p.z].join(','),bedStep=r=>[[0,-1],[1,0],[0,1],[-1,0]][r||0];
 export function installInteractions(a){
  const consume=(list,index,n=1)=>{if(a.player.mode==='creative')return true;const s=list[index];if(!s||s.count<n)return false;s.count-=n;if(!s.count)list[index]=null;a.inventory.changed();return true;};
@@ -32,7 +32,7 @@ export function installInteractions(a){
   if(['seed','carrot'].includes(held.id)&&t.id===B.FARMLAND&&!a.world.get(t.x,t.y+1,t.z)){a.world.set(t.x,t.y+1,t.z,held.id==='carrot'?B.CARROTS:B.WHEAT);a.world.crops.set([t.x,t.y+1,t.z].join(','),0);consume(list,index);a.audio.place();return;}
   let id=typeof held.id==='number'?held.id:held.id==='water_bucket'?B.WATER:held.id==='lava_bucket'?B.LAVA:held.id==='bed'?B.BED:held.id==='redstone'?B.REDSTONE_WIRE:null;if(id===null)return;
   let pos={x:t.x+t.normal.x,y:t.y+t.normal.y,z:t.z+t.normal.z},state={};const rotation=(Math.round(-p.yaw/(Math.PI/2))%4+4)%4;
-  const slab=BLOCKS[id].shape==='slab';if(slab&&t.id===id&&((t.normal.y===1&&!a.world.stateAt(t.x,t.y,t.z).top)||(t.normal.y===-1&&a.world.stateAt(t.x,t.y,t.z).top))){const savedState=a.world.stateAt(t.x,t.y,t.z),full=({[B.SLAB]:B.PLANKS,[B.BIRCH_SLAB]:B.BIRCH_PLANKS,[B.SPRUCE_SLAB]:B.PINE_PLANKS})[id]??B.STONE;a.world.set(t.x,t.y,t.z,full);if(a.world.collides(p.position.x,p.position.y,p.position.z,.6,p.bodyHeight)){a.world.set(t.x,t.y,t.z,id,true,savedState);return;}consume(list,index);a.audio.place();return;}
+  const slab=BLOCKS[id].shape==='slab';if(slab&&t.id===id&&((t.normal.y===1&&!a.world.stateAt(t.x,t.y,t.z).top)||(t.normal.y===-1&&a.world.stateAt(t.x,t.y,t.z).top))){const savedState=a.world.stateAt(t.x,t.y,t.z),full=({[B.SLAB]:B.PLANKS,[B.BIRCH_SLAB]:B.BIRCH_PLANKS,[B.SPRUCE_SLAB]:B.PINE_PLANKS})[id]??B.STONE;a.world.set(t.x,t.y,t.z,full);if(a.world.collides(p.position.x,p.position.y,p.position.z,.6,p.bodyHeight)){a.world.set(t.x,t.y,t.z,id,true,savedState);return;}consume(list,index);a.audio.place(full);a.hand.swing();return;}
   if(BLOCKS[t.id].shape==='cross')pos={x:t.x,y:t.y,z:t.z};if(pos.y<1||pos.y>=96)return;const previous=a.world.get(pos.x,pos.y,pos.z),previousState=a.world.stateAt(pos.x,pos.y,pos.z);if(previous&&solid(previous))return;
   if([B.LOG,B.PINE_LOG,B.BIRCH_LOG,B.MAPLE_LOG].includes(id))state.axis=t.normal.x?'x':t.normal.z?'z':'y';
   if([B.LEAVES,B.PINE_LEAVES,B.BIRCH_LEAVES,B.MAPLE_LEAVES].includes(id))state.persistent=true;
@@ -46,6 +46,6 @@ export function installInteractions(a){
   if(id===B.DOOR){extra={...pos,y:pos.y+1,id:B.DOOR_TOP};if(a.world.get(extra.x,extra.y,extra.z)!==0||extra.y>=96)return;}
   a.world.set(pos.x,pos.y,pos.z,id,true,state);if(extra)a.world.set(extra.x,extra.y,extra.z,extra.id,true,{...state,partner:[pos.x,pos.y,pos.z]});
   if(a.world.collides(p.position.x,p.position.y,p.position.z,.6,p.bodyHeight)){a.world.set(pos.x,pos.y,pos.z,previous,true,previousState);if(extra)a.world.set(extra.x,extra.y,extra.z,0);return;}
-  if(id===B.WATER||id===B.LAVA){a.fluids.source(pos.x,pos.y,pos.z,id);if(p.mode!=='creative'){list[index]=newStack('bucket');inv.changed();}}else consume(list,index);a.audio.place();a.hand.swing();a.achievement('place','Putting down roots');
+  if(id===B.WATER||id===B.LAVA){a.fluids.source(pos.x,pos.y,pos.z,id);if(p.mode!=='creative'){list[index]=newStack('bucket');inv.changed();}}else consume(list,index);a.audio.place(id);if(id!==B.WATER&&id!==B.LAVA)a.effects.debris(pos.x,pos.y,pos.z,id,4);a.hand.swing();a.achievement('place','Putting down roots');
  };
 }

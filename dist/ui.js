@@ -1,4 +1,4 @@
-import{B,BLOCKS,ITEMS,tileName}from './blocks.js?v=10';import{RECIPES,requirements,itemName,newStack,SMELTING}from './inventory.js?v=10';import{itemIcon}from './procedural.js?v=10';
+import{B,BLOCKS,ITEMS,tileName}from './blocks.js?v=11';import{RECIPES,requirements,itemName,newStack,SMELTING}from './inventory.js?v=11';import{itemIcon}from './procedural.js?v=11';
 
 const $=id=>document.getElementById(id);
 

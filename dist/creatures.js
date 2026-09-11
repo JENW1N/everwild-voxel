@@ -1,5 +1,5 @@
-import{MobBatches}from './models.js?v=10';
-import * as THREE from 'three';import{B}from './blocks.js?v=10';import{hash}from './world.js?v=10';
+import{MobBatches}from './models.js?v=11';
+import * as THREE from 'three';import{B}from './blocks.js?v=11';import{hash}from './world.js?v=11';
 const TYPES={pig:{health:10,speed:1.15,width:.65,height:1.04,depth:1.52,drop:'raw_meat',count:2},sheep:{health:8,speed:1.05,width:.72,height:1.43,depth:1.65,drop:B.WOOL,count:2},cow:{health:12,speed:.8,width:.85,height:1.66,depth:1.65,drop:'leather',count:2},chicken:{health:4,speed:1.3,width:.4,height:.8,drop:'feather',count:2},zombie:{health:20,speed:1.7,width:.6,height:1.85,drop:'rotten_flesh',count:2,hostile:true},skeleton:{health:20,speed:1.45,width:.6,height:1.95,drop:'bone',count:2,hostile:true},crawler:{health:16,speed:1.8,width:.6,height:1.6,drop:'gunpowder',count:2,hostile:true}};
 export class Creatures{
  constructor(world,scene,audio){this.world=world;this.scene=scene;this.audio=audio;this.list=[];this.parts=[];this.clock=0;this.spawnClock=0;this.onDrop=()=>{};this.onExplode=()=>{};this.onShoot=()=>{};this.onHit=()=>{};this.batches=new MobBatches(scene);this.mesh={count:0};}
@@ -17,7 +17,7 @@ export class Creatures{
  restore(data){this.list=[];for(const d of data.slice(0,80)){if(!TYPES[d.kind]||!Array.isArray(d.position)||d.position.length!==3||!d.position.every(Number.isFinite))continue;const e=this.spawn(d.kind,Math.floor(d.position[0]),Math.floor(d.position[2]),{position:d.position,babyAge:Math.max(0,d.babyAge||0),love:Math.max(0,d.love||0),breedCooldown:Math.max(0,d.breedCooldown||0),persistent:!!d.persistent,sheared:!!d.sheared,graze:d.graze||0});if(e){e.health=Math.max(1,Math.min(e.type.health,d.health||e.type.health));e.yaw=e.targetYaw=d.yaw||0;}}this.draw();}
  hurt(e,damage,source,options={}){if(e.wildlife)return e.manager.hurt(e,damage,source,options);if(e.health<=0||e.invulnerable>0)return false;e.health-=damage;e.hurt=.4;e.invulnerable=.5;
   if(source&&options.knockback!==false){e.flee=e.type.hostile?0:3;const away=e.position.clone().sub(source);away.y=0;if(away.lengthSq()>.0001){away.normalize();e.impulse.addScaledVector(away,options.sprint?8:5);e.targetYaw=Math.atan2(-away.x,-away.z);e.vy=Math.max(e.vy,6);}}
-  this.audio.animal(e.kind);this.onHit(e,damage,options);if(e.health<=0){e.dying=.45;if(e.babyAge<=0){if(!(e.kind==='sheep'&&e.sheared))this.onDrop(e.position,e.type.drop,e.type.count);if(e.kind==='skeleton')this.onDrop(e.position,'arrow',2);if(['sheep','cow','chicken'].includes(e.kind))this.onDrop(e.position,e.kind==='sheep'?'mutton':e.kind==='cow'?'beef':'raw_chicken',1);}return true;}return false;
+  this.audio.animal(e.kind,e.position);this.onHit(e,damage,options);if(e.health<=0){e.dying=.45;if(e.babyAge<=0){if(!(e.kind==='sheep'&&e.sheared))this.onDrop(e.position,e.type.drop,e.type.count);if(e.kind==='skeleton')this.onDrop(e.position,'arrow',2);if(['sheep','cow','chicken'].includes(e.kind))this.onDrop(e.position,e.kind==='sheep'?'mutton':e.kind==='cow'?'beef':'raw_chicken',1);}return true;}return false;
  }
  collision(e,x=e.position.x,y=e.position.y,z=e.position.z){const scale=this.scale(e);return this.world.collides(x,y,z,e.type.width*scale,e.type.height*scale);}
  move(e,axis,amount){if(!amount)return false;const steps=Math.max(1,Math.ceil(Math.abs(amount)/.15)),delta=amount/steps,p=e.position;for(let i=0;i<steps;i++){const before=p[axis];p[axis]+=delta;if(this.collision(e)){let lo=0,hi=1;for(let n=0;n<12;n++){const mid=(lo+hi)/2;p[axis]=before+delta*mid;if(this.collision(e))hi=mid;else lo=mid;}p[axis]=before+delta*lo;return true;}}return false;}
@@ -42,7 +42,7 @@ export class Creatures{
     if(e.kind==='sheep'&&e.sheared){e.graze-=dt;if(e.graze<=0){const x=Math.floor(e.position.x),y=Math.floor(e.position.y)-1,z=Math.floor(e.position.z);if(this.world.get(x,y,z)===B.GRASS){this.world.set(x,y,z,B.DIRT);e.sheared=false;}e.graze=20+Math.random()*20;}}
    }
    if(target)e.targetYaw=Math.atan2(target.x-e.position.x,target.z-e.position.z)+Math.PI;
-   else if(e.decision<0){e.decision=2+Math.random()*5;if(!e.flee)e.targetYaw=e.yaw+(Math.random()-.5)*2.2;if(Math.random()<.12&&distance<12)this.audio.animal(e.kind);}
+   else if(e.decision<0){e.decision=2+Math.random()*5;if(!e.flee)e.targetYaw=e.yaw+(Math.random()-.5)*2.2;if(Math.random()<.12&&distance<12)this.audio.animal(e.kind,e.position);}
    if(!target&&!e.flee&&e.decision>3)moving=false;
    const turn=Math.atan2(Math.sin(e.targetYaw-e.yaw),Math.cos(e.targetYaw-e.yaw));e.yaw+=turn*Math.min(1,dt*5);speed*=moving?(e.flee?2.4:1):0;
    let dx=-Math.sin(e.yaw)*speed*dt,dz=-Math.cos(e.yaw)*speed*dt;if(!chase&&!e.flee&&grounded&&!this.collision(e,e.position.x+dx,e.position.y-2,e.position.z+dz))dx=dz=0;

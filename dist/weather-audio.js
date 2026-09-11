@@ -1,16 +1,17 @@
-export function installWeatherAudio(audio){
+import{B}from './blocks.js?v=11';
+export function installWeatherAudio(audio,app){
+ const bed=(buffer,frequency)=>{const c=audio.ctx,source=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();source.buffer=buffer;source.loop=true;filter.type='lowpass';filter.frequency.value=frequency;gain.gain.value=0;source.connect(filter);filter.connect(gain);gain.connect(audio.worldFilter);source.start();return{source,filter,gain};};
  audio.weather=(sky,covered,underwater,playing)=>{
-  if(!audio.ctx)return;
-  if(!audio.weatherSource){
-   const ctx=audio.ctx,length=ctx.sampleRate*3,buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);let brown=0;
-   for(let i=0;i<length;i++){brown=(brown+(Math.random()*2-1)*.035)/1.02;data[i]=(Math.random()*2-1)*.4+brown*2;}
-   const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();source.buffer=buffer;source.loop=true;filter.type='lowpass';filter.frequency.value=2400;gain.gain.value=0;source.connect(filter);filter.connect(gain);gain.connect(audio.master);source.start();audio.weatherSource=source;audio.weatherFilter=filter;audio.weatherGain=gain;
-  }
-  const t=audio.ctx.currentTime,level=playing?(sky.rainAmount*.14+sky.wind.length()*.008)*(underwater?.10:covered?.3:1):.003;audio.weatherGain.gain.setTargetAtTime(level,t,.4);audio.weatherFilter.frequency.setTargetAtTime(underwater?350:covered?900:2200,t,.4);
-  if(audio.ambient)audio.ambient.volume=audio.volume*(underwater?.025:covered?.065:.19)*(1-sky.rainAmount*.75);
+  if(!audio.ctx)return;const c=audio.ctx;
+  if(!audio.weatherSource){const length=c.sampleRate*3,buffer=c.createBuffer(1,length,c.sampleRate),data=buffer.getChannelData(0);let brown=0;for(let i=0;i<length;i++){brown=(brown+(Math.random()*2-1)*.035)/1.02;data[i]=(Math.random()*2-1)*.4+brown*2;}audio.noiseBuffer=buffer;const rain=bed(buffer,2400),surf=bed(buffer,650);audio.weatherSource=rain.source;audio.weatherFilter=rain.filter;audio.weatherGain=rain.gain;audio.surf=surf;}
+  const t=c.currentTime,active=playing&&!document.hidden,level=active?(sky.rainAmount*.14+sky.wind.length()*.008)*(underwater?.1:covered?.3:1):0;
+  audio.weatherGain.gain.setTargetAtTime(level,t,.4);audio.weatherFilter.frequency.setTargetAtTime(underwater?350:covered?900:2200,t,.4);
+  const birds=active&&!underwater&&!covered?(.025+.17*sky.daylight)*(1-sky.rainAmount*.85)*sky.daylight:0;audio.ambientGain.gain.setTargetAtTime(birds,t,.8);
+  if(t>(audio.shoreProbeAt||0)){audio.shoreProbeAt=t+.8;const p=app.player.position,w=app.world;let wet=0;for(const[dx,dz]of[[0,0],[8,0],[-8,0],[0,8],[0,-8]])if(w.waterAt(p.x+dx,p.y-.2,p.z+dz)||w.waterAt(p.x+dx,p.y-2,p.z+dz))wet++;audio.shoreWeight=wet/5;}
+  const swell=.62+.25*Math.sin(t*.73)+.13*Math.sin(t*.37+1),surf=active&&!covered?(audio.shoreWeight||0)*(.045+sky.wind.length()*.012)*swell:0;
+  audio.surf.gain.gain.setTargetAtTime(underwater&&active?.048:surf,t,.65);audio.surf.filter.frequency.setTargetAtTime(underwater?220:550+sky.rainAmount*300,t,.4);
+  audio.mix={birds,rain:level,surf:underwater&&active?.048:surf,active};
  };
- audio.thunder=()=>{
-  if(!audio.ctx)return;const ctx=audio.ctx,length=ctx.sampleRate*5,buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);let b=0;for(let i=0;i<length;i++){b=(b+(Math.random()*2-1)*.06)/1.03;data[i]=b*4;}
-  const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=220;gain.gain.setValueAtTime(.001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.7,ctx.currentTime+.18);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+4.8);source.connect(filter);filter.connect(gain);gain.connect(audio.master);source.start();source.stop(ctx.currentTime+5);
- };
+ audio.splash=(strength=1)=>{if(!audio.ctx||audio.ctx.state!=='running'||!audio.noiseBuffer||audio.voices.size>=28)return;const c=audio.ctx,source=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();source.buffer=audio.noiseBuffer;filter.type='bandpass';filter.frequency.setValueAtTime(900,c.currentTime);filter.frequency.exponentialRampToValueAtTime(250,c.currentTime+.35);filter.Q.value=.5;gain.gain.setValueAtTime(Math.min(.3,.1*strength),c.currentTime);gain.gain.exponentialRampToValueAtTime(.001,c.currentTime+.42);source.connect(filter);filter.connect(gain);gain.connect(audio.worldFilter);audio.track(source,[filter,gain]);source.start();source.stop(c.currentTime+.45);};
+ audio.thunder=()=>{if(!audio.ctx||audio.ctx.state!=='running'||audio.voices.size>=28)return;const c=audio.ctx,length=c.sampleRate*5,buffer=c.createBuffer(1,length,c.sampleRate),data=buffer.getChannelData(0);let b=0;for(let i=0;i<length;i++){b=(b+(Math.random()*2-1)*.06)/1.03;data[i]=b*4;}const source=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=220;gain.gain.setValueAtTime(.001,c.currentTime);gain.gain.exponentialRampToValueAtTime(.55,c.currentTime+.18);gain.gain.exponentialRampToValueAtTime(.001,c.currentTime+4.8);source.connect(filter);filter.connect(gain);gain.connect(audio.worldFilter);audio.track(source,[filter,gain]);source.start();source.stop(c.currentTime+5);};
 }

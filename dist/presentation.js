@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import {ITEMS} from './blocks.js?v=10';
-import {itemTextures} from './texture-pack.js?v=10';
-import {skinBox} from './models.js?v=10';
-import {heldItem,disposeHeld,spriteGeometry} from './held-items.js?v=10';
-import {playerModel,dressPlayer} from './pixel-ui.js?v=10';
+import {ITEMS} from './blocks.js?v=11';
+import {itemTextures} from './texture-pack.js?v=11';
+import {skinBox} from './models.js?v=11';
+import {heldItem,disposeHeld,spriteGeometry} from './held-items.js?v=11';
+import {playerModel,dressPlayer} from './pixel-ui.js?v=11';
 
 export class FirstPerson {
  constructor(renderer,materials,camera,icons){
-  Object.assign(this,{renderer,materials,mainCamera:camera,icons,id:null,held:null,offhandId:null,offhand:null,swingTime:0,swingLength:.28,lightLevel:1});
+  Object.assign(this,{renderer,materials,mainCamera:camera,icons,id:null,held:null,offhandId:null,offhand:null,swingTime:0,swingLength:.28,lightLevel:1,displayLight:1,equip:0,swayX:0,swayY:0,landing:0,landingVelocity:0,sprintWeight:0});
   this.scene=new THREE.Scene();this.camera=new THREE.PerspectiveCamera(70,camera.aspect,.01,10);this.root=new THREE.Group();this.scene.add(this.root);
   this.light=new THREE.HemisphereLight(0xc6ddeb,0x716556,1.9);this.scene.add(this.light);const key=new THREE.DirectionalLight(0xffead5,2.5);key.position.set(-3,5,3);this.scene.add(key);this.keyLight=key;
   this.arm=new THREE.Group();this.root.add(this.arm);this.arm.position.set(.58,-.62,-.12);this.arm.rotation.set(2.0,0,.3,'YXZ');
@@ -16,21 +16,27 @@ export class FirstPerson {
   this.bowTextures=[itemTextures.bow,...[0,1,2].map(n=>itemTextures['bow_pulling_'+n])].map(url=>{const t=new THREE.TextureLoader().load(url);t.magFilter=t.minFilter=THREE.NearestFilter;t.colorSpace=THREE.SRGBColorSpace;return t;});
  }
  select(id){
-  if(id===this.id)return;disposeHeld(this.held,this.materials.map);this.held=null;this.id=id;if(id===undefined)return;
+  if(id===this.id)return;if(this.id!==null)this.equip=1;disposeHeld(this.held,this.materials.map);this.held=null;this.id=id;if(id===undefined)return;
   this.held=heldItem(id,this.materials,this.icons,.44);this.grip.add(this.held);
   if(typeof id==='number'){this.held.position.set(-.015,.075,-.09);this.held.rotation.set(.10,.6,0);}else if(id==='shield'){this.held.position.set(0,.12,-.10);this.held.rotation.y=-.3;}else{this.held.position.set(.075,.20,-.045);this.held.rotation.set(-.08,-.30,-.30);}
  }
  updateOffhand(id){if(id===this.offhandId)return;disposeHeld(this.offhand,this.materials.map);this.offhand=null;this.offhandId=id;if(id===undefined)return;this.offhand=heldItem(id,this.materials,this.icons,.44);this.root.add(this.offhand);}
+ reset(p){this.swingTime=this.equip=this.swayX=this.swayY=this.landing=this.landingVelocity=this.sprintWeight=0;this.lastYaw=p.yaw;this.lastPitch=p.pitch;}
+ land(speed){if(speed>3)this.landingVelocity-=Math.min(1.1,(speed-3)*.09);}
  swing(){this.swingTime=this.swingLength;}
  render(dt,p){
   this.select(p.inventory?.held?.id);this.updateOffhand(p.inventory?.offhand[0]?.id);this.swingTime=Math.max(0,this.swingTime-dt);const phase=this.swingTime>0?Math.sin((1-this.swingTime/this.swingLength)*Math.PI):0,walk=p.renderWalk??p.walk,moving=p.grounded?Math.min(1,Math.hypot(p.velocity.x,p.velocity.z)/4):0;
-  this.root.position.set(-phase*.18,Math.sin(walk*3.4)*.012*moving-phase*.04,phase*.05);this.root.rotation.set(-phase*.20,phase*.12,phase*.22);
+  const motion=p.settings?.viewBobbing!==false&&!p.settings?.reducedMotion,blend=1-Math.exp(-dt*12),dyaw=Math.atan2(Math.sin(p.yaw-(this.lastYaw??p.yaw)),Math.cos(p.yaw-(this.lastYaw??p.yaw))),dpitch=p.pitch-(this.lastPitch??p.pitch);this.lastYaw=p.yaw;this.lastPitch=p.pitch;
+  this.swayX=THREE.MathUtils.lerp(this.swayX,motion?THREE.MathUtils.clamp(dyaw/Math.max(.004,dt)*.0267,-.045,.045):0,blend);this.swayY=THREE.MathUtils.lerp(this.swayY,motion?THREE.MathUtils.clamp(dpitch/Math.max(.004,dt)*.0267,-.035,.035):0,blend);this.sprintWeight=THREE.MathUtils.lerp(this.sprintWeight,motion&&p.sprinting&&!p.usingItem&&!p.blocking?1:0,blend);this.equip=Math.max(0,this.equip-dt*4.5);
+  for(let t=0;t<dt;t+=.008){const h=Math.min(.008,dt-t);this.landingVelocity+=(-this.landing*110-this.landingVelocity*18)*h;this.landing+=this.landingVelocity*h;}if(!motion)this.landing=this.landingVelocity=0;
+  const dip=motion?Math.sin(this.equip*Math.PI*.5)*.20:0,swing=p.settings?.reducedMotion?phase*.25:phase;
+  this.root.position.set(-swing*.18+this.swayX,(motion?Math.sin(walk*3.4)*.012*moving:0)-swing*.04-dip+this.landing-this.sprintWeight*.06+this.swayY,swing*.05+this.sprintWeight*.025);this.root.rotation.set(-swing*.20-this.sprintWeight*.1,swing*.12-this.swayX,swing*.22+this.swayX*.5);
   this.grip.quaternion.copy(this.arm.quaternion).invert();const bow=p.usingItem&&this.id==='bow',eating=p.usingItem&&!!ITEMS[this.id]?.food,blocking=p.blocking;
-  this.arm.scale.setScalar(.85);this.arm.position.set(bow?.26:.28,eating?-.49+Math.sin((p.useTime||0)*22)*.018:-.62,bow?-.24:-.12);this.arm.rotation.set(bow?1.76:eating?1.80:2.0,bow?-.20:0,bow?.48:.30,'YXZ');
+  this.arm.scale.setScalar(.85);this.arm.position.set(bow?.26:.28,eating?-.49+(p.settings?.reducedMotion?0:Math.sin((p.useTime||0)*22)*.018):-.62,bow?-.24:-.12);this.arm.rotation.set(bow?1.76:eating?1.80:2.0,bow?-.20:0,bow?.48:.30,'YXZ');
   this.grip.quaternion.copy(this.arm.quaternion).invert();if(this.id==='bow'&&this.held?.material){const stage=bow?(p.useTime>=.9?3:p.useTime>=.5?2:1):0;const texture=this.bowTextures[stage];this.held.material.map=texture;if(texture.image&&this.held.userData.bowStage!==stage){this.held.geometry.dispose();this.held.geometry=spriteGeometry(texture.image,.44);this.held.userData.bowStage=stage;}}
   if(this.id==='shield'&&this.held){this.held.position.set(blocking?-.24:0,blocking?.3:.12,blocking?-.24:-.10);this.held.rotation.y=blocking?0:-.3;}
   if(this.offhand){this.offhand.position.set(blocking?-.20:-.48,blocking?-.10:-.35,blocking?-.60:-.68);this.offhand.rotation.set(0,blocking?.1:.3,blocking?-.05:.08);}
-  this.light.intensity=.60+this.lightLevel*1.35;this.keyLight.intensity=.2+this.lightLevel*2.3;this.camera.aspect=this.mainCamera.aspect;this.camera.updateProjectionMatrix();this.renderer.autoClear=false;this.renderer.clearDepth();this.renderer.render(this.scene,this.camera);this.renderer.autoClear=true;
+  this.displayLight=THREE.MathUtils.lerp(this.displayLight,this.lightLevel,1-Math.exp(-dt*5));this.light.intensity=.60+this.displayLight*1.35;this.keyLight.intensity=.2+this.displayLight*2.3;this.camera.aspect=this.mainCamera.aspect;this.camera.updateProjectionMatrix();this.renderer.autoClear=false;this.renderer.clearDepth();this.renderer.render(this.scene,this.camera);this.renderer.autoClear=true;
  }
 }
 export class ThirdPerson {

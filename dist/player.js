@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {B,BLOCKS} from './blocks.js?v=10';
+import {B,BLOCKS} from './blocks.js?v=11';
 
 // Gameplay advances in 20 fixed ticks per second; the camera interpolates between them.
 export class Player {
@@ -29,7 +29,7 @@ export class Player {
      for(const height of [.5,.6]){const oldY=this.position.y;let clearance=true;for(let d=.1;d<=height+.001;d+=.1)if(this.collision(this.position.x,oldY+d,this.position.z)){clearance=false;break;}if(!clearance)continue;this.position.y=oldY+height;this.position[axis]+=inc;if(!this.collision()){this.moveAxis('y',-height);this.stepOffset+=this.position.y-oldY;continue substep;}this.position.y=oldY;this.position[axis]=before;}
     }
     let lo=0,hi=1;for(let n=0;n<14;n++){const mid=(lo+hi)/2;this.position[axis]=before+inc*mid;if(this.collision())hi=mid;else lo=mid;}this.position[axis]=before+inc*lo;
-    if(axis==='y'&&inc<0){if(!this.grounded){const fall=this.fallStart-this.position.y;if(fall>3&&!this.water)this.damage(Math.ceil(fall-3-.001),'a long fall');this.onLand();}this.grounded=true;this.fallStart=this.position.y;}
+    if(axis==='y'&&inc<0){if(!this.grounded){const fall=this.fallStart-this.position.y;if(fall>3&&!this.water)this.damage(Math.ceil(fall-3-.001),'a long fall');this.onLand(Math.max(0,-this.velocity.y),fall);}this.grounded=true;this.fallStart=this.position.y;}
     this.velocity[axis]=0;return true;
    }
   }return false;
@@ -82,8 +82,8 @@ export class Player {
  update(dt){
   if(this.previous.distanceToSquared(this.position)>16)this.previous.copy(this.position);this.accumulator+=Math.min(dt,.25);
   while(this.accumulator>=.05){this.previous.copy(this.position);this.previousWalk=this.walk;this.tick(.05);this.accumulator-=.05;}
-  const alpha=this.accumulator/.05;this.renderWalk=THREE.MathUtils.lerp(this.previousWalk,this.walk,alpha);this.renderPosition.lerpVectors(this.previous,this.position,alpha);this.stepOffset*=Math.exp(-dt*16);const moving=Math.hypot(this.velocity.x,this.velocity.z);const bob=this.grounded&&this.settings?.viewBobbing!==false?Math.sin(this.renderWalk*3.4)*Math.min(.035,moving*.008):0;
+  const alpha=this.accumulator/.05;this.renderWalk=THREE.MathUtils.lerp(this.previousWalk,this.walk,alpha);this.renderPosition.lerpVectors(this.previous,this.position,alpha);this.stepOffset*=Math.exp(-dt*16);const moving=Math.hypot(this.velocity.x,this.velocity.z);const bob=this.grounded&&this.settings?.viewBobbing!==false&&!this.settings?.reducedMotion?Math.sin(this.renderWalk*3.4)*Math.min(.035,moving*.008):0;
   this.eyeHeight=THREE.MathUtils.lerp(this.eyeHeight,this.vehicle?1.02:this.sneaking?1.27:1.62,1-Math.exp(-dt*14));this.camera.position.copy(this.renderPosition);this.camera.position.y+=this.eyeHeight+bob-Math.min(.3,this.stepOffset*.45);
-  this.camera.rotation.order='YXZ';this.camera.rotation.set(this.pitch,this.yaw,Math.sin(this.hurtTime/.35*Math.PI)*.055);if(this.settings){const bow=this.usingItem&&this.inventory?.held?.id==='bow',targetFov=(this.settings.fov+(this.sprinting?7:0))*(this.observing?.55:bow?1-Math.min(1,this.useTime||0)**2*.15:1);this.camera.fov=THREE.MathUtils.lerp(this.camera.fov,targetFov,1-Math.exp(-dt*8));this.camera.updateProjectionMatrix();}
+  this.camera.rotation.order='YXZ';this.camera.rotation.set(this.pitch,this.yaw,this.settings?.reducedMotion?0:Math.sin(this.hurtTime/.35*Math.PI)*.055);if(this.settings){const bow=this.usingItem&&this.inventory?.held?.id==='bow',targetFov=(this.settings.fov+(this.sprinting&&!this.settings.reducedMotion?7:0))*(this.observing?.55:bow?1-Math.min(1,this.useTime||0)**2*.15:1);this.camera.fov=THREE.MathUtils.lerp(this.camera.fov,targetFov,1-Math.exp(-dt*8));this.camera.updateProjectionMatrix();}
  }
 }

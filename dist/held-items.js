@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {blockGeometry} from './effects.js?v=10';
+import {blockGeometry} from './effects.js?v=11';
 
 // Extrude each opaque sprite boundary, so tools retain their pixel profile from the side.
 export function spriteGeometry(image,size){

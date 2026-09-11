@@ -59,6 +59,16 @@ The atmosphere uses distance and altitude rather than a short, uniform fog wall.
 
 Detailed chunks and distant tiles build incrementally. Terrain edits survive loading and distance changes, and horizon generation creates no distant creatures, loot, or active simulation.
 
+## Feel and presentation
+
+Held items ease into view, respond subtly to turning and sprinting, and settle after a landing. Material footsteps and landing sounds distinguish wood, stone, grass and loose ground. Hand lighting adapts smoothly between daylight and shelter. Core movement and combat timings remain the same.
+
+Creature sounds have stereo direction, distance falloff and wall occlusion. Outdoor birds fade at night and under cover; wind, rain, nearby water and underwater sound share a smooth ambience mix. Entering water produces a short splash. Optional music and ambient recordings follow the master volume.
+
+Collected items appear in a compact grouped feed, counting only items that actually fit in the inventory. Hits, placement and autosaves have quiet visual feedback. Mining cracks and progress clear when aiming away, opening a panel or finishing a block.
+
+Starting, loading and respawning use an arrival screen while the surrounding terrain meshes are prepared. Save data remains compatible. Settings includes Reduced motion and Reduced flashes; the initial values follow the device's reduced-motion preference. The motion setting removes optional camera/hand movement and decorative UI/drop animation, while the flash setting suppresses lightning and TNT flicker.
+
 ## Farming and animals
 
 Till dirt or grass with a hoe. Farmland stays moist within four blocks of water; rain also irrigates exposed soil. Plant seeds for wheat or plant carrots. Crops advance through visible stages and need daylight or nearby torches. Bone meal speeds them up. Harvest mature wheat for bread and breeding, and mature carrots for food and replanting.
