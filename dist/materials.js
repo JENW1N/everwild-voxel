@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+import {BLOCKS,tileName}from './blocks.js';
+import{generatedNames,paintTile}from './procedural.js';
+export const ATLAS_COLS=16,TILE=16,CELL=32;
+export async function makeMaterials(){
+ const names=[...new Set(BLOCKS.flatMap(b=>[b.tex,b.top,b.bottom,b.front]).filter(Boolean))];const atlas=document.createElement('canvas');atlas.width=atlas.height=512;const ctx=atlas.getContext('2d');ctx.imageSmoothingEnabled=false;const tiles={},icons={};
+ await Promise.all(names.map(async(name,i)=>{const tile=document.createElement('canvas');tile.width=tile.height=16;const c=tile.getContext('2d');if(generatedNames.has(name)){paintTile(name,c);}else{const img=new Image();img.src='./assets/blocks/'+name+'.png';await img.decode();c.drawImage(img,0,0,16,16);}tiles[name]=i;const x=(i%16)*32,y=Math.floor(i/16)*32;ctx.drawImage(tile,x+8,y+8);ctx.drawImage(tile,0,0,1,16,x,y+8,8,16);ctx.drawImage(tile,15,0,1,16,x+24,y+8,8,16);ctx.drawImage(tile,0,0,16,1,x+8,y,16,8);ctx.drawImage(tile,0,15,16,1,x+8,y+24,16,8);for(const[sx,sy,dx,dy]of[[0,0,0,0],[15,0,24,0],[0,15,0,24],[15,15,24,24]])ctx.drawImage(tile,sx,sy,1,1,x+dx,y+dy,8,8);icons[name]=tile.toDataURL();}));
+ const map=new THREE.CanvasTexture(atlas);map.magFilter=THREE.NearestFilter;map.minFilter=THREE.NearestMipmapLinearFilter;map.generateMipmaps=true;map.colorSpace=THREE.SRGBColorSpace;
+ const terrain=new THREE.MeshLambertMaterial({map,vertexColors:true,alphaTest:.3});const plants=new THREE.MeshLambertMaterial({map,vertexColors:true,alphaTest:.3,side:THREE.DoubleSide});const waterMap=await new THREE.TextureLoader().loadAsync('./assets/blocks/water.png');waterMap.colorSpace=THREE.SRGBColorSpace;waterMap.magFilter=THREE.NearestFilter;waterMap.wrapS=waterMap.wrapT=THREE.RepeatWrapping;const water=new THREE.MeshPhongMaterial({color:0x70b9ca,map:waterMap,transparent:true,opacity:.63,shininess:100,specular:0xa6d2e2,depthWrite:false,side:THREE.DoubleSide});water.onBeforeCompile=shader=>{shader.uniforms.waterTime={value:0};shader.vertexShader='uniform float waterTime;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y += sin(position.x*1.7+waterTime*1.4)*.025+cos(position.z*1.4+waterTime)*.018;');water.userData.shader=shader;};
+ function uv(id,face){const i=tiles[tileName(id,face)]||0,x=(i%16)*32+8,y=Math.floor(i/16)*32+8,e=.05;return[(x+e)/512,1-(y+16-e)/512,(x+16-e)/512,1-(y+e)/512];}
+ return{terrain,plants,water,tiles,icons,atlas,map,uv};
+}

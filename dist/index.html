@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="theme-color" content="#142b25"><meta name="description" content="Explore, mine, craft and build in Everwild, a living voxel world in your browser.">
+  <title>Everwild — A Voxel World</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%239dcc57' d='m16 2 14 7-14 7L2 9z'/%3E%3Cpath fill='%23815f3f' d='M2 9v15l14 7V16z'/%3E%3Cpath fill='%2352392a' d='M30 9v15l-14 7V16z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <canvas id="game" aria-label="Everwild voxel world"></canvas>
+  <div id="vignette"></div><div id="underwater"></div><div id="hurt"></div>
+  <div id="hud" class="hidden">
+    <div id="location"><strong>EVERWILD</strong><span id="biome">GREENWOOD</span><small id="coordinates"></small></div>
+    <div id="world-clock"><span id="clock-icon">☀</span><span id="clock-text">Day 1 · Morning</span></div>
+    <div id="target-label"></div><div id="crosshair"><i></i><b></b></div>
+    <div id="mine-progress"><div></div></div>
+    <div id="toast" role="status"></div>
+    <div id="survival"><div id="health"></div><div id="hunger"></div><div id="breath"></div><div id="experience"><span></span></div></div>
+    <div id="held-name"></div><div id="hotbar" aria-label="Hotbar"></div>
+    <div id="quickhelp"><kbd>E</kbd> Inventory <kbd>Esc</kbd> Pause <kbd>H</kbd> Help</div>
+    <div id="touch-controls" class="hidden"><div class="touch-stick" id="move-stick"><i></i></div><button id="touch-jump">↑</button><button id="touch-mine">Mine</button><button id="touch-place">Place</button><button id="touch-inventory">Bag</button></div>
+  </div>
+  <main id="menu" class="screen">
+    <div class="brand"><div class="eyebrow">A WORLD OF YOUR OWN</div><h1>EVERWILD</h1><div class="brand-rule"></div><p>Every block is a beginning.</p></div>
+    <div class="menu-box">
+      <button class="primary" id="play-survival"><span>Survival</span><small>Gather. Craft. Make it through the night.</small></button>
+      <button id="play-creative"><span>Creative</span><small>Unlimited blocks. Unlimited possibilities.</small></button>
+      <button id="continue-game" class="hidden">Continue world</button>
+      <div class="menu-small"><button id="open-settings">Settings</button><button id="open-help">How to play</button></div>
+    </div>
+    <div class="menu-footer"><span>Single player · Saved on this device</span><div><button id="world-tour">World tour</button><button id="open-import">Import world</button><button id="open-credits">Credits</button></div><span>Made with Astra</span></div>
+    <input type="file" id="import-file" accept="application/json,.json" hidden>
+  </main>
+  <div id="loading" class="screen"><div class="loading-block"></div><h2>Growing your world</h2><p id="loading-text">Shaping the hills…</p><div class="loading-track"><span></span></div></div>
+  <div id="tour-label" class="hidden"><span>EVERWILD · WORLD TOUR</span><button id="tour-exit">Esc · Return to title</button></div><div id="panel-root"></div>
+  <div id="error" class="screen hidden"><h2>This world couldn’t start</h2><p id="error-message"></p><button onclick="location.reload()">Try again</button></div>
+  <script type="module" src="./game.js?v=6"></script>
+</body>
+</html>
