@@ -1,4 +1,4 @@
-import{B,BLOCKS,ITEMS}from './blocks.js?v=9';
+import{B,BLOCKS,ITEMS}from './blocks.js?v=10';
 export const RECIPES=[];
 const recipe=(id,count,pattern,ingredients,station=false)=>RECIPES.push({id,count,pattern,ingredients,station});
 recipe(B.PLANKS,4,['L'],{L:B.LOG});recipe(B.PLANKS,4,['L'],{L:B.MAPLE_LOG});recipe(B.PINE_PLANKS,4,['L'],{L:B.PINE_LOG});recipe(B.BIRCH_PLANKS,4,['L'],{L:B.BIRCH_LOG});recipe('stick',4,['P','P'],{P:'planks'});recipe(B.CRAFT,1,['PP','PP'],{P:'planks'});recipe(B.TORCH,4,['C','S'],{C:'coal',S:'stick'});

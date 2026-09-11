@@ -1,5 +1,5 @@
-import {B,BLOCKS} from './blocks.js?v=9';
-import {hash,SEA,SIZE,HEIGHT} from './world.js?v=9';
+import {B,BLOCKS} from './blocks.js?v=10';
+import {hash,SEA,SIZE,HEIGHT} from './world.js?v=10';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
 const HABITATS=['Cedar Coast','Sunlit Atoll','Basalt Headlands','Cloudpine Highlands','Fern Valley','Amber Woodland'];
@@ -15,7 +15,7 @@ export class TidelandsTerrain {
   this.islandCache.set(key,island);return island;
  }
  nearest(x,z){let best=null,bestD=Infinity;const gx=Math.round((x-8)/184),gz=Math.round((z-8)/184);for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const i=this.island(gx+dx,gz+dz),D=Math.hypot((x-i.x)/(i.radius*1.04),(z-i.z)/(i.radius*.88));if(D<bestD){best=i;bestD=D;}}return {island:best,d:bestD};}
- column(x,z){
+ column(x,z,cache=true){
   x=Math.floor(x);z=Math.floor(z);const key=x+','+z;if(this.columns.has(key))return this.columns.get(key);
   const w=this.world,{island:i,d}=this.nearest(x,z),n=w.fbm(x*.034+23,z*.034-45,3),shore=d+n*.12;
   const shelf=12+w.fbm(x*.014-9,z*.014+88,3)*5,trench=smooth((d-1.05)/.4)*7;
@@ -25,7 +25,7 @@ export class TidelandsTerrain {
   if(i.gx===0&&i.gz===0){const spawn=Math.hypot(x-8,z-8);h-=10*Math.exp(-spawn*spawn/1600);if(spawn<18)h=36+(h-36)*smooth((spawn-10)/8);}
   h=clamp(Math.floor(h),4,83);
   const biome=h<SEA-9?'Deep Ocean':h<SEA-2?'Reef Shelf':h<SEA+3?'Tidal Strand':i.biome;
-  const result={h,biome,island:i,d};if(this.columns.size>120000){let n=0;for(const k of this.columns.keys()){this.columns.delete(k);if(++n>=30000)break;}}this.columns.set(key,result);return result;
+  const result={h,biome,island:i,d};if(cache){if(this.columns.size>160000){let n=0;for(const k of this.columns.keys()){this.columns.delete(k);if(++n>=2048)break;}}this.columns.set(key,result);}return result;
  }
  landmarks(island){
   const i=island,x=Math.round(i.x),z=Math.round(i.z),list=[];

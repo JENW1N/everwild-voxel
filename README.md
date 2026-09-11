@@ -51,6 +51,14 @@ Fish school in reefs, gulls circle feeding grounds, and sharks patrol deeper wat
 
 Weather changes gradually. Squalls reduce visibility, push boats, and bring thunder; roofs block rain, highlands receive snow, and rain waters exposed crops. Reflective water, depth tint, wind-driven foliage, sky lighting and local lights respond to the scene. Settings controls reflections, shadows, view distance, resolution and view bobbing.
 
+## Clearer horizons
+
+Desktop play now starts with **128 blocks (8 chunks) of full detail**, with a 160-block option in Settings. Surface-only island silhouettes extend the default view to about **480 blocks**; their terrain and vegetation are approximate until nearby chunks load. Touch devices start at 80 blocks of full detail. Older custom distance settings remain available.
+
+The atmosphere uses distance and altitude rather than a short, uniform fog wall. Clear weather retains nearby contrast; squalls and underwater views have their own visibility. Water uses camera-aligned refraction, softer distant ripples, reflection-edge blending, and a continuous distant ocean. Pixel textures remain crisp nearby while anisotropic filtering steadies oblique ground at a distance. Exterior cliff shading, shadow coverage, and celestial depth have also been corrected.
+
+Detailed chunks and distant tiles build incrementally. Terrain edits survive loading and distance changes, and horizon generation creates no distant creatures, loot, or active simulation.
+
 ## Farming and animals
 
 Till dirt or grass with a hoe. Farmland stays moist within four blocks of water; rain also irrigates exposed soil. Plant seeds for wheat or plant carrots. Crops advance through visible stages and need daylight or nearby torches. Bone meal speeds them up. Harvest mature wheat for bread and breeding, and mature carrots for food and replanting.

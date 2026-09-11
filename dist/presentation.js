@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import {ITEMS} from './blocks.js?v=9';
-import {itemTextures} from './texture-pack.js?v=9';
-import {skinBox} from './models.js?v=9';
-import {heldItem,disposeHeld,spriteGeometry} from './held-items.js?v=9';
-import {playerModel,dressPlayer} from './pixel-ui.js?v=9';
+import {ITEMS} from './blocks.js?v=10';
+import {itemTextures} from './texture-pack.js?v=10';
+import {skinBox} from './models.js?v=10';
+import {heldItem,disposeHeld,spriteGeometry} from './held-items.js?v=10';
+import {playerModel,dressPlayer} from './pixel-ui.js?v=10';
 
 export class FirstPerson {
  constructor(renderer,materials,camera,icons){

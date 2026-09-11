@@ -1,5 +1,5 @@
-import {B,BLOCKS,solid} from './blocks.js?v=9';
-import {newStack} from './inventory.js?v=9';
+import {B,BLOCKS,solid} from './blocks.js?v=10';
+import {newStack} from './inventory.js?v=10';
 import * as THREE from 'three';
 
 export const cropIds=[B.WHEAT,B.CARROTS];

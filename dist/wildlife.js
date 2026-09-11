@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {B} from './blocks.js?v=9';
-import {hash,SEA} from './world.js?v=9';
-import {MobBatches} from './models.js?v=9';
+import {B} from './blocks.js?v=10';
+import {hash,SEA} from './world.js?v=10';
+import {MobBatches} from './models.js?v=10';
 
 const geometryCache=new Map(),materialCache=new Map();
 function material(color){if(!materialCache.has(color))materialCache.set(color,(()=>{const m=new THREE.MeshStandardMaterial({color,roughness:.85});m.onBeforeCompile=s=>{s.vertexShader='varying vec3 skinPoint;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nskinPoint=position;');s.fragmentShader='varying vec3 skinPoint;\n'+s.fragmentShader;s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 cell=floor(skinPoint*24.0);float grain=fract(sin(dot(cell,vec3(12.9898,78.233,37.719)))*43758.5453);diffuseColor.rgb*=.91+grain*.15;');};m.customProgramCacheKey=()=> 'tidelands-wildlife-pixel-v1';return m;})());return materialCache.get(color);}
