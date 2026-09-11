@@ -1,4 +1,4 @@
-import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=7';
+import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=8';
 export const SIZE=16,HEIGHT=96,SEA=27;
 const fade=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 export function hash(x,z,seed=817){let h=Math.imul(x,374761393)^Math.imul(z,668265263)^seed;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295;}
@@ -19,6 +19,8 @@ export class World{
  }
  get(x,y,z){x=Math.floor(x);y=Math.floor(y);z=Math.floor(z);if(y<0)return B.BEDROCK;if(y>=HEIGHT)return 0;let cx=Math.floor(x/SIZE),cz=Math.floor(z/SIZE);return this.chunk(cx,cz).data[(x-cx*SIZE)+(z-cz*SIZE)*SIZE+y*SIZE*SIZE];}
  set(x,y,z,id,record=true,state=null){x=Math.floor(x);y=Math.floor(y);z=Math.floor(z);if(y<1||y>=HEIGHT)return false;let cx=Math.floor(x/SIZE),cz=Math.floor(z/SIZE);const c=this.chunk(cx,cz),pos=[x,y,z].join(',');const previous=c.data[(x-cx*SIZE)+(z-cz*SIZE)*SIZE+y*SIZE*SIZE];c.data[(x-cx*SIZE)+(z-cz*SIZE)*SIZE+y*SIZE*SIZE]=id;if(state)this.states.set(pos,{...state});else if(previous!==id)this.states.delete(pos);if(record)this.edits.set(pos,id);if(BLOCKS[id]?.light)this.lights.set(pos,{x,y,z,id});else this.lights.delete(pos);this.dirty.add(c.key);if(x%SIZE===0)this.dirty.add(this.key(cx-1,cz));if(((x%SIZE)+SIZE)%SIZE===15)this.dirty.add(this.key(cx+1,cz));if(z%SIZE===0)this.dirty.add(this.key(cx,cz-1));if(((z%SIZE)+SIZE)%SIZE===15)this.dirty.add(this.key(cx,cz+1));if(previous!==id)this.onChange?.(x,y,z,id,previous);return true;}
+ skyVisible(x,y,z){for(let yy=Math.floor(y);yy<HEIGHT;yy++){const id=this.get(x,yy,z);if(BLOCKS[id]?.solid&&![B.GLASS,B.GLASS_PANE].includes(id))return false;}return true;}
+ boxesAt(x,y,z,visual=false){const id=this.get(x,y,z),b=BLOCKS[id],state={...this.stateAt(x,y,z),visual};if(b?.shape==='fence'||b?.shape==='pane'){state.connections=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dz])=>{const n=this.get(x+dx,y,z+dz);return n===id||[B.FENCE_GATE,B.FENCE_GATE_OPEN].includes(n)||!!BLOCKS[n]?.solid&&!BLOCKS[n].shape&&(b.shape==='pane'||!BLOCKS[n].transparent);});}return boxesFor(id,state);}
  stateAt(x,y,z){return this.states.get([Math.floor(x),Math.floor(y),Math.floor(z)].join(','))||{};}
  setState(x,y,z,state){this.states.set([x,y,z].join(','),{...state});this.dirty.add(this.key(Math.floor(x/SIZE),Math.floor(z/SIZE)));this.onChange?.(x,y,z,this.get(x,y,z),this.get(x,y,z));}
  ray(origin,dir,max=6,includeLiquids=false){
@@ -29,7 +31,7 @@ export class World{
    const id=this.get(p.x,p.y,p.z);
    if(id&&(includeLiquids||!BLOCKS[id].liquid)){
     let nearest=null;
-    for(const box of boxesFor(id,this.stateAt(p.x,p.y,p.z))){let enter=0,leave=max,normal={x:0,y:0,z:0},valid=true;
+    for(const box of this.boxesAt(p.x,p.y,p.z,true)){let enter=0,leave=max,normal={x:0,y:0,z:0},valid=true;
      for(let i=0;i<3;i++){const a=axes[i],lo=p[a]+box[i],hi=p[a]+box[i+3];if(Math.abs(dir[a])<1e-10){if(origin[a]<lo||origin[a]>hi){valid=false;break;}continue;}
       let t1=(lo-origin[a])/dir[a],t2=(hi-origin[a])/dir[a];if(t1>t2)[t1,t2]=[t2,t1];if(t1>enter){enter=t1;normal={x:0,y:0,z:0};normal[a]=-Math.sign(dir[a]);}leave=Math.min(leave,t2);if(enter>leave){valid=false;break;}}
      if(valid&&leave>=0&&enter<=max&&(!nearest||enter<nearest.distance))nearest={...p,id,distance:enter,normal,box,point:{x:origin.x+dir.x*enter,y:origin.y+dir.y*enter,z:origin.z+dir.z*enter}};
@@ -41,7 +43,7 @@ export class World{
  collides(x,y,z,width=.6,height=1.8){const r=width/2,epsilon=1e-6;
   for(let bx=Math.floor(x-r+epsilon);bx<=Math.floor(x+r-epsilon);bx++)for(let by=Math.max(0,Math.floor(y)-1);by<=Math.floor(y+height-epsilon);by++)for(let bz=Math.floor(z-r+epsilon);bz<=Math.floor(z+r-epsilon);bz++){
    const id=this.get(bx,by,bz);if(!BLOCKS[id]?.solid)continue;
-   for(const b of boxesFor(id,this.stateAt(bx,by,bz)))if(x+r>bx+b[0]+epsilon&&x-r<bx+b[3]-epsilon&&y+height>by+b[1]+epsilon&&y<by+b[4]-epsilon&&z+r>bz+b[2]+epsilon&&z-r<bz+b[5]-epsilon)return true;
+   for(const b of this.boxesAt(bx,by,bz))if(x+r>bx+b[0]+epsilon&&x-r<bx+b[3]-epsilon&&y+height>by+b[1]+epsilon&&y<by+b[4]-epsilon&&z+r>bz+b[2]+epsilon&&z-r<bz+b[5]-epsilon)return true;
   }return false;
  }
  surface(x,z){let y=HEIGHT-1;while(y>0&&!solid(this.get(x,y,z)))y--;return y+1;}

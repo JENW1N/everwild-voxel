@@ -1,7 +1,7 @@
-import{B,BLOCKS,ITEMS}from './blocks.js?v=7';
+import{B,BLOCKS,ITEMS}from './blocks.js?v=8';
 export const RECIPES=[];
 const recipe=(id,count,pattern,ingredients,station=false)=>RECIPES.push({id,count,pattern,ingredients,station});
-recipe(B.PLANKS,4,['L'],{L:'log'});recipe('stick',4,['P','P'],{P:'planks'});recipe(B.CRAFT,1,['PP','PP'],{P:'planks'});recipe(B.TORCH,4,['C','S'],{C:'coal',S:'stick'});
+recipe(B.PLANKS,4,['L'],{L:B.LOG});recipe(B.PLANKS,4,['L'],{L:B.MAPLE_LOG});recipe(B.PINE_PLANKS,4,['L'],{L:B.PINE_LOG});recipe(B.BIRCH_PLANKS,4,['L'],{L:B.BIRCH_LOG});recipe('stick',4,['P','P'],{P:'planks'});recipe(B.CRAFT,1,['PP','PP'],{P:'planks'});recipe(B.TORCH,4,['C','S'],{C:'coal',S:'stick'});
 for(const [material,ingredient]of[['wood','planks'],['stone',B.COBBLE],['iron','iron_ingot'],['diamond','diamond'],['gold','gold_ingot']]){
  recipe(material+'_pickaxe',1,['MMM',' S ',' S '],{M:ingredient,S:'stick'},true);
  recipe(material+'_axe',1,['MM','MS',' S'],{M:ingredient,S:'stick'},true);
@@ -10,10 +10,12 @@ for(const [material,ingredient]of[['wood','planks'],['stone',B.COBBLE],['iron','
  recipe(material+'_hoe',1,['MM',' S',' S'],{M:ingredient,S:'stick'},true);
 }
 recipe(B.FURNACE,1,['CCC','C C','CCC'],{C:B.COBBLE},true);recipe(B.CHEST,1,['PPP','P P','PPP'],{P:'planks'},true);recipe(B.BRICK,4,['SS','SS'],{S:B.STONE});recipe(B.SANDSTONE,1,['SS','SS'],{S:B.SAND});recipe('bread',1,['WWW'],{W:'wheat'},true);recipe(B.HAY,1,['WWW','WWW','WWW'],{W:'wheat'},true);recipe('wheat',9,['H'],{H:B.HAY});recipe('bed',1,['WWW','PPP'],{W:B.WOOL,P:'planks'},true);recipe('bucket',1,['I I',' I '],{I:'iron_ingot'},true);recipe(B.TNT,1,['GSG','SGS','GSG'],{G:'gunpowder',S:B.SAND},true);recipe(B.BOOKSHELF,1,['PPP','LLL','PPP'],{P:'planks',L:'leather'},true);
-recipe(B.DOOR,3,['PP','PP','PP'],{P:'planks'},true);recipe(B.FENCE,3,['PSP','PSP'],{P:'planks',S:'stick'},true);recipe(B.SLAB,6,['PPP'],{P:'planks'},true);
+recipe(B.DOOR,3,['PP','PP','PP'],{P:'planks'},true);recipe(B.FENCE,3,['PSP','PSP'],{P:'planks',S:'stick'},true);recipe(B.SLAB,6,['PPP'],{P:B.PLANKS},true);
+for(const[planks,stairs,slab]of[[B.BIRCH_PLANKS,B.BIRCH_STAIRS,B.BIRCH_SLAB],[B.PINE_PLANKS,B.SPRUCE_STAIRS,B.SPRUCE_SLAB]]){recipe(stairs,4,['P  ','PP ','PPP'],{P:planks},true);recipe(slab,6,['PPP'],{P:planks},true);}
+recipe(B.FENCE_GATE,1,['SPS','SPS'],{S:'stick',P:'planks'},true);recipe('shears',1,[' I','I '],{I:'iron_ingot'});
 export const SMELTING={[B.COBBLE]:B.STONE,[B.LOG]:'charcoal',[B.PINE_LOG]:'charcoal',[B.BIRCH_LOG]:'charcoal',beef:'steak',mutton:'cooked_mutton',raw_chicken:'cooked_chicken',clay_ball:'clay_brick',[B.SAND]:B.GLASS,raw_iron:'iron_ingot',raw_gold:'gold_ingot',raw_meat:'cooked_meat'};
-export const FUEL={coal:8,charcoal:8,stick:.5,[B.LOG]:1.5,[B.PLANKS]:1.5,[B.PINE_PLANKS]:1.5,[B.PINE_LOG]:1.5,[B.BIRCH_LOG]:1.5,[B.MAPLE_LOG]:1.5};
-export function matches(id,ingredient){if(ingredient==='log')return[B.LOG,B.PINE_LOG,B.BIRCH_LOG,B.MAPLE_LOG].includes(+id);if(ingredient==='planks')return[7,45].includes(+id);return String(id)===String(ingredient);}
+export const FUEL={lava_bucket:100,[B.BIRCH_PLANKS]:1.5,coal:8,charcoal:8,stick:.5,[B.LOG]:1.5,[B.PLANKS]:1.5,[B.PINE_PLANKS]:1.5,[B.PINE_LOG]:1.5,[B.BIRCH_LOG]:1.5,[B.MAPLE_LOG]:1.5};
+export function matches(id,ingredient){if(ingredient==='log')return[B.LOG,B.PINE_LOG,B.BIRCH_LOG,B.MAPLE_LOG].includes(+id);if(ingredient==='planks')return[7,45,83].includes(+id);return String(id)===String(ingredient);}
 export function requirements(r){const counts={};for(const row of r.pattern)for(const symbol of row)if(symbol!==' '){const id=r.ingredients[symbol];counts[id]=(counts[id]||0)+1;}return counts;}
 export function itemName(id){return id==='log'?'Any log':id==='planks'?'Planks':ITEMS[id]?.name||String(id);}
 export function newStack(id,count=1){const item=ITEMS[id];if(!item)throw Error('Unknown item '+id);return{id:item.id,count,...(item.durability?{durability:item.durability}:{})};}
@@ -46,7 +48,7 @@ for(const[material,ingredient]of[['leather','leather'],['iron','iron_ingot'],['g
  recipe(material+'_helmet',1,['MMM','M M'],{M:ingredient},true);recipe(material+'_chestplate',1,['M M','MMM','MMM'],{M:ingredient},true);recipe(material+'_leggings',1,['MMM','M M','M M'],{M:ingredient},true);recipe(material+'_boots',1,['M M','M M'],{M:ingredient},true);
 }
 recipe('bow',1,[' ST','S T',' ST'],{S:'stick',T:'string'},true);recipe('arrow',4,['F','S','E'],{F:'flint',S:'stick',E:'feather'},true);recipe('shield',1,['PIP','PPP',' P '],{P:'planks',I:'iron_ingot'},true);
-recipe(B.OAK_STAIRS,4,['P  ','PP ','PPP'],{P:'planks'},true);recipe(B.STONE_STAIRS,4,['P  ','PP ','PPP'],{P:B.STONE},true);recipe(B.STONE_SLAB,6,['PPP'],{P:B.STONE},true);recipe(B.BRICK_STAIRS,4,['P  ','PP ','PPP'],{P:B.BRICK},true);
+recipe(B.OAK_STAIRS,4,['P  ','PP ','PPP'],{P:B.PLANKS},true);recipe(B.STONE_STAIRS,4,['P  ','PP ','PPP'],{P:B.STONE},true);recipe(B.STONE_SLAB,6,['PPP'],{P:B.STONE},true);recipe(B.BRICK_STAIRS,4,['P  ','PP ','PPP'],{P:B.BRICK},true);
 recipe(B.TRAPDOOR,2,['PPP','PPP'],{P:'planks'},true);recipe(B.LADDER,3,['S S','SSS','S S'],{S:'stick'},true);recipe(B.LEVER,1,['S','C'],{S:'stick',C:B.COBBLE});recipe(B.REDSTONE_LAMP,1,[' R ','RGR',' R '],{R:'redstone',G:B.WORK_LAMP},true);recipe(B.GLASS_PANE,16,['GGG','GGG'],{G:B.GLASS},true);
 recipe('bone_meal',3,['B'],{B:'bone'});recipe(B.TORCH,4,['C','S'],{C:'charcoal',S:'stick'});recipe('flint_and_steel',1,['I ',' F'],{I:'iron_ingot',F:'flint'});
 for(const[id,ingredient]of[[B.IRON_BLOCK,'iron_ingot'],[B.GOLD_BLOCK,'gold_ingot'],[B.DIAMOND_BLOCK,'diamond']]){recipe(id,1,['MMM','MMM','MMM'],{M:ingredient},true);recipe(ingredient,9,['M'],{M:id});}

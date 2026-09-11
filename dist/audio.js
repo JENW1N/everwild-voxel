@@ -1,4 +1,4 @@
-import{B,BLOCKS}from './blocks.js?v=7';
+import{B,BLOCKS}from './blocks.js?v=8';
 export class GameAudio{
  constructor(){this.ctx=null;this.buffers=new Map();this.volume=.55;this.musicVolume=.2;this.ambient=null;this.music=null;this.lastVariant=-1;}
  async init(){if(this.ctx){await this.ctx.resume();return;}this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.master=this.ctx.createGain();this.master.gain.value=this.volume;this.master.connect(this.ctx.destination);this.ambient=new Audio('./assets/audio/birds-wind.ogg');this.ambient.loop=true;this.ambient.volume=this.volume*.24;this.ambient.play().catch(()=>{});const names=['select_001','open_001','close_001','drop_001','confirmation_001','error_001','chop','pig','cow','sheep','chicken_0','chicken_1','chicken_2','monster'];for(let i=0;i<3;i++)for(const n of ['footstep_grass','footstep_concrete','footstep_wood','footstep_snow','impactMining','impactWood_light','impactSoft_medium','impactGeneric_light','impactGlass_light'])names.push(n+'_'+String(i).padStart(3,'0'));await Promise.allSettled(names.map(n=>this.load(n)));}

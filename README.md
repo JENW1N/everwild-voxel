@@ -1,4 +1,4 @@
-# Everwild — refined edition
+# Everwild — survival update
 
 A playable single-player voxel sandbox with Survival and Creative modes, a classic pixel interface, and locally bundled assets.
 
@@ -20,6 +20,7 @@ For local play, extract the game archive, install Node.js if needed, and double-
 | Hold right mouse | Eat, draw a bow, or raise a shield |
 | Release right mouse | Shoot the drawn bow |
 | 1–9 / wheel | Select a hotbar slot |
+| Middle mouse | Pick the targeted block; Survival selects a stack you own |
 | E | Inventory |
 | F | Swap main hand and offhand |
 | F5 | First-person, rear, and front camera views |
@@ -35,7 +36,20 @@ Survival starts empty. Gather logs, craft planks and sticks, and make a crafting
 
 Creative provides unlimited items, flight, and time/weather controls. Settings accepts a number or word as the next world's seed. Touch controls are available; a keyboard and mouse give the fullest control set.
 
-## What changed
+## Farming and animals
+
+Till dirt or grass with a hoe. Farmland stays moist within four blocks of water; rain also irrigates exposed soil. Plant seeds for wheat or plant carrots. Crops advance through visible stages and need daylight or nearby torches. Bone meal speeds them up. Harvest mature wheat for bread and breeding, and mature carrots for food and replanting.
+
+Wheat attracts cows and sheep, seeds attract chickens, and carrots attract pigs. Hold the food to lead them into a pen. Use it on two nearby adults to breed. Adults wait five minutes between breeding; young animals grow over about twenty minutes of active simulation, accelerated by feeding. Shears collect sheep wool without killing them; grazing grass regrows the coat. Fence gates open by hand or with redstone. Persistent farm animals and dropped item stacks are included in saves.
+
+Water flows seven blocks over a level surface; lava flows more slowly over three. Water touching a lava source creates obsidian, water against flowing lava creates cobblestone, and lava falling onto water creates stone. Two neighboring water sources can refill a source between them. Buckets collect source blocks. Lava buckets fuel a furnace for 100 smelts and return an empty bucket.
+
+## Features
+
+- Wheat and carrot growth textures, irrigated farmland, breeding and baby animals, sheep shearing and grazing, and saved animal state.
+- Animated water and lava, fluid reactions, lava buckets and furnace fuel, persistent dropped items, and improved source draining.
+- Combat knockback, critical-hit particles, drawn-bow textures and zoom, directional shield blocking, and sunlight protection for undead under roofs.
+- Birch and spruce planks, stairs and slabs; species-specific crafting; fence gates; connected fence and pane collisions; middle-click pick-block; furnace output merging.
 
 - A consistent 16×16 texture collection, detailed item sprites, a pixel font, brighter daylight, and stair-shaped village roofs.
 - A compact nine-slot hotbar; pixel hearts, hunger, armor, breath, XP and attack charge; equipment slots, offhand, a character preview, recipe grids, and inventory shortcuts.

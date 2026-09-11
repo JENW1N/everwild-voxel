@@ -1,16 +1,16 @@
 import * as THREE from 'three';
-import {B,BLOCKS} from './blocks.js?v=7';
+import {B,BLOCKS} from './blocks.js?v=8';
 
 // Gameplay advances in 20 fixed ticks per second; the camera interpolates between them.
 export class Player {
  constructor(world,camera){
   this.world=world;this.camera=camera;this.position=new THREE.Vector3(8,38,16);this.previous=this.position.clone();this.velocity=new THREE.Vector3();this.yaw=.2;this.pitch=-.08;
-  this.grounded=false;this.flying=false;this.mode='creative';this.health=20;this.hunger=20;this.saturation=5;this.exhaustion=0;this.air=20;this.xp=0;this.keys={};this.walk=0;this.fallStart=38;this.lastJump=0;this.jumpQueued=false;this.jumpDelay=0;this.damageTimer=0;this.water=false;this.eyeWater=false;this.sprinting=false;this.sneaking=false;this.blocking=false;this.blockTime=0;this.bodyHeight=1.8;this.touchMove={x:0,z:0};this.onDamage=()=>{};this.onStep=()=>{};this.onLand=()=>{};this.onBlock=()=>{};this.lastStep=0;this.regenTimer=0;this.starveTimer=0;this.accumulator=0;this.eyeHeight=1.62;this.inputBlocked=false;
+  this.grounded=false;this.flying=false;this.mode='creative';this.health=20;this.hunger=20;this.saturation=5;this.exhaustion=0;this.air=20;this.xp=0;this.keys={};this.walk=0;this.fallStart=38;this.lastJump=0;this.jumpQueued=false;this.jumpDelay=0;this.damageTimer=0;this.water=false;this.eyeWater=false;this.sprinting=false;this.sneaking=false;this.blocking=false;this.blockTime=0;this.bodyHeight=1.8;this.touchMove={x:0,z:0};this.onDamage=()=>{};this.onStep=()=>{};this.onLand=()=>{};this.onBlock=()=>{};this.lastStep=0;this.regenTimer=0;this.starveTimer=0;this.accumulator=0;this.eyeHeight=1.62;this.inputBlocked=false;this.hurtTime=0;this.drownClock=0;this.fireTime=0;this.fireClock=0;this.hungerEffect=0;
  }
  look(dx,dy,sensitivity=1){this.yaw-=dx*.002*sensitivity;this.pitch=THREE.MathUtils.clamp(this.pitch-dy*.002*sensitivity,-1.54,1.54);}
  jump(){const now=performance.now();if(this.mode==='creative'&&now-this.lastJump<300){this.flying=!this.flying;this.velocity.y=0;this.jumpQueued=false;}else this.jumpQueued=true;this.lastJump=now;}
  exhaust(n){if(this.mode==='survival')this.exhaustion+=n;}
- eat(item){this.hunger=Math.min(20,this.hunger+item.food);this.saturation=Math.min(this.hunger,this.saturation+(item.saturation||0));}
+ eat(item){if(item.hungerEffect)this.hungerEffect=30;this.hunger=Math.min(20,this.hunger+item.food);this.saturation=Math.min(this.hunger,this.saturation+(item.saturation||0));}
  damage(amount,reason='',source=null){
   if(this.mode==='creative'||this.damageTimer>0||amount<=0)return 0;
   const environmental=['a long fall','drowning','starvation'].includes(reason),inv=this.inventory;
@@ -18,7 +18,7 @@ export class Player {
    if((-Math.sin(this.yaw)*dx-Math.cos(this.yaw)*dz)/len>0){const s=inv?.held?.id==='shield'?inv.held:inv?.offhand[0];if(s){s.durability-=Math.ceil(amount)+1;if(s.durability<=0){if(inv.held===s)inv.slots[inv.selected]=null;else inv.offhand[0]=null;this.blocking=false;}inv.changed();this.onBlock();this.damageTimer=.25;return 0;}}
   }
   if(!environmental&&inv){const armor=inv.armorPoints,tough=inv.toughness,reduction=Math.min(20,Math.max(armor/5,armor-amount/(2+tough/4)));inv.wearArmor(amount);amount*=1-reduction/25;}
-  this.health=Math.max(0,this.health-amount);this.damageTimer=.5;this.exhaust(.1);this.onDamage(amount,reason);return amount;
+  this.health=Math.max(0,this.health-amount);this.damageTimer=.5;this.hurtTime=.35;if(source&&!environmental){const away=this.position.clone().sub(source);away.y=0;if(away.lengthSq()>.0001){away.normalize();this.velocity.x=this.velocity.x*.5+away.x*5;this.velocity.z=this.velocity.z*.5+away.z*5;this.velocity.y=Math.max(this.velocity.y,6);this.grounded=false;}}this.exhaust(.1);this.onDamage(amount,reason);return amount;
  }
  collision(x=this.position.x,y=this.position.y,z=this.position.z){return this.world.collides(x,y,z,.6,this.bodyHeight);}
  moveAxis(axis,value){if(!value)return false;const steps=Math.max(1,Math.ceil(Math.abs(value)/.15)),inc=value/steps;
@@ -35,15 +35,15 @@ export class Player {
   }return false;
  }
  tick(dt){
-  this.damageTimer=Math.max(0,this.damageTimer-dt);this.jumpDelay=Math.max(0,this.jumpDelay-dt);const k=this.keys,p=this.position;
-  this.water=this.world.get(p.x,p.y+.4,p.z)===B.WATER;this.eyeWater=this.world.get(p.x,p.y+this.eyeHeight,p.z)===B.WATER;
+  this.damageTimer=Math.max(0,this.damageTimer-dt);this.hurtTime=Math.max(0,this.hurtTime-dt);this.jumpDelay=Math.max(0,this.jumpDelay-dt);const k=this.keys,p=this.position;
+  this.water=this.world.get(p.x,p.y+.4,p.z)===B.WATER;this.lava=this.world.get(p.x,p.y+.4,p.z)===B.LAVA;this.eyeWater=this.world.get(p.x,p.y+this.eyeHeight,p.z)===B.WATER;
   this.sneaking=!!(k.ShiftLeft||k.ShiftRight)&&!this.flying;this.bodyHeight=this.sneaking?1.5:1.8;
   if(!this.sneaking&&this.collision()){this.sneaking=true;this.bodyHeight=1.5;}
   let forward=(k.KeyW?1:0)-(k.KeyS?1:0)-this.touchMove.z,side=(k.KeyD?1:0)-(k.KeyA?1:0)+this.touchMove.x;
   this.sprinting=!!(k.ControlLeft||k.ControlRight)&&forward>0&&!this.sneaking&&!this.blocking&&(this.mode==='creative'||this.hunger>6);
   const length=Math.max(1,Math.hypot(forward,side));forward/=length;side/=length;
   const moving=forward!==0||side!==0,ice=this.world.get(p.x,p.y-.05,p.z)===B.ICE;
-  let speed=this.flying?(this.sprinting?21.78:10.89):this.water?2.2:this.sneaking?1.295:this.sprinting?5.612:4.317;
+  let speed=this.flying?(this.sprinting?21.78:10.89):this.lava?1.3:this.water?2.2:this.sneaking?1.295:this.sprinting?5.612:4.317;
   if(this.blocking||this.usingItem)speed*=.2;
   const tx=(-Math.sin(this.yaw)*forward+Math.cos(this.yaw)*side)*speed,tz=(-Math.cos(this.yaw)*forward-Math.sin(this.yaw)*side)*speed;
   const blend=this.flying?.35:this.water?.2:this.grounded?(ice?.07:.454):.075;
@@ -51,7 +51,7 @@ export class Player {
   if(!moving){const friction=this.grounded?(ice?.98:.546):this.flying?.6:.91;this.velocity.x*=friction;this.velocity.z*=friction;}
   this.climbing=!!(BLOCKS[this.world.get(p.x,p.y,p.z)]?.climb||BLOCKS[this.world.get(p.x,p.y+1,p.z)]?.climb);
   if(this.flying){this.velocity.y=((k.Space?1:0)-(k.ShiftLeft?1:0))*speed;this.grounded=false;this.fallStart=p.y;}
-  else if(this.water){this.velocity.y*=.8;this.velocity.y-=.4;if(k.Space)this.velocity.y=Math.min(4,this.velocity.y+1.1);this.fallStart=p.y;}
+  else if(this.water||this.lava){this.velocity.y*=this.lava?.5:.8;this.velocity.y-=.4;if(k.Space)this.velocity.y=Math.min(4,this.velocity.y+1.1);this.fallStart=p.y;}
   else if(this.climbing){this.velocity.y=Math.max(this.velocity.y,this.sneaking?0:-3);if(k.Space||moving)this.velocity.y=2.8;this.fallStart=p.y;}
   else if((this.jumpQueued||k.Space)&&this.grounded&&this.jumpDelay===0){this.velocity.y=8.4;this.grounded=false;this.jumpDelay=.5;this.exhaust(this.sprinting?.2:.05);if(this.sprinting){this.velocity.x-=Math.sin(this.yaw)*4;this.velocity.z-=Math.cos(this.yaw)*4;}}
   this.jumpQueued=false;
@@ -62,15 +62,16 @@ export class Player {
   if(this.velocity.y>0)this.grounded=false;
   if(this.grounded)this.fallStart=p.y;else this.fallStart=Math.max(this.fallStart,p.y);
   this.moveAxis('y',this.velocity.y*dt);
-  if(!this.flying&&!this.water&&!this.climbing)this.velocity.y=Math.max(-78.4,(this.velocity.y-1.6)*.98);
+  if(!this.flying&&!this.water&&!this.lava&&!this.climbing)this.velocity.y=Math.max(-78.4,(this.velocity.y-1.6)*.98);
   if(this.flying&&this.collision(p.x,p.y-.002,p.z)&&this.velocity.y<=0){this.flying=false;this.grounded=true;}
   if(p.y<1){p.set(8,this.world.surface(8,16)+.02,16);this.velocity.set(0,0,0);this.previous.copy(p);}
   const distance=Math.hypot(p.x-bx,p.z-bz);if(this.grounded&&distance>.005){this.walk+=distance;const step=Math.floor(this.walk/1.8);if(step!==this.lastStep){this.lastStep=step;this.onStep(this.world.get(p.x,p.y-.05,p.z));}if(this.sprinting)this.exhaust(distance*.1);}else if(this.water)this.exhaust(distance*.01);
   this.blockTime=this.blocking?this.blockTime+dt:0;
   if(this.mode==='survival'){
    while(this.exhaustion>=4){this.exhaustion-=4;if(this.saturation>0)this.saturation=Math.max(0,this.saturation-1);else this.hunger=Math.max(0,this.hunger-1);}
-   if(this.eyeWater){this.air=Math.max(0,this.air-dt*20/15);if(this.air===0)this.damage(2,'drowning');}else this.air=Math.min(20,this.air+dt*8);
-   if(this.world.get(p.x,p.y,p.z)===B.LAVA)this.damage(4,'lava');
+   if(this.eyeWater){this.air=Math.max(0,this.air-dt*20/15);if(this.air===0){this.drownClock+=dt;if(this.drownClock>=1){this.damage(2,'drowning');this.drownClock=0;}}}else{this.air=Math.min(20,this.air+dt*8);this.drownClock=0;}
+   if(this.lava){this.fireTime=15;this.damage(4,'lava');}else if(this.water){this.fireTime=0;this.fireClock=0;}else if(this.fireTime>0){this.fireTime=Math.max(0,this.fireTime-dt);this.fireClock+=dt;if(this.fireClock>=1){this.fireClock=0;this.damage(1,'fire');}}
+   if(this.hungerEffect>0){this.hungerEffect=Math.max(0,this.hungerEffect-dt);this.exhaust(dt*.1);}
    if(this.hunger>=18&&this.health<20){this.regenTimer+=dt;const fast=this.hunger===20&&this.saturation>0;if(this.regenTimer>=(fast?.5:4)){const healed=fast?Math.min(this.saturation,6)/6:1;this.health=Math.min(20,this.health+healed);this.exhaust(healed*6);this.regenTimer=0;}}else this.regenTimer=0;
    if(this.hunger===0){this.starveTimer+=dt;if(this.starveTimer>=4){if(this.health>1)this.damage(1,'starvation');this.starveTimer=0;}}else this.starveTimer=0;
   }
@@ -80,6 +81,6 @@ export class Player {
   while(this.accumulator>=.05){this.previous.copy(this.position);this.tick(.05);this.accumulator-=.05;}
   const moving=Math.hypot(this.velocity.x,this.velocity.z);const bob=this.grounded&&this.settings?.viewBobbing!==false?Math.sin(this.walk*3.4)*Math.min(.04,moving*.009):0;
   this.eyeHeight=THREE.MathUtils.lerp(this.eyeHeight,this.sneaking?1.27:1.62,1-Math.exp(-dt*14));this.camera.position.lerpVectors(this.previous,this.position,this.accumulator/.05);this.camera.position.y+=this.eyeHeight+bob;
-  this.camera.rotation.order='YXZ';this.camera.rotation.set(this.pitch,this.yaw,0);if(this.settings){const targetFov=this.settings.fov+(this.sprinting?7:0);this.camera.fov=THREE.MathUtils.lerp(this.camera.fov,targetFov,1-Math.exp(-dt*8));this.camera.updateProjectionMatrix();}
+  this.camera.rotation.order='YXZ';this.camera.rotation.set(this.pitch,this.yaw,Math.sin(this.hurtTime/.35*Math.PI)*.055);if(this.settings){const bow=this.usingItem&&this.inventory?.held?.id==='bow',targetFov=(this.settings.fov+(this.sprinting?7:0))*(bow?1-Math.min(1,this.useTime||0)**2*.15:1);this.camera.fov=THREE.MathUtils.lerp(this.camera.fov,targetFov,1-Math.exp(-dt*8));this.camera.updateProjectionMatrix();}
  }
 }

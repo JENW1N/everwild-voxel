@@ -30,6 +30,17 @@ BLOCKS.push(
  d(80,'White concrete','white_concrete',{tool:'pickaxe',hardness:1.8}),d(81,'Mossy cobblestone','mossy_cobble',{tool:'pickaxe',hardness:2}),
  d(82,'Vines','vines',{shape:'ladder',transparent:true,solid:false,hardness:.2,climb:true})
 );
+Object.assign(B,{BIRCH_PLANKS:83,BIRCH_STAIRS:84,SPRUCE_STAIRS:85,BIRCH_SLAB:86,SPRUCE_SLAB:87,FENCE_GATE:88,FENCE_GATE_OPEN:89,CARROTS:90});
+BLOCKS.push(
+ d(83,'Birch planks','birch_planks',{tool:'axe',hardness:2}),
+ d(84,'Birch stairs','birch_planks',{shape:'stairs',tool:'axe',hardness:2}),
+ d(85,'Spruce stairs','pine_planks',{shape:'stairs',tool:'axe',hardness:2}),
+ d(86,'Birch slab','birch_planks',{shape:'slab',height:.5,tool:'axe',hardness:2}),
+ d(87,'Spruce slab','pine_planks',{shape:'slab',height:.5,tool:'axe',hardness:2}),
+ d(88,'Oak fence gate','oak_planks',{shape:'gate',interact:'gate',tool:'axe',hardness:2}),
+ d(89,'Oak fence gate','oak_planks',{shape:'gateOpen',interact:'gate',tool:'axe',hardness:2,drop:88,hidden:true}),
+ d(90,'Carrots','carrot_stage_3',{shape:'cross',solid:false,transparent:true,hardness:0,drop:'carrot',hidden:true})
+);
 export const ITEMS={};
 for(const b of BLOCKS) ITEMS[b.id]=b;
 for(const [id,name] of Object.entries({stick:'Stick',coal:'Coal',raw_iron:'Raw iron',iron_ingot:'Iron ingot',raw_gold:'Raw gold',gold_ingot:'Gold ingot',diamond:'Diamond',apple:'Apple',bread:'Bread',raw_meat:'Raw porkchop',cooked_meat:'Cooked porkchop',wheat:'Wheat',seed:'Seeds',feather:'Feather',leather:'Leather',string:'String',gunpowder:'Gunpowder',bucket:'Bucket',water_bucket:'Water bucket',bed:'Bed',compass:'Compass'})) ITEMS[id]={id,name,stack:['bed','bucket','water_bucket'].includes(id)?1:64};
@@ -39,7 +50,7 @@ for(const [id,name,extra]of[
  ['bow','Bow',{stack:1,durability:384,weapon:'bow'}],['arrow','Arrow',{}],['shield','Shield',{stack:1,durability:336,shield:true}],
  ['bone','Bone',{}],['bone_meal','Bone meal',{}],['redstone','Redstone dust',{}],['flint','Flint',{}],['flint_and_steel','Flint and steel',{stack:1,durability:64}],
  ['melon_slice','Melon slice',{food:2,saturation:1.2}],['cooked_chicken','Cooked chicken',{food:6,saturation:7.2}],['raw_chicken','Raw chicken',{food:2,saturation:1.2}],['beef','Raw beef',{food:3,saturation:1.8}],['steak','Steak',{food:8,saturation:12.8}],['mutton','Raw mutton',{food:2,saturation:1.2}],['cooked_mutton','Cooked mutton',{food:6,saturation:9.6}],
- ['charcoal','Charcoal',{}],['snowball','Snowball',{stack:16}],['clay_ball','Clay ball',{}],['clay_brick','Brick',{}]
+ ['carrot','Carrot',{food:3,saturation:3.6}],['shears','Shears',{stack:1,durability:238,tool:'shears',speed:5}],['lava_bucket','Lava bucket',{stack:1}],['rotten_flesh','Rotten flesh',{food:4,saturation:.8,hungerEffect:true}],['charcoal','Charcoal',{}],['snowball','Snowball',{stack:16}],['clay_ball','Clay ball',{}],['clay_brick','Brick',{}]
 ])ITEMS[id]={id,name,stack:64,...extra};
 for(const[material,ingredient,armor,toughness,durability]of[['leather','leather',[1,3,2,1],0,[55,80,75,65]],['iron','iron_ingot',[2,6,5,2],0,[165,240,225,195]],['gold','gold_ingot',[2,5,3,1],0,[77,112,105,91]],['diamond','diamond',[3,8,6,3],2,[363,528,495,429]]])for(const[slot,type]of['helmet','chestplate','leggings','boots'].entries()){const id=material+'_'+type;ITEMS[id]={id,name:material[0].toUpperCase()+material.slice(1)+' '+type,stack:1,equipment:slot,armor:armor[slot],toughness,durability:durability[slot],ingredient};}
 Object.assign(ITEMS.apple,{saturation:2.4});Object.assign(ITEMS.raw_meat,{saturation:1.8});Object.assign(ITEMS.cooked_meat,{saturation:12.8});
@@ -51,8 +62,16 @@ export function boxesFor(id,state={}){
  else if(b.shape==='doorOpen')boxes=[[0,0,0,.1875,1,1]];
  else if(b.shape==='trapdoor')boxes=[[0,state.top?.8125:0,0,1,state.top?1:.1875,1]];
  else if(b.shape==='bed')boxes=[[0,0,0,1,.5625,1]];
- else if(b.shape==='fence')boxes=[[.375,0,0,.625,1.5,1],[0,0,.375,1,1.5,.625]];
- else if(b.shape==='pane')boxes=[[0,0,.4375,1,1,.5625],[.4375,0,0,.5625,1,1]];
+ else if(b.shape==='fence'||b.shape==='pane'){
+  const fence=b.shape==='fence',lo=fence?.375:.4375,hi=1-lo,h=fence&&!state.visual?1.5:1;boxes=[[lo,0,lo,hi,h,hi]];
+  const links=state.connections??[true,true,true,true];for(let i=0;i<4;i++)if(links[i])boxes.push(i<2?[i===0?.5:0,0,lo,i===0?1:.5,h,hi]:[lo,0,i===2?.5:0,hi,h,i===2?1:.5]);
+ }
+ else if(b.shape==='gate'||b.shape==='gateOpen'){
+  if(b.shape==='gate'&&!state.visual)boxes=[[0,0,.375,1,1.5,.625]];
+  else {boxes=[[0,.3125,.375,.125,1,.625],[.875,.3125,.375,1,1,.625]];
+   for(const y of[.375,.75])if(b.shape==='gate')boxes.push([.125,y,.4375,.875,y+.1875,.5625]);else boxes.push([0,y,.5,.125,y+.1875,1],[.875,y,.5,1,y+.1875,1]);
+  }
+ }
  else if(b.shape==='wire')boxes=[[0,0,0,1,.0625,1]];
  else if(b.shape==='lever')boxes=[[.3,0,.3,.7,.6,.7]];
  else if(b.shape==='torch')boxes=[[.4,0,.4,.6,.8,.6]];

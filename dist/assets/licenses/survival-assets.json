@@ -1,0 +1,641 @@
+{
+  "license": "CC-BY-SA-4.0",
+  "license_file": "Pixel-Perfection/CC-BY-SA-4.0.md",
+  "assets": [
+    {
+      "id": "wheat_stage_0",
+      "category": "blocks",
+      "source_pack": "minetest",
+      "source_path": "farming/farming_wheat_1.png",
+      "growth_stage": 0,
+      "source_url": "https://raw.githubusercontent.com/minetest-texture-packs/Pixel-Perfection/7935d064fc6f993d1b5038ed5ec17a615600cf0a/farming/farming_wheat_1.png",
+      "source_commit": "7935d064fc6f993d1b5038ed5ec17a615600cf0a",
+      "source_repository": "https://github.com/minetest-texture-packs/Pixel-Perfection",
+      "file": "../blocks/wheat_stage_0.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        11,
+        14,
+        16
+      ],
+      "bytes": 293,
+      "sha256": "79889fe6d78f8ad0dd08cf50a424832907d8c812ce236b77f3e6e46ad2cfc261",
+      "git_blob_sha1": "72caf07fc52b851c1672ca11d5d74b0335d1b1b2",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "wheat_stage_1",
+      "category": "blocks",
+      "source_pack": "minetest",
+      "source_path": "farming/farming_wheat_2.png",
+      "growth_stage": 1,
+      "source_url": "https://raw.githubusercontent.com/minetest-texture-packs/Pixel-Perfection/7935d064fc6f993d1b5038ed5ec17a615600cf0a/farming/farming_wheat_2.png",
+      "source_commit": "7935d064fc6f993d1b5038ed5ec17a615600cf0a",
+      "source_repository": "https://github.com/minetest-texture-packs/Pixel-Perfection",
+      "file": "../blocks/wheat_stage_1.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        8,
+        14,
+        16
+      ],
+      "bytes": 313,
+      "sha256": "f6b206e73d4470ce7964aadd4f980a6ffa9068a9e7da0cde29bc77a8ab744c01",
+      "git_blob_sha1": "3e38dae85be05f1da46d2e505e1a1b8d8c8c6e5e",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "wheat_stage_2",
+      "category": "blocks",
+      "source_pack": "minetest",
+      "source_path": "farming/farming_wheat_3.png",
+      "growth_stage": 2,
+      "source_url": "https://raw.githubusercontent.com/minetest-texture-packs/Pixel-Perfection/7935d064fc6f993d1b5038ed5ec17a615600cf0a/farming/farming_wheat_3.png",
+      "source_commit": "7935d064fc6f993d1b5038ed5ec17a615600cf0a",
+      "source_repository": "https://github.com/minetest-texture-packs/Pixel-Perfection",
+      "file": "../blocks/wheat_stage_2.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        6,
+        14,
+        16
+      ],
+      "bytes": 327,
+      "sha256": "52baa9042295197da20e7026b9c5b8aacbe6b6b823c9525bd0e41e4fed1d52e7",
+      "git_blob_sha1": "1c52d81f179095577a9d1a6d261ee5e6a6225313",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "wheat_stage_3",
+      "category": "blocks",
+      "source_pack": "minetest",
+      "source_path": "farming/farming_wheat_4.png",
+      "growth_stage": 3,
+      "source_url": "https://raw.githubusercontent.com/minetest-texture-packs/Pixel-Perfection/7935d064fc6f993d1b5038ed5ec17a615600cf0a/farming/farming_wheat_4.png",
+      "source_commit": "7935d064fc6f993d1b5038ed5ec17a615600cf0a",
+      "source_repository": "https://github.com/minetest-texture-packs/Pixel-Perfection",
+      "file": "../blocks/wheat_stage_3.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        4,
+        14,
+        16
+      ],
+      "bytes": 334,
+      "sha256": "0f3956b099f57ae8a5bff97c6c0459a6c8aa285b2b496c7153b3ded0980c64e1",
+      "git_blob_sha1": "ef80c95e7539277dce1aa02b86dca54cd93e276f",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "wheat_stage_4",
+      "category": "blocks",
+      "source_pack": "minetest",
+      "source_path": "farming/farming_wheat_5.png",
+      "growth_stage": 4,
+      "source_url": "https://raw.githubusercontent.com/minetest-texture-packs/Pixel-Perfection/7935d064fc6f993d1b5038ed5ec17a615600cf0a/farming/farming_wheat_5.png",
+      "source_commit": "7935d064fc6f993d1b5038ed5ec17a615600cf0a",
+      "source_repository": "https://github.com/minetest-texture-packs/Pixel-Perfection",
+      "file": "../blocks/wheat_stage_4.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        3,
+        14,
+        16
+      ],
+      "bytes": 332,
+      "sha256": "9ce4b416624dc2ad15a90af0bfa0033d50f7fc687581415239883b4e51be7ff6",
+      "git_blob_sha1": "f1d90669fac5f8f0da12325bb155f7b591add950",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "wheat_stage_5",
+      "category": "blocks",
+      "source_pack": "minetest",
+      "source_path": "farming/farming_wheat_6.png",
+      "growth_stage": 5,
+      "source_url": "https://raw.githubusercontent.com/minetest-texture-packs/Pixel-Perfection/7935d064fc6f993d1b5038ed5ec17a615600cf0a/farming/farming_wheat_6.png",
+      "source_commit": "7935d064fc6f993d1b5038ed5ec17a615600cf0a",
+      "source_repository": "https://github.com/minetest-texture-packs/Pixel-Perfection",
+      "file": "../blocks/wheat_stage_5.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        2,
+        15,
+        16
+      ],
+      "bytes": 355,
+      "sha256": "372565ecae1c9ae58ef8f380567a7bc7f13f8605b9b64fb65147ee87131432da",
+      "git_blob_sha1": "88b69fd056fb2f5fce0ab5a125fadc9602ec1e70",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "wheat_stage_6",
+      "category": "blocks",
+      "source_pack": "minetest",
+      "source_path": "farming/farming_wheat_7.png",
+      "growth_stage": 6,
+      "source_url": "https://raw.githubusercontent.com/minetest-texture-packs/Pixel-Perfection/7935d064fc6f993d1b5038ed5ec17a615600cf0a/farming/farming_wheat_7.png",
+      "source_commit": "7935d064fc6f993d1b5038ed5ec17a615600cf0a",
+      "source_repository": "https://github.com/minetest-texture-packs/Pixel-Perfection",
+      "file": "../blocks/wheat_stage_6.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        1,
+        15,
+        16
+      ],
+      "bytes": 340,
+      "sha256": "fe92ab5ac2d5e931200ae511b22396b38af7fc954ebaaf36f414119b7282a986",
+      "git_blob_sha1": "df74cbc59c1a8dbe7f2b935436d63210123a6596",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "wheat_stage_7",
+      "category": "blocks",
+      "source_pack": "minetest",
+      "source_path": "farming/farming_wheat_8.png",
+      "growth_stage": 7,
+      "source_url": "https://raw.githubusercontent.com/minetest-texture-packs/Pixel-Perfection/7935d064fc6f993d1b5038ed5ec17a615600cf0a/farming/farming_wheat_8.png",
+      "source_commit": "7935d064fc6f993d1b5038ed5ec17a615600cf0a",
+      "source_repository": "https://github.com/minetest-texture-packs/Pixel-Perfection",
+      "file": "../blocks/wheat_stage_7.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        0,
+        15,
+        16
+      ],
+      "bytes": 341,
+      "sha256": "38cbbdc79c7276a253bed48e765034294608a9ce23ef4a3ccaa03e9d25ffda76",
+      "git_blob_sha1": "77cf1b104bfc2eadddcad1de1163172dc67e037d",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "existing verified source copy"
+    },
+    {
+      "id": "carrot_stage_0",
+      "category": "blocks",
+      "source_pack": "community",
+      "source_path": "assets/minecraft/textures/block/carrots_stage0.png",
+      "growth_stage": 0,
+      "source_url": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/carrots_stage0.png",
+      "source_commit": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "source_repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "file": "../blocks/carrot_stage_0.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        2,
+        12,
+        13,
+        16
+      ],
+      "bytes": 200,
+      "sha256": "d8743d412798c421021dcb63a63f45a04f17db69e7581b16918b69dafb5404fe",
+      "git_blob_sha1": "efbaa565983de8c3a24c6ed7fd30d5cb60ff9984",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "carrot_stage_1",
+      "category": "blocks",
+      "source_pack": "community",
+      "source_path": "assets/minecraft/textures/block/carrots_stage1.png",
+      "growth_stage": 1,
+      "source_url": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/carrots_stage1.png",
+      "source_commit": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "source_repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "file": "../blocks/carrot_stage_1.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        8,
+        13,
+        16
+      ],
+      "bytes": 260,
+      "sha256": "c70750dbe04696c1a652bb5bdf4ba4d5447f67e76891fe451dac7d1a24631c90",
+      "git_blob_sha1": "55d4af9025f23b882a038b561637726271c9533e",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "carrot_stage_2",
+      "category": "blocks",
+      "source_pack": "community",
+      "source_path": "assets/minecraft/textures/block/carrots_stage2.png",
+      "growth_stage": 2,
+      "source_url": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/carrots_stage2.png",
+      "source_commit": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "source_repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "file": "../blocks/carrot_stage_2.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        4,
+        15,
+        16
+      ],
+      "bytes": 281,
+      "sha256": "f978d7b938c18f4dbfcbf0456458607906b75a670c67cf97a381c701ff8fad37",
+      "git_blob_sha1": "4435ec8d05538c743f8a0a7085f3af310608abfb",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "carrot_stage_3",
+      "category": "blocks",
+      "source_pack": "community",
+      "source_path": "assets/minecraft/textures/block/carrots_stage3.png",
+      "growth_stage": 3,
+      "source_url": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/carrots_stage3.png",
+      "source_commit": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "source_repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "file": "../blocks/carrot_stage_3.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        2,
+        15,
+        16
+      ],
+      "bytes": 317,
+      "sha256": "dc3d56b3dd3cc3e8ffdd005c13942126575307a552ac8cf5f02f88355f3205be",
+      "git_blob_sha1": "d5ba8bc3f09ee38fc6f4e9e6d602ea2c132347e2",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "carrot",
+      "category": "items",
+      "source_pack": "community",
+      "source_path": "assets/minecraft/textures/item/carrot.png",
+      "source_url": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/carrot.png",
+      "source_commit": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "source_repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "file": "../items/carrot.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "bytes": 279,
+      "sha256": "9c7243b05bfbc17b9c374f7ede2b2705863bac54ec30c1a795db4c8fd4daf039",
+      "git_blob_sha1": "8f6d9ef71f4cf183a750b694ba2a83a84d297585",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "shears",
+      "category": "items",
+      "source_pack": "community",
+      "source_path": "assets/minecraft/textures/item/shears.png",
+      "source_url": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/shears.png",
+      "source_commit": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "source_repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "file": "../items/shears.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        2,
+        2,
+        14,
+        14
+      ],
+      "bytes": 282,
+      "sha256": "48edb90aca2251b38903406e262f68055beba397e14e69ffaafcead177cad895",
+      "git_blob_sha1": "fe1fb3f96ee71fde17dba22d3c45418a67af3172",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "lava_bucket",
+      "category": "items",
+      "source_pack": "community",
+      "source_path": "assets/minecraft/textures/item/lava_bucket.png",
+      "source_url": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/lava_bucket.png",
+      "source_commit": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "source_repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "file": "../items/lava_bucket.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        2,
+        2,
+        14,
+        15
+      ],
+      "bytes": 327,
+      "sha256": "b759496f5359f0803663705a8a8a1b80bb227db4b5a8625c640aeef2710e7f03",
+      "git_blob_sha1": "fb59bfe0294f069a16a21b38f8bb54bed54a8012",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "rotten_flesh",
+      "category": "items",
+      "source_pack": "community",
+      "source_path": "assets/minecraft/textures/item/rotten_flesh.png",
+      "source_url": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/rotten_flesh.png",
+      "source_commit": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "source_repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "file": "../items/rotten_flesh.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        2,
+        2,
+        14,
+        15
+      ],
+      "bytes": 244,
+      "sha256": "0019aea9988883e74f6ca3d4140686b35a8aed8bf3dd35d65cdf22ae71638045",
+      "git_blob_sha1": "3b5953f53d6bb9f5dc28a0149dd692f9318fba34",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "bow_pulling_0",
+      "category": "items",
+      "source_pack": "community",
+      "source_path": "assets/minecraft/textures/item/bow_pulling_0.png",
+      "source_url": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/bow_pulling_0.png",
+      "source_commit": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "source_repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "file": "../items/bow_pulling_0.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "bytes": 294,
+      "sha256": "fc38f7887c8cb30d98861f37db632aab0294778a9f4339dd784f436956e6ae7d",
+      "git_blob_sha1": "67d9d4fa2c317abf6a305c37df3836e7ce4e5d79",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "bow_pulling_1",
+      "category": "items",
+      "source_pack": "community",
+      "source_path": "assets/minecraft/textures/item/bow_pulling_1.png",
+      "source_url": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/bow_pulling_1.png",
+      "source_commit": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "source_repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "file": "../items/bow_pulling_1.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        0,
+        16,
+        16
+      ],
+      "bytes": 298,
+      "sha256": "3effa10c46328ae9d1b6c02ae4f2879424643e7932457598d6fc0206da071dc6",
+      "git_blob_sha1": "b4208d4f500a9608461a4c9695a83e6186931bbc",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    },
+    {
+      "id": "bow_pulling_2",
+      "category": "items",
+      "source_pack": "community",
+      "source_path": "assets/minecraft/textures/item/bow_pulling_2.png",
+      "source_url": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/bow_pulling_2.png",
+      "source_commit": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "source_repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "file": "../items/bow_pulling_2.png",
+      "width": 16,
+      "height": 16,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds": [
+        1,
+        1,
+        16,
+        16
+      ],
+      "bytes": 302,
+      "sha256": "510b0e8f48c82fe3f7e18b29e6088cef607a534b51aef4f48ee73b8a0fae45b0",
+      "git_blob_sha1": "06c1aae8bd3234fe6ddf4e5b0b9bfe95de4092c4",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "operation": "unchanged copy; filename renamed",
+      "obtained_by": "pinned upstream download"
+    }
+  ],
+  "by_id": {
+    "wheat_stage_0": "ready/blocks/wheat_stage_0.png",
+    "wheat_stage_1": "ready/blocks/wheat_stage_1.png",
+    "wheat_stage_2": "ready/blocks/wheat_stage_2.png",
+    "wheat_stage_3": "ready/blocks/wheat_stage_3.png",
+    "wheat_stage_4": "ready/blocks/wheat_stage_4.png",
+    "wheat_stage_5": "ready/blocks/wheat_stage_5.png",
+    "wheat_stage_6": "ready/blocks/wheat_stage_6.png",
+    "wheat_stage_7": "ready/blocks/wheat_stage_7.png",
+    "carrot_stage_0": "ready/blocks/carrot_stage_0.png",
+    "carrot_stage_1": "ready/blocks/carrot_stage_1.png",
+    "carrot_stage_2": "ready/blocks/carrot_stage_2.png",
+    "carrot_stage_3": "ready/blocks/carrot_stage_3.png",
+    "carrot": "ready/items/carrot.png",
+    "shears": "ready/items/shears.png",
+    "lava_bucket": "ready/items/lava_bucket.png",
+    "rotten_flesh": "ready/items/rotten_flesh.png",
+    "bow_pulling_0": "ready/items/bow_pulling_0.png",
+    "bow_pulling_1": "ready/items/bow_pulling_1.png",
+    "bow_pulling_2": "ready/items/bow_pulling_2.png"
+  },
+  "wheat_growth_texture_ids": [
+    "wheat_stage_0",
+    "wheat_stage_1",
+    "wheat_stage_2",
+    "wheat_stage_3",
+    "wheat_stage_4",
+    "wheat_stage_5",
+    "wheat_stage_6",
+    "wheat_stage_7"
+  ],
+  "carrot_growth_texture_ids": [
+    "carrot_stage_0",
+    "carrot_stage_1",
+    "carrot_stage_2",
+    "carrot_stage_3"
+  ],
+  "suggested_carrot_8_age_to_4_texture_stage": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3
+  ],
+  "bow_pull_texture_ids": [
+    "bow_pulling_0",
+    "bow_pulling_1",
+    "bow_pulling_2"
+  ],
+  "mature_wheat_matches_existing": true,
+  "missing_requested_assets": [],
+  "source_repositories": [
+    {
+      "repo": "minetest-texture-packs/Pixel-Perfection",
+      "sha": "7935d064fc6f993d1b5038ed5ec17a615600cf0a"
+    },
+    {
+      "repo": "Athemis/PixelPerfectionCE",
+      "sha": "28e38cab7c1f03f86364ef704f705bebcc13cb3d"
+    }
+  ],
+  "source_artist": "Hugh \"XSSheep\" Rutland",
+  "original_artist_source": "https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/resource-packs/1242533-pixel-perfection-now-with-polar-bears-1-11",
+  "notes": [
+    "All ready images are byte-identical to source images, with renamed files only.",
+    "Crop images retain full 16x16 canvases; their smaller early-stage silhouettes convey growth.",
+    "Carrot source supplies four visual growth stages, not eight distinct textures.",
+    "No Site code was read or edited during this follow-up."
+  ]
+}

@@ -37,3 +37,5 @@ These alternative textures are dedicated under CC0: https://creativecommons.org/
 ## Additional game audio and prior assets
 
 The existing Kenney sounds, ambient recordings, and animal voices retain their original credits and licenses. See `ORIGINAL-ASSET-CREDITS.md` and `ANIMAL-AUDIO.md` in this directory.
+
+Wheat and carrot growth stages, shears, lava bucket, rotten flesh and drawn bows also use unchanged Pixel Perfection pixels. See [source mapping](survival-assets.json) and [attribution](SURVIVAL-ASSETS.md).
