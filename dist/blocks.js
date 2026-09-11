@@ -41,10 +41,22 @@ BLOCKS.push(
  d(89,'Oak fence gate','oak_planks',{shape:'gateOpen',interact:'gate',tool:'axe',hardness:2,drop:88,hidden:true}),
  d(90,'Carrots','carrot_stage_3',{shape:'cross',solid:false,transparent:true,hardness:0,drop:'carrot',hidden:true})
 );
+Object.assign(B,{SEAGRASS:91,KELP:92,CORAL_BLOCK:93,CORAL_BLUE:94,BASALT:95,FOSSIL:96,FERN:97,LANTERN:98});
+BLOCKS.push(
+ d(91,'Seagrass','seagrass',{shape:'cross',solid:false,transparent:true,waterlogged:true,hardness:0}),
+ d(92,'Kelp','kelp',{shape:'cross',solid:false,transparent:true,waterlogged:true,hardness:0}),
+ d(93,'Rose coral','brain_coral_block',{hardness:1,tool:'pickaxe'}),
+ d(94,'Blue coral','tube_coral',{shape:'cross',solid:false,transparent:true,waterlogged:true,hardness:0}),
+ d(95,'Basalt','basalt_side',{top:'basalt_top',bottom:'basalt_top',hardness:2,tool:'pickaxe'}),
+ d(96,'Fossil bone','bone_block_side',{top:'bone_block_top',bottom:'bone_block_top',hardness:2,tool:'pickaxe',drop:'bone'}),
+ d(97,'Fern','fern',{shape:'cross',solid:false,transparent:true,hardness:0,tint:0x77c563}),
+ d(98,'Lantern','lantern_item',{shape:'cross',solid:false,transparent:true,hardness:.5,light:1})
+);
 export const ITEMS={};
 for(const b of BLOCKS) ITEMS[b.id]=b;
 for(const [id,name] of Object.entries({stick:'Stick',coal:'Coal',raw_iron:'Raw iron',iron_ingot:'Iron ingot',raw_gold:'Raw gold',gold_ingot:'Gold ingot',diamond:'Diamond',apple:'Apple',bread:'Bread',raw_meat:'Raw porkchop',cooked_meat:'Cooked porkchop',wheat:'Wheat',seed:'Seeds',feather:'Feather',leather:'Leather',string:'String',gunpowder:'Gunpowder',bucket:'Bucket',water_bucket:'Water bucket',bed:'Bed',compass:'Compass'})) ITEMS[id]={id,name,stack:['bed','bucket','water_bucket'].includes(id)?1:64};
 for(const [tier,material,durability,speed] of [[0,'wood',59,2],[1,'stone',131,4],[2,'iron',250,6],[3,'diamond',1561,8],[0,'gold',32,12]]) for(const tool of ['pickaxe','axe','shovel','sword','hoe']){const id=material+'_'+tool;ITEMS[id]={id,name:material[0].toUpperCase()+material.slice(1)+' '+tool,stack:1,tool,tier,durability,speed,damage:tool==='sword'?4+tier:tool==='axe'?7+Math.min(2,tier*2):2};}
+Object.assign(ITEMS,{boat:{id:'boat',name:'Oak boat',stack:1},raw_fish:{id:'raw_fish',name:'Reef fish',stack:64,food:2,saturation:.5},cooked_fish:{id:'cooked_fish',name:'Cooked fish',stack:64,food:6,saturation:7.2},field_journal:{id:'field_journal',name:'Field journal',stack:1},nautilus_shell:{id:'nautilus_shell',name:'Nautilus shell',stack:64}});
 Object.assign(ITEMS.apple,{food:4});Object.assign(ITEMS.bread,{food:5,saturation:6});Object.assign(ITEMS.raw_meat,{food:3});Object.assign(ITEMS.cooked_meat,{food:8});
 for(const [id,name,extra]of[
  ['bow','Bow',{stack:1,durability:384,weapon:'bow'}],['arrow','Arrow',{}],['shield','Shield',{stack:1,durability:336,shield:true}],
@@ -53,6 +65,7 @@ for(const [id,name,extra]of[
  ['carrot','Carrot',{food:3,saturation:3.6}],['shears','Shears',{stack:1,durability:238,tool:'shears',speed:5}],['lava_bucket','Lava bucket',{stack:1}],['rotten_flesh','Rotten flesh',{food:4,saturation:.8,hungerEffect:true}],['charcoal','Charcoal',{}],['snowball','Snowball',{stack:16}],['clay_ball','Clay ball',{}],['clay_brick','Brick',{}]
 ])ITEMS[id]={id,name,stack:64,...extra};
 for(const[material,ingredient,armor,toughness,durability]of[['leather','leather',[1,3,2,1],0,[55,80,75,65]],['iron','iron_ingot',[2,6,5,2],0,[165,240,225,195]],['gold','gold_ingot',[2,5,3,1],0,[77,112,105,91]],['diamond','diamond',[3,8,6,3],2,[363,528,495,429]]])for(const[slot,type]of['helmet','chestplate','leggings','boots'].entries()){const id=material+'_'+type;ITEMS[id]={id,name:material[0].toUpperCase()+material.slice(1)+' '+type,stack:1,equipment:slot,armor:armor[slot],toughness,durability:durability[slot],ingredient};}
+Object.assign(ITEMS,{boat:{id:'boat',name:'Oak boat',stack:1},raw_fish:{id:'raw_fish',name:'Reef fish',stack:64,food:2,saturation:.5},cooked_fish:{id:'cooked_fish',name:'Cooked fish',stack:64,food:6,saturation:7.2},field_journal:{id:'field_journal',name:'Field journal',stack:1},nautilus_shell:{id:'nautilus_shell',name:'Nautilus shell',stack:64}});
 Object.assign(ITEMS.apple,{saturation:2.4});Object.assign(ITEMS.raw_meat,{saturation:1.8});Object.assign(ITEMS.cooked_meat,{saturation:12.8});
 export function boxesFor(id,state={}){
  const b=BLOCKS[id];if(!b)return[];let boxes;

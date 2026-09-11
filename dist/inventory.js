@@ -1,4 +1,4 @@
-import{B,BLOCKS,ITEMS}from './blocks.js?v=8';
+import{B,BLOCKS,ITEMS}from './blocks.js?v=9';
 export const RECIPES=[];
 const recipe=(id,count,pattern,ingredients,station=false)=>RECIPES.push({id,count,pattern,ingredients,station});
 recipe(B.PLANKS,4,['L'],{L:B.LOG});recipe(B.PLANKS,4,['L'],{L:B.MAPLE_LOG});recipe(B.PINE_PLANKS,4,['L'],{L:B.PINE_LOG});recipe(B.BIRCH_PLANKS,4,['L'],{L:B.BIRCH_LOG});recipe('stick',4,['P','P'],{P:'planks'});recipe(B.CRAFT,1,['PP','PP'],{P:'planks'});recipe(B.TORCH,4,['C','S'],{C:'coal',S:'stick'});
@@ -13,7 +13,8 @@ recipe(B.FURNACE,1,['CCC','C C','CCC'],{C:B.COBBLE},true);recipe(B.CHEST,1,['PPP
 recipe(B.DOOR,3,['PP','PP','PP'],{P:'planks'},true);recipe(B.FENCE,3,['PSP','PSP'],{P:'planks',S:'stick'},true);recipe(B.SLAB,6,['PPP'],{P:B.PLANKS},true);
 for(const[planks,stairs,slab]of[[B.BIRCH_PLANKS,B.BIRCH_STAIRS,B.BIRCH_SLAB],[B.PINE_PLANKS,B.SPRUCE_STAIRS,B.SPRUCE_SLAB]]){recipe(stairs,4,['P  ','PP ','PPP'],{P:planks},true);recipe(slab,6,['PPP'],{P:planks},true);}
 recipe(B.FENCE_GATE,1,['SPS','SPS'],{S:'stick',P:'planks'},true);recipe('shears',1,[' I','I '],{I:'iron_ingot'});
-export const SMELTING={[B.COBBLE]:B.STONE,[B.LOG]:'charcoal',[B.PINE_LOG]:'charcoal',[B.BIRCH_LOG]:'charcoal',beef:'steak',mutton:'cooked_mutton',raw_chicken:'cooked_chicken',clay_ball:'clay_brick',[B.SAND]:B.GLASS,raw_iron:'iron_ingot',raw_gold:'gold_ingot',raw_meat:'cooked_meat'};
+recipe('boat',1,['P P','PPP'],{P:'planks'},true);recipe(B.LANTERN,1,['III','ITI','III'],{I:'iron_ingot',T:B.TORCH},true);
+export const SMELTING={raw_fish:'cooked_fish',[B.COBBLE]:B.STONE,[B.LOG]:'charcoal',[B.PINE_LOG]:'charcoal',[B.BIRCH_LOG]:'charcoal',beef:'steak',mutton:'cooked_mutton',raw_chicken:'cooked_chicken',clay_ball:'clay_brick',[B.SAND]:B.GLASS,raw_iron:'iron_ingot',raw_gold:'gold_ingot',raw_meat:'cooked_meat'};
 export const FUEL={lava_bucket:100,[B.BIRCH_PLANKS]:1.5,coal:8,charcoal:8,stick:.5,[B.LOG]:1.5,[B.PLANKS]:1.5,[B.PINE_PLANKS]:1.5,[B.PINE_LOG]:1.5,[B.BIRCH_LOG]:1.5,[B.MAPLE_LOG]:1.5};
 export function matches(id,ingredient){if(ingredient==='log')return[B.LOG,B.PINE_LOG,B.BIRCH_LOG,B.MAPLE_LOG].includes(+id);if(ingredient==='planks')return[7,45,83].includes(+id);return String(id)===String(ingredient);}
 export function requirements(r){const counts={};for(const row of r.pattern)for(const symbol of row)if(symbol!==' '){const id=r.ingredients[symbol];counts[id]=(counts[id]||0)+1;}return counts;}

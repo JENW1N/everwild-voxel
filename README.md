@@ -1,6 +1,6 @@
-# Everwild — survival update
+# Everwild — Tidelands
 
-A playable single-player voxel sandbox with Survival and Creative modes, a classic pixel interface, and locally bundled assets.
+A single-player voxel survival expedition through procedural islands, reefs, highlands, and fern valleys. Build, farm, sail, observe wildlife, and keep a field journal. All game assets are locally bundled.
 
 ## Play
 
@@ -34,7 +34,22 @@ Inventory: left click moves stacks; right click splits or places one; drag distr
 
 Survival starts empty. Gather logs, craft planks and sticks, and make a crafting table. Place it and use it to craft tools and equipment. Cottage chests contain supplies. Mine coal and stone, smelt ores, harvest wheat, cook food, and build shelter before dark. Craft a bed to set your respawn point and sleep through a quiet night.
 
-Creative provides unlimited items, flight, and time/weather controls. Settings accepts a number or word as the next world's seed. Touch controls are available; a keyboard and mouse give the fullest control set.
+Creative provides unlimited items, flight, and time/weather controls. The New expedition dialog accepts a number or word as the world seed. Touch controls are available; a keyboard and mouse give the fullest control set.
+
+## The Tidelands expedition
+
+Start a **New expedition** for the new islands. Saved worlds lists your current autosave and automatically archived worlds. Old saves retain their terrain generator.
+
+- **J** opens the island chart, discoveries, wildlife notes and field equipment. Track a landmark to put its distance on the compass.
+- Hold **R** while looking at a creature for 1.2 seconds to record it. Observation respects walls and distance.
+- Craft a **boat** from five planks at a crafting table. Use it on open water, then right-click to board. W/S paddles, A/D steers, Shift dismounts. Sneak and right-click an empty boat to collect it.
+- Touch controls include a movement stick and Observe button; Jump becomes Leave while boating. Keyboard inventory: Tab selects a slot, Enter moves items, Alt+Enter splits, and Shift+Enter quick-moves.
+- Discover a wreck and return to camp with three leather, two iron ingots and four kelp to assemble the **diving kit**: thirty seconds of air and faster swimming.
+- Explore a cave to unlock the **storm lantern**. Record three species to unlock the **survey lens**, which doubles observation range. Assemble both at camp using the materials shown in the journal.
+
+Fish school in reefs, gulls circle feeding grounds, and sharks patrol deeper water. Sharks are passive unless struck. A rare peaceful **Mossback** lives beside the fossils in fern valleys southeast of camp. Its state persists when you leave the island.
+
+Weather changes gradually. Squalls reduce visibility, push boats, and bring thunder; roofs block rain, highlands receive snow, and rain waters exposed crops. Reflective water, depth tint, wind-driven foliage, sky lighting and local lights respond to the scene. Settings controls reflections, shadows, view distance, resolution and view bobbing.
 
 ## Farming and animals
 
@@ -59,9 +74,9 @@ Water flows seven blocks over a level surface; lava flows more slowly over three
 - Falling sand and gravel; growing saplings and leaf decay; bone meal; basic redstone dust carrying power up to 15 blocks to lamps and doors; visible furnace activity and ten-second smelting.
 - Equipment and block state persist in saves. Earlier Everwild saves receive the new default fields. JSON export/import, autosave, death and respawning remain available.
 
-Terrain includes six biomes, forests, rivers, caves, ores and underground lava. Animals, hostile creatures, flowing water, TNT, farms, chests, torches, weather, day/night, material sounds and optional ambient music remain part of the game.
+New terrain includes island habitats, reefs, forests, highlands, connected caves, ores, shipwrecks, beacons, ruins and fossil clearings. Legacy worlds preserve their original rivers and settlements. Animals, hostile creatures, flowing water, TNT, farms, chests, torches, weather, day/night, material sounds and optional ambient music remain part of the game.
 
-This is a compact original sandbox inspired by Minecraft. It does not include Minecraft's complete progression, multiplayer, other dimensions, villagers, pistons, repeaters, or full redstone rules. Generated chunks remain in memory during a session. Export important worlds from the pause menu; browser saves belong to that browser profile and site origin.
+This is a compact original sandbox inspired by Minecraft. It does not include Minecraft's complete progression, multiplayer, other dimensions, villagers, pistons, repeaters, or full redstone rules. Distant Tidelands chunks are evicted and regenerated while edits persist. Classic worlds retain their original generation. Export important worlds from the pause menu; browser saves belong to that browser profile and site origin.
 
 ## Source and asset credits
 
@@ -70,3 +85,5 @@ This is a compact original sandbox inspired by Minecraft. It does not include Mi
 Pixel Perfection textures and adaptations by Hugh “XSSheep” Rutland and contributors use CC BY-SA 4.0. Monocraft by Idrees Hassan uses SIL OFL 1.1. Existing Kenney sound effects and ambient/animal recordings retain their CC0 credits. Full source links, adaptations and licenses are in `dist/assets/licenses/`; the font license is also in `dist/assets/fonts/`. The original game logic and functional UI graphics are separate from those third-party assets.
 
 Independent project; not affiliated with Mojang or Microsoft.
+
+Tidelands art provenance: [entity skins](dist/assets/entities/CREDITS.md), [coastal textures](dist/assets/blocks/COASTAL-CREDITS.md), and [expedition items](dist/assets/items/EXPEDITION-CREDITS.md). Original wildlife models, shaders, boat and exploration systems are separate from the credited third-party artwork.

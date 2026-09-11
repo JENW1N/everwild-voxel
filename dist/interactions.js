@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {B,BLOCKS,ITEMS,solid} from './blocks.js?v=8';
-import {newStack} from './inventory.js?v=8';
+import {B,BLOCKS,ITEMS,solid} from './blocks.js?v=9';
+import {newStack} from './inventory.js?v=9';
 const positionKey=p=>[p.x,p.y,p.z].join(','),bedStep=r=>[[0,-1],[1,0],[0,1],[-1,0]][r||0];
 export function installInteractions(a){
  const consume=(list,index,n=1)=>{if(a.player.mode==='creative')return true;const s=list[index];if(!s||s.count<n)return false;s.count-=n;if(!s.count)list[index]=null;a.inventory.changed();return true;};
@@ -9,7 +9,7 @@ export function installInteractions(a){
  a.useTick=dt=>{const action=a.useAction;if(!action)return;if(!a.mouseRight||a.paused||action.list[action.index]?.id!==action.id){a.cancelUse();return;}action.time+=dt;a.player.useTime=action.time;a.player.usingItem=action.kind!=='shield';if(action.kind==='shield'){a.player.blocking=true;return;}
   if(action.kind==='food'){if(Math.floor(action.time*5)!==Math.floor((action.time-dt)*5)){a.hand.swing();a.audio.variant('impactSoft_medium',.18);}if(action.time>=1.6){a.player.eat(ITEMS[action.id]);if(ITEMS[action.id].hungerEffect)a.ui.toast('Hunger · 30 seconds');consume(action.list,action.index);a.achievement('food','A full belly');a.cancelUse();a.useCooldown=.15;}}
  };
- a.use=()=>{if(a.useAction||a.useCooldown>0)return;a.useCooldown=.2;const p=a.player,inv=a.inventory,t=a.target;let list=inv.slots,index=inv.selected,held=list[index],item=ITEMS[held?.id];
+ a.use=()=>{if(a.useAction||a.useCooldown>0)return;a.useCooldown=.2;if(a.travel?.use())return;const p=a.player,inv=a.inventory,t=a.target;let list=inv.slots,index=inv.selected,held=list[index],item=ITEMS[held?.id];
   const animal=a.creatureTarget?.entity;if(animal&&(!t||a.creatureTarget.distance<t.distance)){for(const hand of[{list:inv.slots,index:inv.selected},{list:inv.offhand,index:0}]){const stack=hand.list[hand.index];if(stack?.id==='shears'&&a.creatures.shear(animal)){if(p.mode!=='creative'){stack.durability--;if(stack.durability<=0)hand.list[hand.index]=null;inv.changed();}a.audio.hit(B.WOOL);a.hand.swing();return;}if(stack&&a.creatures.feed(animal,stack.id)){consume(hand.list,hand.index);a.hand.swing();a.achievement('breed','The beginning of a farm');return;}}}
   if(t&&!p.sneaking&&!p.keys.ShiftLeft){const key=positionKey(t),kind=BLOCKS[t.id].interact,state=a.world.stateAt(t.x,t.y,t.z);
    if(kind==='door'){const upper=[B.DOOR_TOP,B.DOOR_TOP_OPEN].includes(t.id),base=t.y-(upper?1:0),opened=[B.DOOR_OPEN,B.DOOR_TOP_OPEN].includes(t.id);a.world.set(t.x,base,t.z,opened?B.DOOR:B.DOOR_OPEN,true,state);a.world.set(t.x,base+1,t.z,opened?B.DOOR_TOP:B.DOOR_TOP_OPEN,true,state);a.audio.play(opened?'close_001':'open_001',.45);return;}
@@ -23,7 +23,7 @@ export function installInteractions(a){
   const useItem=()=>{if(item?.food&&p.hunger<20&&!(held.id==='carrot'&&t?.id===B.FARMLAND&&!a.world.get(t.x,t.y+1,t.z))){a.useAction={kind:'food',id:held.id,time:0,list,index};p.usingItem=true;return true;}if(item?.weapon==='bow'&&(p.mode==='creative'||inv.count('arrow')>0)){a.useAction={kind:'bow',id:held.id,time:0,list,index};p.usingItem=true;return true;}if(item?.shield){a.useAction={kind:'shield',id:held.id,time:0,list,index};p.blocking=true;return true;}return false;};
   if(useItem())return;
   if(!held||typeof held.id!=='number'&&!['water_bucket','lava_bucket','bucket','seed','carrot','redstone','bone_meal','bed','flint_and_steel'].includes(held.id)&&item?.tool!=='hoe'){if(inv.offhand[0]){list=inv.offhand;index=0;held=list[0];item=ITEMS[held.id];if(useItem())return;}}
-  if(!held)return;
+  if(!held)return;if(held.id==='field_journal'){a.expedition?.open();return;}
   if(held.id==='bucket'){const hit=a.world.ray(a.camera.position,a.camera.getWorldDirection(new THREE.Vector3()),5,true);if(hit&&[B.WATER,B.LAVA].includes(hit.id)&&a.fluids.drain(hit.x,hit.y,hit.z)){list[index]=newStack(hit.id===B.WATER?'water_bucket':'lava_bucket');inv.changed();a.audio.place();}return;}
   if(!t)return;
   if(held.id==='flint_and_steel'||held.id===B.TORCH){if(t.id===B.TNT){a.ignite(t.x,t.y,t.z);if(held.id==='flint_and_steel')inv.damageTool();return;}}

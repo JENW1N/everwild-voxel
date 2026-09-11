@@ -1,0 +1,102 @@
+[
+  {
+    "file": "boat.png",
+    "sourcePath": "assets/minecraft/textures/item/oak_boat.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/oak_boat.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "90972d9324cf5481deb7202eabd77edf7a43f5fd989df5ef5f3f251436f227e4",
+    "bytes": 360,
+    "modified": false,
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "gitBlobSha1": "46d11bd50c661cad4dcdffd48f0e39b61e74d7c0"
+  },
+  {
+    "file": "raw_fish.png",
+    "sourcePath": "assets/minecraft/textures/item/cod.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/cod.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "0a239972e597188370973eaf05c2e7cb0ccad5a5f91d6f0836a8b0e644dc8c50",
+    "bytes": 306,
+    "modified": false,
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "gitBlobSha1": "fee378347386f6be51fc1fe9819334af881fb7ac"
+  },
+  {
+    "file": "cooked_fish.png",
+    "sourcePath": "assets/minecraft/textures/item/cooked_cod.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/cooked_cod.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "4d56e1b91cbe4dacaf1d0cf22cf9ba44198bcd6f79905c5b6942078e2f0e410f",
+    "bytes": 348,
+    "modified": false,
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "gitBlobSha1": "e5d3f83b5309b34a3982303e5aa3c97b035df36a"
+  },
+  {
+    "file": "field_journal.png",
+    "sourcePath": "assets/minecraft/textures/item/filled_map.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/filled_map.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "38dddd0598767d907bde924c8efb58643f1a4a7e8ac1cbf0e967d3b6b175ab85",
+    "bytes": 324,
+    "modified": false,
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "gitBlobSha1": "fa7a2d49d7ec724940eb866cfec5a4a3a836f9e0"
+  },
+  {
+    "file": "nautilus_shell.png",
+    "sourcePath": "assets/minecraft/textures/item/nautilus_shell.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/nautilus_shell.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "2c926fa304f2360e1334df9a5b7a6ee101a3b904e99adc713590038f5a9b474d",
+    "bytes": 14722,
+    "modified": false,
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "gitBlobSha1": "873db131312727f7c745bc81ae2aa8170e6cb896"
+  }
+]

@@ -1,5 +1,5 @@
-import {B,BLOCKS,solid} from './blocks.js?v=8';
-import {newStack} from './inventory.js?v=8';
+import {B,BLOCKS,solid} from './blocks.js?v=9';
+import {newStack} from './inventory.js?v=9';
 import * as THREE from 'three';
 
 export const cropIds=[B.WHEAT,B.CARROTS];
@@ -10,7 +10,7 @@ export class Farming {
  constructor(app){this.a=app;this.timer=0;this.attach(app.world);}
  attach(world){this.world=world;this.soil=new Set();this.timer=0;for(const[k,id]of world.edits)if(id===B.FARMLAND)this.soil.add(k);for(const k of world.crops){const[x,y,z]=k[0].split(',').map(Number);this.soil.add(key(x,y-1,z));}}
  changed(x,y,z,id){const k=key(x,y,z);if(id===B.FARMLAND)this.soil.add(k);else this.soil.delete(k);if(!cropIds.includes(id))this.world.crops.delete(k);}
- hydrated(x,y,z){const w=this.world;if(this.a.sky.weather==='rain'&&w.skyVisible(x,y+1,z))return true;for(let dx=-4;dx<=4;dx++)for(let dz=-4;dz<=4;dz++)for(let dy=0;dy<=1;dy++)if(w.get(x+dx,y+dy,z+dz)===B.WATER)return true;return false;}
+ hydrated(x,y,z){const w=this.world;if(['rain','storm'].includes(this.a.sky.weather)&&w.skyVisible(x,y+1,z))return true;for(let dx=-4;dx<=4;dx++)for(let dz=-4;dz<=4;dz++)for(let dy=0;dy<=1;dy++)if(w.get(x+dx,y+dy,z+dz)===B.WATER)return true;return false;}
  lit(x,y,z){if(this.a.sky.daylight>.3&&this.world.skyVisible(x,y+1,z))return true;return [...this.world.lights.values()].some(l=>Math.abs(l.x-x)+Math.abs(l.y-y)+Math.abs(l.z-z)<7);}
  fertilize(x,y,z){const w=this.world,id=w.get(x,y,z),k=key(x,y,z);if(!cropIds.includes(id))return false;const age=w.crops.get(k)??120;if(cropStage(age)===7)return false;w.crops.set(k,Math.min(120,age+30+Math.floor(Math.random()*4)*15));w.dirty.add(w.key(Math.floor(x/16),Math.floor(z/16)));return true;}
  update(dt){this.timer+=dt;if(this.timer<2)return;const elapsed=this.timer;this.timer=0;const w=this.world;

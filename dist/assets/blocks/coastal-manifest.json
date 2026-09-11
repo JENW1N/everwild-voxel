@@ -1,0 +1,305 @@
+[
+  {
+    "file": "kelp.png",
+    "sourcePath": "assets/minecraft/textures/block/kelp.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/kelp.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "9804bd6cde213eea6334871696286dd8c545f0bf73b2f5c5a22b43f5b1fa342e",
+    "bytes": 749,
+    "gitBlobSha1": "024c11b10488b41843a54b19b31110fe0acacf78",
+    "dimensions": [
+      16,
+      288
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "frames": 18,
+    "atlasTile": "kelp.png",
+    "atlasModification": "Extracted frame 0, pixel rectangle [0,0,16,16]; no color/shape changes.",
+    "animation": {
+      "framePixels": [
+        16,
+        16
+      ],
+      "frameCount": 18,
+      "frameDurationSeconds": 0.15,
+      "sourceMetadata": "kelp.png.mcmeta"
+    },
+    "atlasSha256": "033ead310a02054b9d70021df556c9f5d7983f57fb52d43c7ce131f09cea9275",
+    "installedSha256": "033ead310a02054b9d70021df556c9f5d7983f57fb52d43c7ce131f09cea9275",
+    "installedBytes": 266,
+    "installedDimensions": [
+      16,
+      16
+    ]
+  },
+  {
+    "file": "seagrass.png",
+    "sourcePath": "assets/minecraft/textures/block/seagrass.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/seagrass.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "4c6d5399b8668f34a83917b3c0323736009d7755dc1b04adf8fd75b7960fc63b",
+    "bytes": 761,
+    "gitBlobSha1": "4627b519e09279a3b26d912ab31b0efdd61c5567",
+    "dimensions": [
+      16,
+      192
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "frames": 12,
+    "atlasTile": "seagrass.png",
+    "atlasModification": "Extracted frame 0, pixel rectangle [0,0,16,16]; no color/shape changes.",
+    "animation": {
+      "framePixels": [
+        16,
+        16
+      ],
+      "frameCount": 12,
+      "frameDurationSeconds": 0.15,
+      "sourceMetadata": "seagrass.png.mcmeta"
+    },
+    "atlasSha256": "f582290d5a31bbfc93c64efa470053a4a7a18baad763dc4e3e2fee9c4ca2ffbd",
+    "installedSha256": "f582290d5a31bbfc93c64efa470053a4a7a18baad763dc4e3e2fee9c4ca2ffbd",
+    "installedBytes": 288,
+    "installedDimensions": [
+      16,
+      16
+    ]
+  },
+  {
+    "file": "brain_coral_block.png",
+    "sourcePath": "assets/minecraft/textures/block/brain_coral_block.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/brain_coral_block.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "29f0228cfbe1ec1c603296ab1c2fa404b600d961b33d256f53594994daf3d66f",
+    "bytes": 277,
+    "gitBlobSha1": "02ea5c431f997acc03abde97310df1f0bbcdc9cf",
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      255
+    ],
+    "frames": 1,
+    "atlasTile": "brain_coral_block.png",
+    "atlasModification": "Unmodified copy.",
+    "atlasSha256": "29f0228cfbe1ec1c603296ab1c2fa404b600d961b33d256f53594994daf3d66f",
+    "installedSha256": "29f0228cfbe1ec1c603296ab1c2fa404b600d961b33d256f53594994daf3d66f",
+    "installedBytes": 277,
+    "installedDimensions": [
+      16,
+      16
+    ]
+  },
+  {
+    "file": "tube_coral.png",
+    "sourcePath": "assets/minecraft/textures/block/tube_coral.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/tube_coral.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "ac0e2f80516cbacb78442733da5eb3847e9a666f09054a357e3599a11b4384f3",
+    "bytes": 269,
+    "gitBlobSha1": "5bd82621d7a7d5163068e21b5610889fd9e7a012",
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "frames": 1,
+    "atlasTile": "tube_coral.png",
+    "atlasModification": "Unmodified copy.",
+    "atlasSha256": "ac0e2f80516cbacb78442733da5eb3847e9a666f09054a357e3599a11b4384f3",
+    "installedSha256": "ac0e2f80516cbacb78442733da5eb3847e9a666f09054a357e3599a11b4384f3",
+    "installedBytes": 269,
+    "installedDimensions": [
+      16,
+      16
+    ]
+  },
+  {
+    "file": "fern.png",
+    "sourcePath": "assets/minecraft/textures/block/fern.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/fern.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "01a21a6f6e98c1bd73af4cea86649181be4be56fd6b7430537d887bb53df400f",
+    "bytes": 323,
+    "gitBlobSha1": "dcb2c941efb2bca434e366187ab0feb2f61369dd",
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "frames": 1,
+    "atlasTile": "fern.png",
+    "atlasModification": "Unmodified copy.",
+    "atlasSha256": "01a21a6f6e98c1bd73af4cea86649181be4be56fd6b7430537d887bb53df400f",
+    "installedSha256": "01a21a6f6e98c1bd73af4cea86649181be4be56fd6b7430537d887bb53df400f",
+    "installedBytes": 323,
+    "installedDimensions": [
+      16,
+      16
+    ]
+  },
+  {
+    "file": "basalt_side.png",
+    "sourcePath": "assets/minecraft/textures/block/basalt_side.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/basalt_side.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "65fcbbcce0a1751be51553b80c5c1b84083dab95b41d24bd4c5b00f75c6944dc",
+    "bytes": 245,
+    "gitBlobSha1": "4704883735db2555647cf8c1d87ee729ad522bc1",
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      255
+    ],
+    "frames": 1,
+    "atlasTile": "basalt_side.png",
+    "atlasModification": "Unmodified copy.",
+    "atlasSha256": "65fcbbcce0a1751be51553b80c5c1b84083dab95b41d24bd4c5b00f75c6944dc",
+    "installedSha256": "65fcbbcce0a1751be51553b80c5c1b84083dab95b41d24bd4c5b00f75c6944dc",
+    "installedBytes": 245,
+    "installedDimensions": [
+      16,
+      16
+    ]
+  },
+  {
+    "file": "basalt_top.png",
+    "sourcePath": "assets/minecraft/textures/block/basalt_top.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/basalt_top.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "98d1fdfa5f1157d96a79861e087ae1cd3aa50c04feaf46eaf17fe2e2ccb0c2c2",
+    "bytes": 253,
+    "gitBlobSha1": "46d60b134d0a598bc64f867e5bcae733efdc4364",
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      255
+    ],
+    "frames": 1,
+    "atlasTile": "basalt_top.png",
+    "atlasModification": "Unmodified copy.",
+    "atlasSha256": "98d1fdfa5f1157d96a79861e087ae1cd3aa50c04feaf46eaf17fe2e2ccb0c2c2",
+    "installedSha256": "98d1fdfa5f1157d96a79861e087ae1cd3aa50c04feaf46eaf17fe2e2ccb0c2c2",
+    "installedBytes": 253,
+    "installedDimensions": [
+      16,
+      16
+    ]
+  },
+  {
+    "file": "bone_block_side.png",
+    "sourcePath": "assets/minecraft/textures/block/bone_block_side.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/bone_block_side.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "592c5c77ad1d89280685bb536518b51da28274c1529e054af9668bc76b163fba",
+    "bytes": 232,
+    "gitBlobSha1": "83614ef709d14723d8c43c6024fc9059eb8e04dd",
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      255
+    ],
+    "frames": 1,
+    "atlasTile": "bone_block_side.png",
+    "atlasModification": "Unmodified copy.",
+    "atlasSha256": "592c5c77ad1d89280685bb536518b51da28274c1529e054af9668bc76b163fba",
+    "installedSha256": "592c5c77ad1d89280685bb536518b51da28274c1529e054af9668bc76b163fba",
+    "installedBytes": 232,
+    "installedDimensions": [
+      16,
+      16
+    ]
+  },
+  {
+    "file": "bone_block_top.png",
+    "sourcePath": "assets/minecraft/textures/block/bone_block_top.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/bone_block_top.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "3f9551c17accdbcff2bb6814064fcf0926ebdc4924720005005abee717399f7f",
+    "bytes": 282,
+    "gitBlobSha1": "22881d5f5142b0c9f9e454528270fe3d9fe14372",
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      255
+    ],
+    "frames": 1,
+    "atlasTile": "bone_block_top.png",
+    "atlasModification": "Unmodified copy.",
+    "atlasSha256": "3f9551c17accdbcff2bb6814064fcf0926ebdc4924720005005abee717399f7f",
+    "installedSha256": "3f9551c17accdbcff2bb6814064fcf0926ebdc4924720005005abee717399f7f",
+    "installedBytes": 282,
+    "installedDimensions": [
+      16,
+      16
+    ]
+  },
+  {
+    "file": "lantern_item.png",
+    "sourcePath": "assets/minecraft/textures/item/lantern.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/lantern.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "319b709b1c25629327e203f764c08eb0e11e478f2feef941c3659b6cd49b1644",
+    "bytes": 230,
+    "gitBlobSha1": "87f9d75bac052a40056e6b4e357c5a62002b5596",
+    "dimensions": [
+      16,
+      16
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "frames": 1,
+    "atlasTile": "lantern_item.png",
+    "atlasModification": "Unmodified copy.",
+    "atlasSha256": "319b709b1c25629327e203f764c08eb0e11e478f2feef941c3659b6cd49b1644",
+    "installedSha256": "319b709b1c25629327e203f764c08eb0e11e478f2feef941c3659b6cd49b1644",
+    "installedBytes": 230,
+    "installedDimensions": [
+      16,
+      16
+    ]
+  }
+]

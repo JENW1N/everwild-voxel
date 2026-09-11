@@ -1,0 +1,130 @@
+[
+  {
+    "file": "cow.png",
+    "sourcePath": "assets/minecraft/textures/entity/cow/cow.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/entity/cow/cow.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "48521b62a555e458888edbce7fb4335ab124ddcb365d64b8683c706c116dc875",
+    "bytes": 883,
+    "gitBlobSha1": "250631a3e6d2d73171d252ea720a7970beb12b8c",
+    "dimensions": [
+      64,
+      32
+    ],
+    "modified": false
+  },
+  {
+    "file": "pig.png",
+    "sourcePath": "assets/minecraft/textures/entity/pig/pig.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/entity/pig/pig.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "687e1a4cc66725b9fbdefde8a6e27693a33bcf02d3827cf1982bbfd87169c97c",
+    "bytes": 684,
+    "gitBlobSha1": "f4661aa9a9449223617fbaaf11269c1b3cbf2359",
+    "dimensions": [
+      64,
+      32
+    ],
+    "modified": false
+  },
+  {
+    "file": "sheep.png",
+    "sourcePath": "assets/minecraft/textures/entity/sheep/sheep.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/entity/sheep/sheep.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "fb559c09e794af916d004571a0eb803c837929767e162c0347605e211abd9f06",
+    "bytes": 1674,
+    "gitBlobSha1": "b7b66a485a74477859ac9fce9d0dca0da2c613cb",
+    "dimensions": [
+      64,
+      32
+    ],
+    "modified": false
+  },
+  {
+    "file": "sheep_fur.png",
+    "sourcePath": "assets/minecraft/textures/entity/sheep/sheep_fur.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/entity/sheep/sheep_fur.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "ad25892e479d83a757e8a521dad4ba3283ac4d00e1f38c83479249cd2db8f36d",
+    "bytes": 1592,
+    "gitBlobSha1": "0f3d9785f4ca192496047986b650a757d4dce28d",
+    "dimensions": [
+      64,
+      32
+    ],
+    "modified": false
+  },
+  {
+    "file": "chicken.png",
+    "sourcePath": "assets/minecraft/textures/entity/chicken.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/entity/chicken.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "e5f1f667c70a24f9e2cafcbf5e87bed14baa30f1702c5cefac0d8e71333113f3",
+    "bytes": 690,
+    "gitBlobSha1": "53c0af26a30ea58d32f9d14d15de86b6fce87df1",
+    "dimensions": [
+      64,
+      32
+    ],
+    "modified": false
+  },
+  {
+    "file": "zombie.png",
+    "sourcePath": "assets/minecraft/textures/entity/zombie/zombie.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/entity/zombie/zombie.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "da17c589f9cd08a9ce6626942b74d4eef6660b216746de7a619ec0a76589ca19",
+    "bytes": 987,
+    "gitBlobSha1": "b1a72b9498bf9fae4735bca1fcb3f5329001a32c",
+    "dimensions": [
+      64,
+      64
+    ],
+    "modified": false
+  },
+  {
+    "file": "skeleton.png",
+    "sourcePath": "assets/minecraft/textures/entity/skeleton/skeleton.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/entity/skeleton/skeleton.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "6af04feeff78c27b39ae232e71026785879e032ead100252a1f0549c49194892",
+    "bytes": 551,
+    "gitBlobSha1": "879ee28be8aecf35d3e8e29789f3e3ab7ff544e3",
+    "dimensions": [
+      64,
+      32
+    ],
+    "modified": false
+  },
+  {
+    "file": "player_classic.png",
+    "sourcePath": "assets/minecraft/textures/entity/steve.png",
+    "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/entity/steve.png",
+    "repository": "https://github.com/Athemis/PixelPerfectionCE",
+    "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "4b15797365be27541d650beb212c6bdd0d7e28c0f20d8b1481d3640aafe0392a",
+    "bytes": 1054,
+    "gitBlobSha1": "732079cfe1c28cdb42eb72c2932a8a0a0ce54fab",
+    "dimensions": [
+      64,
+      64
+    ],
+    "modified": false
+  }
+]
