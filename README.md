@@ -13,7 +13,7 @@ The complete client, bundled assets, authoritative multiplayer server, database 
 For local play, install Node.js 24+, then run:
 
 ```sh
-npx --yes pnpm@11.19.0 install --frozen-lockfile
+npx --yes pnpm@10.26.1 install --frozen-lockfile
 node scripts/serve-production.mjs
 ```
 

@@ -1,7 +1,7 @@
 ## Run in the Replit editor
 
-The project uses Node.js 24 and pnpm 11.19.0. Install dependencies once with
-`npx --yes pnpm@11.19.0 install --frozen-lockfile`, then run
+The project uses Node.js 24 and pnpm 10.26.1. Install dependencies once with
+`npx --yes pnpm@10.26.1 install --frozen-lockfile`, then run
 `PORT=5000 node scripts/serve-production.mjs`.
 
 The configured **Start application** workflow runs this command and opens the web

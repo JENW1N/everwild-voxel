@@ -5,7 +5,7 @@ This repository includes the browser game, local assets, real multiplayer server
 ## Import and publish
 
 1. In Replit, import **JENW1N/everwild-voxel** from GitHub. Connect the GitHub account that can access this private repository.
-2. Use **Node.js 24 or newer**. The included `.replit` selects Node 24, installs the locked dependencies, builds, and starts the server on port 3000. For the first editor preview, run `npx --yes pnpm@11.19.0 install --frozen-lockfile`, then press Run.
+2. Use **Node.js 24 or newer**. The included `.replit` selects Node 24, installs the locked dependencies, builds, and starts the server on port 3000. For the first editor preview, run `npx --yes pnpm@10.26.1 install --frozen-lockfile`, then press Run.
 3. Provision a persistent **PostgreSQL database for production**. Set its connection string as the Publishing secret `DATABASE_URL`. Use the production database URL, not your development database. Tables initialize on startup. Uploaded skins also save in PostgreSQL, so a separate object-storage service is unnecessary.
 4. Choose **Reserved VM → Web server**, with **one server process / one instance**. This server owns its rooms in memory. Do not use Autoscale, clustering, or several replicas with this implementation. Choose a region close to your players before the first publish.
 5. Set `NODE_ENV=production` and `PORT=3000`. The supplied deployment command also sets production mode. Optionally set `PUBLIC_ORIGIN` to your exact HTTPS address, without a trailing slash; otherwise the server uses the request host. Replit terminates HTTPS and the game connects to WSS on the same host.
@@ -15,7 +15,7 @@ The `.replit` build command and start command are already configured. If the Pub
 
 ```sh
 # Build
-npx --yes pnpm@11.19.0 install --frozen-lockfile && npx --yes pnpm@11.19.0 run build
+npx --yes pnpm@10.26.1 install --frozen-lockfile && npx --yes pnpm@10.26.1 run build
 
 # Run (production environment)
 node scripts/serve-production.mjs
@@ -44,9 +44,9 @@ Join from two browsers/accounts, confirm the countdown and movement, and check t
 ## Development and tests
 
 ```sh
-npx --yes pnpm@11.19.0 install --frozen-lockfile
-npx --yes pnpm@11.19.0 test
-npx --yes pnpm@11.19.0 build
+npx --yes pnpm@10.26.1 install --frozen-lockfile
+npx --yes pnpm@10.26.1 test
+npx --yes pnpm@10.26.1 build
 node scripts/serve-production.mjs
 ```
 
