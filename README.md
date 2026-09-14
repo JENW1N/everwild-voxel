@@ -13,7 +13,7 @@ The complete client, bundled assets, authoritative multiplayer server, database 
 For local play, install Node.js 24+, then run:
 
 ```sh
-npx --yes pnpm@11.19.0 install --frozen-lockfile
+npx --yes pnpm@10.26.1 install --frozen-lockfile
 node scripts/serve-production.mjs
 ```
 
@@ -63,7 +63,7 @@ This is a browser recreation with its own server protocol and artwork, not a Min
 
 | Control | Action |
 |---|---|
-| WASD / mouse | Move / look |
+| WASD / mouse | Move / look (click the game to capture the mouse; Esc releases it) |
 | Space | Jump, swim up, tread water, or climb out onto a low bank; double-tap for Creative flight |
 | Ctrl / Shift | Sprint or swim faster / sneak or dive; Shift descends while flying |
 | Hold left mouse | Mine or attack |
