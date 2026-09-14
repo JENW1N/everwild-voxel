@@ -1,5 +1,5 @@
 entrypoint = "scripts/serve-production.mjs"
-modules = ["nodejs-20"]
+modules = ["nodejs-24"]
 run = ["node", "scripts/serve-production.mjs"]
 
 [deployment]
@@ -10,5 +10,33 @@ run = ["env", "NODE_ENV=production", "node", "scripts/serve-production.mjs"]
 localPort = 3000
 externalPort = 80
 
+[[ports]]
+localPort = 5000
+externalPort = 5000
+
 [nix]
 channel = "stable-25_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PORT=5000 node scripts/serve-production.mjs"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
