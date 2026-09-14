@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {B} from './blocks.js?v=11';
-import {hash,SEA} from './world.js?v=11';
-import {MobBatches} from './models.js?v=11';
+import {B} from './blocks.js?v=12';
+import {hash,SEA} from './world.js?v=12';
+import {MobBatches} from './models.js?v=12';
 
 const geometryCache=new Map(),materialCache=new Map();
 function material(color){if(!materialCache.has(color))materialCache.set(color,(()=>{const m=new THREE.MeshStandardMaterial({color,roughness:.85});m.onBeforeCompile=s=>{s.vertexShader='varying vec3 skinPoint;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nskinPoint=position;');s.fragmentShader='varying vec3 skinPoint;\n'+s.fragmentShader;s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 cell=floor(skinPoint*24.0);float grain=fract(sin(dot(cell,vec3(12.9898,78.233,37.719)))*43758.5453);diffuseColor.rgb*=.91+grain*.15;');};m.customProgramCacheKey=()=> 'tidelands-wildlife-pixel-v1';return m;})());return materialCache.get(color);}
@@ -48,13 +48,14 @@ export class Wildlife {
   const e={kind,type:SPECIES[kind],position:new THREE.Vector3(x,y,z),origin:new THREE.Vector3(x,y,z),yaw:hash(x,z)*6.28,targetYaw:0,age:0,health:SPECIES[kind].health,attack:0,hurt:0,invulnerable:0,babyAge:0,rig:wildlifeModel(kind),wildlife:true,manager:this,vy:0,walk:0,moveSpeed:0,...extra};e.pose=dt=>this.pose(e,dt);this.list.push(e);return e;
  }
  seedNear(){
-  const {world:w,player:p}=this.a;if(w.generator!==2)return;const gx=Math.floor(p.position.x/48),gz=Math.floor(p.position.z/48);
+  const {world:w,player:p}=this.a;if(!w.terrain)return;const gx=Math.floor(p.position.x/48),gz=Math.floor(p.position.z/48);
   for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
    const key=[gx+dx,gz+dz].join(',');if(this.spawned.has(key))continue;if(this.list.length>=40)continue;this.spawned.add(key);const x=(gx+dx)*48+24,z=(gz+dz)*48+24,h=w.height(x,z);
    if(h<SEA-5){for(let k=0;k<3;k++)this.spawn('fish',x+k*.7,Math.max(h+2,SEA-5),z+k*.6,{cell:key});if(hash(gx+dx,gz+dz,w.seed)>.55)this.spawn('shark',x+5,SEA-3.3,z+2,{cell:key});if(hash(gx+dx,gz+dz,734)>.32)this.spawn('gull',x,SEA+9,z,{cell:key});}
    else if(h>SEA+2&&hash(gx+dx,gz+dz,65)>.65)this.spawn('gull',x,Math.max(h+8,SEA+11),z,{cell:key});
   }
-  const island=w.terrain.nearest(p.position.x,p.position.z).island;if(island.kind===4&&!this.spawned.has('mossback'+island.key)){
+  if(w.generator===3)for(const l of w.terrain.nearLandmarks(p.position.x,p.position.z,100)){if(l.kind!=='fossil')continue;const cell='mossback'+l.id;if(this.spawned.has(cell))continue;const x=l.x+15,z=l.z+12,y=w.surface(x,z)+1;if(y>SEA+2&&y<75&&!w.collides(x,y+.05,z,2,3.5)&&this.spawn('mossback',x,y,z,{persistent:true,yaw:0,cell}))this.spawned.add(cell);}
+  const island=w.generator===2?w.terrain.nearest(p.position.x,p.position.z).island:null;if(island?.kind===4&&!this.spawned.has('mossback'+island.key)){
    const x=Math.round(island.x+5),z=Math.round(island.z+8),y=w.height(x,z)+1;if(this.spawn('mossback',x,y,z,{persistent:true,yaw:0,cell:'mossback'+island.key}))this.spawned.add('mossback'+island.key);
   }
  }

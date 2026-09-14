@@ -1,6 +1,6 @@
-# Everwild — Tidelands
+# Everwild — Continents
 
-A single-player voxel survival expedition through procedural islands, reefs, highlands, and fern valleys. Build, farm, sail, observe wildlife, and keep a field journal. All game assets are locally bundled.
+A single-player voxel survival game across connected continents, plains, forests, rivers, mountains and oceans. Build, farm, sail, observe wildlife, and keep a field journal. All game assets are locally bundled.
 
 ## Play
 
@@ -32,28 +32,32 @@ Inventory: left click moves stacks; right click splits or places one; drag distr
 
 ## Start a world
 
-Survival starts empty. Gather logs, craft planks and sticks, and make a crafting table. Place it and use it to craft tools and equipment. Cottage chests contain supplies. Mine coal and stone, smelt ores, harvest wheat, cook food, and build shelter before dark. Craft a bed to set your respawn point and sleep through a quiet night.
+Survival starts empty. Gather logs, craft planks and sticks, and make a crafting table. Place it and use it to craft tools and equipment. Mine coal and stone, smelt ores, harvest wheat, cook food, and build shelter before dark. Craft a bed to set your respawn point and sleep through a quiet night.
 
-Creative provides unlimited items, flight, and time/weather controls. The New expedition dialog accepts a number or word as the world seed. Touch controls are available; a keyboard and mouse give the fullest control set.
+Creative provides unlimited items, flight, and time/weather controls. Choose Singleplayer → Create New World. More World Options accepts a number or word as the world seed; a blank seed creates a random world. Touch controls are available; a keyboard and mouse give the fullest control set.
 
-## The Tidelands expedition
+## Worlds and exploration
 
-Start a **New expedition** for the new islands. Saved worlds lists your current autosave and automatically archived worlds. Old saves retain their terrain generator.
+Choose **Singleplayer → Create New World** to use the new mainland terrain. The default world type creates connected land with broad biome transitions, carved rivers, cave networks, ore deposits and occasional ruins. Spawn terrain follows the local elevation, including mountain seeds. The world list preserves your current autosave and automatically archived worlds. Existing saves retain their original generator and builds; Islands remains available under More World Options as a legacy world type.
 
-- **J** opens the island chart, discoveries, wildlife notes and field equipment. Track a landmark to put its distance on the compass.
+- **J** opens the world map, discoveries, wildlife notes and field equipment. Track a landmark, then hold a compass to show its direction and distance. Exploration HUD can also be enabled in Options.
 - Hold **R** while looking at a creature for 1.2 seconds to record it. Observation respects walls and distance.
 - Craft a **boat** from five planks at a crafting table. Use it on open water, then right-click to board. W/S paddles, A/D steers, Shift dismounts. Sneak and right-click an empty boat to collect it.
 - Touch controls include a movement stick and Observe button; Jump becomes Leave while boating. Keyboard inventory: Tab selects a slot, Enter moves items, Alt+Enter splits, and Shift+Enter quick-moves.
-- Discover a wreck and return to camp with three leather, two iron ingots and four kelp to assemble the **diving kit**: thirty seconds of air and faster swimming.
-- Explore a cave to unlock the **storm lantern**. Record three species to unlock the **survey lens**, which doubles observation range. Assemble both at camp using the materials shown in the journal.
+- Discover a wreck and return near your original spawn point with three leather, two iron ingots and four kelp to assemble the **diving kit**: thirty seconds of air and faster swimming.
+- Explore a cave to unlock the **storm lantern**. Record three species to unlock the **survey lens**, which doubles observation range. Assemble both near your original spawn point using the materials shown in the journal.
 
-Fish school in reefs, gulls circle feeding grounds, and sharks patrol deeper water. Sharks are passive unless struck. A rare peaceful **Mossback** lives beside the fossils in fern valleys southeast of camp. Its state persists when you leave the island.
+Fish school in reefs, gulls circle feeding grounds, and sharks patrol deeper water. Sharks are passive unless struck. A rare peaceful **Mossback** lives near ancient fossils. Its state persists when you travel away.
 
 Weather changes gradually. Squalls reduce visibility, push boats, and bring thunder; roofs block rain, highlands receive snow, and rain waters exposed crops. Reflective water, depth tint, wind-driven foliage, sky lighting and local lights respond to the scene. Settings controls reflections, shadows, view distance, resolution and view bobbing.
 
+## Classic menus and HUD
+
+The title, world list, creation screen, options and pause menu use gray pixel panels and beveled buttons. The main HUD keeps the crosshair, health, hunger, experience and nine-slot hotbar in view. Inventory supports the crafting grid, armor, offhand and recipe book. The field journal is available with J or the touch Journal button. Keyboard focus stays in dialogs, including collapsed world options, and failed world loads show a visible error while retaining the previous save.
+
 ## Clearer horizons
 
-Desktop play now starts with **128 blocks (8 chunks) of full detail**, with a 160-block option in Settings. Surface-only island silhouettes extend the default view to about **480 blocks**; their terrain and vegetation are approximate until nearby chunks load. Touch devices start at 80 blocks of full detail. Older custom distance settings remain available.
+Desktop play now starts with **128 blocks (8 chunks) of full detail**, with a 160-block option in Settings. Surface-only terrain silhouettes extend the default view to about **480 blocks**; their terrain and vegetation are approximate until nearby chunks load. Touch devices start at 80 blocks of full detail. Older custom distance settings remain available.
 
 The atmosphere uses distance and altitude rather than a short, uniform fog wall. Clear weather retains nearby contrast; squalls and underwater views have their own visibility. Water uses camera-aligned refraction, softer distant ripples, reflection-edge blending, and a continuous distant ocean. Pixel textures remain crisp nearby while anisotropic filtering steadies oblique ground at a distance. Exterior cliff shading, shadow coverage, and celestial depth have also been corrected.
 

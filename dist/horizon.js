@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {SEA,hash} from './world.js?v=11';
-import {B} from './blocks.js?v=11';
+import {SEA,hash} from './world.js?v=12';
+import {B} from './blocks.js?v=12';
 
 const TILE=64,STEP=2,MAP=64;
 export const horizonUniforms={detailMap:{value:null},detailOrigin:{value:new THREE.Vector2()},horizonCenter:{value:new THREE.Vector2()},horizonRange:{value:480},detailRadius:{value:8}};
@@ -35,12 +35,13 @@ export class Horizon{
   const w=this.world,t=w.terrain;if(!t)return;const out={p:[],n:[],c:[],i:[]},ox=tx*TILE,oz=tz*TILE;
   const samples=new Map(),sample=(x,z)=>{const key=x+','+z;if(!samples.has(key))samples.set(key,t.column(x,z,false));return samples.get(key);};
   const color=id=>this.materials.averageColors[id]||new THREE.Color('#708663');
-  for(let z=oz;z<oz+TILE;z+=STEP){if((z-oz)%8===0)yield;for(let x=ox;x<ox+TILE;x+=STEP){const c=sample(x,z),h=c.h+1,k=c.island.kind;if(h<SEA-5)continue;const id=k===2?B.BASALT:h<SEA+4||k===1?B.SAND:k===3&&h>50?B.SNOW_BLOCK:B.GRASS,col=color(id),side=color(id===B.GRASS?B.DIRT:id);
+  for(let z=oz;z<oz+TILE;z+=STEP){if((z-oz)%8===0)yield;for(let x=ox;x<ox+TILE;x+=STEP){const c=sample(x,z),h=c.h+1,k=c.island?.kind;if(h<SEA-5)continue;const id=c.top??(k===2?B.BASALT:h<SEA+4||k===1?B.SAND:k===3&&h>50?B.SNOW_BLOCK:B.GRASS),col=color(id),side=color(id===B.GRASS?B.DIRT:id);
    quad(out,[x,h,z+STEP],[x+STEP,h,z+STEP],[x,h,z],[x+STEP,h,z],[0,1,0],col);
    for(const[dx,dz,n]of[[STEP,0,[1,0,0]],[-STEP,0,[-1,0,0]],[0,STEP,[0,0,1]],[0,-STEP,[0,0,-1]]]){const bottom=Math.max(SEA-6,sample(x+dx,z+dz).h+1);if(bottom>=h)continue;if(dx>0)quad(out,[x+STEP,bottom,z+STEP],[x+STEP,bottom,z],[x+STEP,h,z+STEP],[x+STEP,h,z],n,side);else if(dx<0)quad(out,[x,bottom,z],[x,bottom,z+STEP],[x,h,z],[x,h,z+STEP],n,side);else if(dz>0)quad(out,[x,bottom,z+STEP],[x+STEP,bottom,z+STEP],[x,h,z+STEP],[x+STEP,h,z+STEP],n,side);else quad(out,[x+STEP,bottom,z],[x,bottom,z],[x+STEP,h,z],[x,h,z],n,side);}
-   if(h>SEA+4&&h<73&&k!==1&&k!==2&&hash(x,z,w.seed+71)<(k===4?.052:.034)&&Math.hypot(x-8,z-8)>24){const height=k===3?9:6,r=k===4?3:2,leaf=color(k===3?B.PINE_LEAVES:k===5?B.MAPLE_LEAVES:B.LEAVES);box(out,x-.3,h,z-.3,.8,height,.8,color(B.LOG));if(k===3){for(let i=0;i<3;i++)box(out,x-2+i*.5,h+2+i*2,z-2+i*.5,5-i,2,5-i,leaf);}else box(out,x-r,h+height-3,z-r,r*2+1,4,r*2+1,leaf);}
+   if(!t.treeAt&&h>SEA+4&&h<73&&k!==1&&k!==2&&hash(x,z,w.seed+71)<(k===4?.052:.034)&&Math.hypot(x-8,z-8)>24){const height=k===3?9:6,r=k===4?3:2,leaf=color(k===3?B.PINE_LEAVES:k===5?B.MAPLE_LEAVES:B.LEAVES);box(out,x-.3,h,z-.3,.8,height,.8,color(B.LOG));if(k===3){for(let i=0;i<3;i++)box(out,x-2+i*.5,h+2+i*2,z-2+i*.5,5-i,2,5-i,leaf);}else box(out,x-r,h+height-3,z-r,r*2+1,4,r*2+1,leaf);}
   }
   }
+  if(t.treeAt){for(let z=oz;z<oz+TILE;z++){if((z-oz)%8===0)yield;for(let x=ox;x<ox+TILE;x++){const tree=t.treeAt(x,z,false);if(!tree)continue;const {h,trunk,pine,log,leaf}=tree;box(out,x,h+1,z,1,trunk,1,color(log));if(pine){for(let dy=2;dy<trunk+3;dy++){const r=dy===trunk+2?0:Math.min(3,Math.max(1,Math.ceil((trunk+1-dy)/2.3)));box(out,x-r,h+dy,z-r,r*2+1,1,r*2+1,color(leaf));}}else{box(out,x-2,h+trunk-1,z-2,5,3,5,color(leaf));box(out,x-1,h+trunk+2,z-1,3,1,3,color(leaf));}}}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(out.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(out.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(out.c,3));g.setIndex(out.i);g.computeBoundingSphere();const mesh=new THREE.Mesh(g,this.material);mesh.userData={tx,tz};this.scene.add(mesh);this.tiles.set(tx+','+tz,mesh);
  }
 }

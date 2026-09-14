@@ -1,16 +1,17 @@
-import{TidelandsTerrain}from './tidelands.js?v=11';
-import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=11';
+import {MainlandTerrain} from './mainland.js?v=12';
+import{TidelandsTerrain}from './tidelands.js?v=12';
+import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=12';
 export const SIZE=16,HEIGHT=96,SEA=27;
 const fade=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 export function hash(x,z,seed=817){let h=Math.imul(x,374761393)^Math.imul(z,668265263)^seed;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295;}
 export class World{
- constructor(seed=2026,generator=2){this.seed=seed;this.generator=generator;this.landmarks=[];this.terrain=generator===2?new TidelandsTerrain(this):null;this.editsByChunk=new Map();this.chunks=new Map();this.dirty=new Set();this.edits=new Map();this.features=3;this.containers={};this.lights=new Map();this.crops=new Map();this.states=new Map();this.onChange=null;}
+ constructor(seed=2026,generator=3){this.seed=seed;this.generator=generator;this.landmarks=[];this.terrain=generator===3?new MainlandTerrain(this):generator===2?new TidelandsTerrain(this):null;this.editsByChunk=new Map();this.chunks=new Map();this.dirty=new Set();this.edits=new Map();this.features=3;this.containers={};this.lights=new Map();this.crops=new Map();this.states=new Map();this.onChange=null;}
  noise(x,z){const X=Math.floor(x),Z=Math.floor(z),u=fade(x-X),v=fade(z-Z);return mix(mix(hash(X,Z,this.seed),hash(X+1,Z,this.seed),u),mix(hash(X,Z+1,this.seed),hash(X+1,Z+1,this.seed),u),v)*2-1;}
  fbm(x,z,n=4){let s=0,a=.5;for(let i=0;i<n;i++){s+=this.noise(x,z)*a;x=x*2.03+41;z=z*2.03-13;a*=.5;}return s;}
  biome(x,z){if(this.terrain)return this.terrain.column(x,z).biome;const heat=this.fbm(x*.003-72,z*.003+61,3);const alt=this.fbm(x*.006+15,z*.006-80,3);if(alt>.26)return 'Alpine';if(heat>.27)return 'Dunes';if(heat<-.23)return 'Taiga';if(this.noise(x*.008+41,z*.008-9)>.24)return 'Birchwood';if(this.noise(x*.006-10,z*.006+30)>.27)return 'Autumn Grove';return 'Greenwood';}
  height(x,z){if(this.terrain)return this.terrain.column(x,z).h;let h=34+this.fbm(x*.015,z*.015)*14+Math.max(0,this.fbm(x*.004+15,z*.004-80)-.03)*60;const river=Math.abs(z-(Math.sin(x*.017)*16+Math.sin(x*.005)*24-35));if(river<9)h=mix(SEA-5,h,fade(Math.max(0,(river-3)/6)));const spawn=Math.hypot(x-8,z-8);if(spawn<17)h=mix(36,h,fade(Math.max(0,(spawn-8)/9)));return Math.max(8,Math.min(79,Math.floor(h)));}
  key(cx,cz){return cx+','+cz;}
- prune(cx,cz,radius){if(this.generator!==2||this.chunks.size<=384)return;for(const [key,c] of this.chunks){if(Math.abs(c.cx)<=2&&Math.abs(c.cz)<=2)continue;if(Math.abs(c.cx-cx)>radius+2||Math.abs(c.cz-cz)>radius+2)this.chunks.delete(key);}}
+ prune(cx,cz,radius){if(!this.terrain||this.chunks.size<=384)return;for(const [key,c] of this.chunks){if(Math.abs(c.cx)<=2&&Math.abs(c.cz)<=2)continue;if(Math.abs(c.cx-cx)>radius+2||Math.abs(c.cz-cz)>radius+2)this.chunks.delete(key);}}
  chunk(cx,cz){let key=this.key(cx,cz);if(!this.chunks.has(key))this.generate(cx,cz);return this.chunks.get(key);}
  generate(cx,cz){const data=new Uint8Array(SIZE*SIZE*HEIGHT);const key=this.key(cx,cz);this.chunks.set(key,{data,cx,cz,key});const put=(x,y,z,id)=>{x-=cx*SIZE;z-=cz*SIZE;if(x>=0&&x<SIZE&&z>=0&&z<SIZE&&y>=0&&y<HEIGHT)data[x+z*SIZE+y*SIZE*SIZE]=id;};
   if(this.terrain){this.terrain.generate(cx,cz,data);for(const[pos,id]of this.editsByChunk.get(key)||[]){const[x,y,z]=pos.split(',').map(Number);put(x,y,z,id);if(BLOCKS[id]?.light)this.lights.set(pos,{x,y,z,id});else this.lights.delete(pos);}return this.chunks.get(key);}
