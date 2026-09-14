@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {hash} from './world.js?v=19';
+import {hash} from './world.js?v=20';
 const damp=(a,b,dt,r)=>THREE.MathUtils.lerp(a,b,1-Math.exp(-dt*r));
 const noiseGLSL=`float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}float fbm(vec2 p){return n2(p)*.57+n2(p*2.03+17.)*.27+n2(p*4.11-9.)*.11+n2(p*8.3)*.05;}`;
 export class Sky {

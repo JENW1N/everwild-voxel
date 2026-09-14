@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { skinMaterial } from './models.js?v=19';
+import { skinMaterial } from './models.js?v=20';
 
 const textures=new Map();
 const palettes={classic:null,herobrine:'#27b9bf',ranger:'#52833d',arctic:'#95bed6',ember:'#d17928',violet:'#854cab'};

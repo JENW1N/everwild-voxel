@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {B,ITEMS} from './blocks.js?v=19';
+import {B,ITEMS} from './blocks.js?v=20';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FIELD_NOTES={

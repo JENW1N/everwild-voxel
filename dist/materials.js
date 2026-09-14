@@ -1,10 +1,10 @@
-import{installSurfaceShaders,windDepth}from './surface-shaders.js?v=19';
-import{waterMaterial}from './water.js?v=19';
-import{blockGeometry}from './effects.js?v=19';
+import{installSurfaceShaders,windDepth}from './surface-shaders.js?v=20';
+import{waterMaterial}from './water.js?v=20';
+import{blockGeometry}from './effects.js?v=20';
 import * as THREE from 'three';
-import {BLOCKS,tileName}from './blocks.js?v=19';
-import{textureNames}from './texture-pack.js?v=19';
-import{generatedNames,paintTile}from './procedural.js?v=19';
+import {BLOCKS,tileName}from './blocks.js?v=20';
+import{textureNames}from './texture-pack.js?v=20';
+import{generatedNames,paintTile}from './procedural.js?v=20';
 export const ATLAS_COLS=16,TILE=16,CELL=32;
 export async function makeMaterials(){
  const names=[...new Set([...BLOCKS.flatMap(b=>[b.tex,b.top,b.bottom,b.front]).filter(Boolean),...textureNames])];const atlas=document.createElement('canvas');atlas.width=atlas.height=512;const ctx=atlas.getContext('2d');ctx.imageSmoothingEnabled=false;const tiles={},icons={},tileCanvases={},blockIcons={};
