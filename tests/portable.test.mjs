@@ -70,6 +70,16 @@ test('production HTTP and WebSocket reject forged identity and cross-origin call
  const ws=await f.socket(p.cookie);assert.equal(ws.opened,101);ws.send({type:'ping',at:123});assert.deepEqual(await ws.next(m=>m.type==='pong'),{type:'pong',at:123});
  }finally{await f.close();}});
 
+test('oversized streaming HTTP tick returns 413 promptly without hanging the server',async()=>{const f=await serverFixture();try{
+ const a=await f.player('oversized'),j=(await f.call('/api/servers/smp/join',{},a.cookie)).body;
+ const bytes=Buffer.from(JSON.stringify({session:j.session,seq:1,epoch:j.self.epoch,actions:[],padding:'x'.repeat(20000)}));let offset=0;
+ // A stream deliberately omits Content-Length, exercising the bounded reader
+ // rather than its early header-size check or a buffered request body.
+ const body=new ReadableStream({async pull(controller){if(offset>=bytes.length){controller.close();return;}await wait(10);const end=Math.min(offset+6000,bytes.length);controller.enqueue(bytes.subarray(offset,end));offset=end;}});
+ const response=await fetch(f.base+'/api/servers/smp/tick',{method:'POST',headers:{'Content-Type':'application/json','X-Everwild-Client':'1',Origin:f.base,Cookie:a.cookie},body,duplex:'half',signal:AbortSignal.timeout(2500)});
+ assert.equal(response.status,413);assert.match((await response.json()).error,/too large/i);assert.equal((await fetch(f.base+'/healthz',{signal:AbortSignal.timeout(1000)})).status,200);
+ }finally{await f.close();}});
+
 test('WebSocket session ownership, server position, inventory and admin actions remain authoritative',async()=>{const f=await serverFixture();try{
  const a=await f.player('alpha'),b=await f.player('bravo');const ja=(await f.call('/api/servers/skywars/join',{},a.cookie)).body,jb=(await f.call('/api/servers/skywars/join',{},b.cookie)).body;
  const c=await f.socket(a.cookie);c.send({type:'hello',room:'skywars',session:jb.session});assert.ok(await c.next(m=>m.type==='error'));
