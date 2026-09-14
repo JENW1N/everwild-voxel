@@ -37,6 +37,8 @@ The standalone server runs a 20 Hz authoritative room clock over a persistent We
 
 Hold right-click to draw a bow and release to shoot. Face an attack while holding a shield in either hand to block it; axes temporarily disable shields. Ender pearls teleport to a clear supported landing and cost health. Shift-click transfers inventory stacks into an open chest or furnace, or equips armor when no container is open. Right-click beds sets an Overworld respawn point. Space rises in water and climbs supported banks; Shift dives.
 
+Combat shows floating damage numbers for health actually lost, a brief hit marker for confirmed hits, and a directional indicator when you take damage. Shield blocks have their own feedback. Swings animate when attacking air, animals or players, including third-person and remote players. Zombies, skeletons, Endermen and blazes visibly wind up before striking; escaping their reach or moving behind cover can avoid the hit. Hurt animals flee. Reduced Motion and Reduced Flashes adjust the feedback, and repeated multiplayer packets cannot replay it.
+
 ## Exploration update
 
 Textures now use gentler contrast and filtering, with crisp block outlines and unchanged inventory icons. New worlds add Flower Meadows, Autumn Woodland and Sandstone Barrens without changing the mainland's underlying height map.

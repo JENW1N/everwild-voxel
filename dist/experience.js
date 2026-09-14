@@ -1,4 +1,4 @@
-import {ITEMS} from './blocks.js?v=21';
+import {ITEMS} from './blocks.js?v=22';
 
 // Presentation state never changes movement speeds, attack timing or item selection.
 export class Experience {
@@ -11,7 +11,7 @@ export class Experience {
   const hit=document.createElement('span');hit.id='hit-confirm';document.getElementById('crosshair').append(hit);this.hit=hit;
   a.effects.onPickup=(id,count)=>this.pickup(id,count);
   a.player.onLand=speed=>{if(a.arriving||!a.playing||a.player.water||a.player.flying)return;a.hand.land(speed);a.audio.land(a.world.get(a.player.position.x,a.player.position.y-.05,a.player.position.z),speed);};
-  const onHit=a.creatures.onHit;a.creatures.onHit=(e,damage,options)=>{onHit?.(e,damage,options);if(a.creatureTarget?.entity===e){this.hitUntil=this.clock+.16;this.hit.classList.add('show');}};
+  const onHit=a.creatures.onHit;a.creatures.onHit=(e,damage,options)=>{onHit?.(e,damage,options);if(!a.combat&&a.creatureTarget?.entity===e){this.hitUntil=this.clock+.16;this.hit.classList.add('show');}};
   const save=a.save;a.save=()=>{const result=save();if(result){this.savedUntil=this.clock+2;this.saved.classList.add('show');}return result;};
   // Swallow input during mesh warmup, including hotbar/touch and browser key actions.
   for(const type of['keydown','mousedown','pointerdown','touchstart','mousemove','pointermove','touchmove','wheel','click'])window.addEventListener(type,e=>{if(!a.arriving)return;e.preventDefault();e.stopImmediatePropagation();},{capture:true,passive:false});

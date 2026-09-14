@@ -69,7 +69,7 @@ export async function progressionAction(state,p,a,world,now,ops){
       inv.consumeHeld();inv.add('bucket');if(p.dimension!=='nether'||id!==B.WATER){world.set(x,y,z,id);ops.block(x,y,z,id);for(const[dx,dy,dz]of[[0,0,0],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){const X=x+dx,Y=y+dy,Z=z+dz;if(world.get(X,Y,Z)!==B.LAVA)continue;if([[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].some(([a,b,c])=>world.get(X+a,Y+b,Z+c)===B.WATER)){world.set(X,Y,Z,B.OBSIDIAN);ops.block(X,Y,Z,B.OBSIDIAN);}}}
     }ops.saveInventory(inv);return true;
   }
-  if(a.type==='pearl'){if(held?.id!=='ender_pearl'||now-(p.pearlAt||0)<1000)throw new HttpError(409,'Wait before throwing another pearl.');p.pearlAt=now;inv.consumeHeld();ops.saveInventory(inv);const d=ops.direction();prog.arrows.push({id:'pearl-'+crypto.randomUUID(),owner:p.id,dimension:p.dimension,x:p.x+d.x*.7,y:p.y+1.6,z:p.z+d.z*.7,vx:d.x*22,vy:d.y*22,vz:d.z*22,pearl:true,damage:0,at:now});return true;}
+  if(a.type==='pearl'){if(held?.id!=='ender_pearl'||now-(p.pearlAt||0)<1000)throw new HttpError(409,'Wait before throwing another pearl.');p.pearlAt=now;inv.consumeHeld();ops.saveInventory(inv);const d=ops.direction();prog.arrows.push({id:'pearl-'+crypto.randomUUID(),owner:p.id,dimension:p.dimension,x:p.x,y:p.y+1.6,z:p.z,vx:d.x*22,vy:d.y*22,vz:d.z*22,pearl:true,damage:0,at:now});return true;}
   if(a.type==='bowStart'){
     if(held?.id!=='bow'||!inv.count('arrow'))throw new HttpError(409,'A bow needs arrows in your inventory.');p.bowAt=now;p.bowSlot=inv.selected;return true;
   }
@@ -77,7 +77,7 @@ export async function progressionAction(state,p,a,world,now,ops){
     if(held?.id!=='bow'||p.bowSlot!==inv.selected||!p.bowAt||!inv.count('arrow'))throw new HttpError(409,'Draw your bow first.');
     const charge=Math.min(1,(now-p.bowAt)/1000);p.bowAt=0;if(charge<.15)return true;
     inv.remove('arrow');inv.damageTool();ops.saveInventory(inv);const d=ops.direction(),speed=18+charge*20;
-    prog.arrows.push({id:'arrow-'+crypto.randomUUID(),owner:p.id,dimension:p.dimension,x:p.x+d.x*.7,y:p.y+1.6,z:p.z+d.z*.7,vx:d.x*speed,vy:d.y*speed,vz:d.z*speed,damage:2+charge*5,at:now});if(prog.arrows.length>96)prog.arrows.shift();ops.event('bow',{player:p.id});return true;
+    prog.arrows.push({id:'arrow-'+crypto.randomUUID(),owner:p.id,dimension:p.dimension,x:p.x,y:p.y+1.6,z:p.z,vx:d.x*speed,vy:d.y*speed,vz:d.z*speed,damage:2+charge*5,at:now});if(prog.arrows.length>96)prog.arrows.shift();ops.event('bow',{player:p.id});return true;
   }
   return false;
 }
@@ -85,9 +85,9 @@ function BLOCK_SOLID(world,x,y,z){return world.collides(x+.5,y,z+.5,.1,.1);}
 
 export function hitProgressionEntity(state,p,targetId,amount,now,ops){
   const prog=progressState(state),dragon=prog.dragon;
-  if(targetId==='dragon'&&p.dimension==='end'&&!dragon.defeated){dragon.health=Math.max(0,dragon.health-amount);dragon.hurtAt=now;ops.event('dragon_hurt',{health:dragon.health});if(!dragon.health){dragon.defeated=true;dragon.phase='dying';dragon.phaseAt=now;ops.event('dragon_defeated',{player:p.name});}return true;}
-  const crystal=prog.dragon.crystals.find(c=>c.id===targetId&&c.alive);if(crystal&&p.dimension==='end'){crystal.alive=false;ops.event('crystal_break',{...crystal});for(const q of Object.values(state.players))if(q.alive&&q.dimension==='end'&&Math.hypot(q.x-crystal.x,q.y-crystal.y,q.z-crystal.z)<5)ops.damage(q,6,'an End crystal');return true;}
-  const mob=prog.mobs.find(m=>m.id===targetId&&m.health>0&&m.dimension===p.dimension);if(mob){mob.health=Math.max(0,mob.health-amount);mob.hurtAt=now;mob.target=p.id;if(!mob.health){const loot=mob.kind==='blaze'?'blaze_rod':mob.kind==='enderman'?'ender_pearl':mob.kind==='sheep'?'mutton':mob.kind==='chicken'?'feather':'beef';ops.drop(mob,newStack(loot,mob.kind==='blaze'?2:1));if(mob.kind==='sheep')ops.drop(mob,newStack(B.WOOL));ops.event('mob_death',{id:mob.id});}return true;}
+  if(targetId==='dragon'&&p.dimension==='end'&&!dragon.defeated){const applied=Math.min(dragon.health,amount);dragon.health=Math.max(0,dragon.health-amount);dragon.hurtAt=now;ops.event('entity_hurt',{target:'dragon',kind:'dragon',attacker:p.id,amount:applied,health:dragon.health,dimension:'end',x:dragon.x,y:dragon.y+1,z:dragon.z});ops.event('dragon_hurt',{health:dragon.health});if(!dragon.health){dragon.defeated=true;dragon.phase='dying';dragon.phaseAt=now;ops.event('dragon_defeated',{player:p.name});}return true;}
+  const crystal=prog.dragon.crystals.find(c=>c.id===targetId&&c.alive);if(crystal&&p.dimension==='end'){crystal.alive=false;ops.event('crystal_break',{...crystal});for(const q of Object.values(state.players))if(q.alive&&q.dimension==='end'&&Math.hypot(q.x-crystal.x,q.y-crystal.y,q.z-crystal.z)<5)ops.damage(q,6,'an End crystal',crystal);return true;}
+  const mob=prog.mobs.find(m=>m.id===targetId&&m.health>0&&m.dimension===p.dimension);if(mob){const applied=Math.min(mob.health,amount);mob.health=Math.max(0,mob.health-amount);mob.hurtAt=now;mob.target=p.id;if(!['blaze','enderman'].includes(mob.kind))mob.fleeUntil=now+3000;ops.event('entity_hurt',{target:mob.id,kind:mob.kind,attacker:p.id,amount:applied,health:mob.health,dimension:mob.dimension,x:mob.x,y:mob.y+(mob.kind==='enderman'?2.9:mob.kind==='chicken'?1:1.7),z:mob.z});if(!mob.health){const loot=mob.kind==='blaze'?'blaze_rod':mob.kind==='enderman'?'ender_pearl':mob.kind==='sheep'?'mutton':mob.kind==='chicken'?'feather':'beef';ops.drop(mob,newStack(loot,mob.kind==='blaze'?2:1));if(mob.kind==='sheep')ops.drop(mob,newStack(B.WOOL));ops.event('mob_death',{id:mob.id});}return true;}
   return false;
 }
 export function entityPosition(state,id){const prog=progressState(state);if(id==='dragon')return{...prog.dragon,radius:4};const c=prog.dragon.crystals.find(c=>c.id===id&&c.alive);if(c)return{...c,radius:1};const m=prog.mobs.find(m=>m.id===id&&m.health>0);return m?{...m,y:m.y+1,radius:.7}:null;}
@@ -101,8 +101,8 @@ export function advanceProgression(state,worldFor,now,ops){
     const radius=dragon.phase==='perching'?0:dragon.phase==='diving'?Math.max(0,30-(cycle-23)*5):32,angle=dragon.age*.17;
     dragon.x=Math.sin(angle)*radius;dragon.z=Math.cos(angle)*radius;dragon.y=dragon.phase==='perching'?49:dragon.phase==='diving'?66-(cycle-23)*2.8:65+Math.sin(dragon.age*.4)*4;dragon.yaw=-angle;
     if(dragon.crystals.some(c=>c.alive))dragon.health=Math.min(dragon.maxHealth,dragon.health+dt*.8);
-    if(now-dragon.attackAt>1800){dragon.attackAt=now;for(const p of endPlayers){const d=Math.hypot(p.x-dragon.x,p.y+1-dragon.y,p.z-dragon.z);if(d<8)ops.damage(p,5,'the Ender Dragon');}if(dragon.phase==='perching'){const p=endPlayers[Math.floor(dragon.age)%endPlayers.length];prog.breath={x:p.x,y:p.y,z:p.z,until:now+4500};ops.event('dragon_breath',prog.breath);}}
-    if(prog.breath?.until>now)for(const p of endPlayers)if(Math.hypot(p.x-prog.breath.x,p.z-prog.breath.z)<4&&now-(p.breathAt||0)>1000){p.breathAt=now;ops.damage(p,3,'dragon breath');}
+    if(now-dragon.attackAt>1800){dragon.attackAt=now;for(const p of endPlayers){const d=Math.hypot(p.x-dragon.x,p.y+1-dragon.y,p.z-dragon.z);if(d<8)ops.damage(p,5,'the Ender Dragon',dragon);}if(dragon.phase==='perching'){const p=endPlayers[Math.floor(dragon.age)%endPlayers.length];prog.breath={x:p.x,y:p.y,z:p.z,until:now+4500};ops.event('dragon_breath',prog.breath);}}
+    if(prog.breath?.until>now)for(const p of endPlayers)if(Math.hypot(p.x-prog.breath.x,p.z-prog.breath.z)<4&&now-(p.breathAt||0)>1000){p.breathAt=now;ops.damage(p,3,'dragon breath',prog.breath);}
   }
   if(dragon.defeated&&!prog.exitOpen&&now-dragon.phaseAt>4500){prog.exitOpen=true;for(let x=-2;x<=2;x++)for(let z=-2;z<=2;z++)if(x||z)ops.dimensionBlock('end',x,46,z,B.END_PORTAL);ops.dimensionBlock('end',0,49,0,B.DRAGON_EGG);ops.event('end_victory');}
   for(const arrow of [...prog.arrows]){
@@ -116,18 +116,34 @@ export function advanceProgression(state,worldFor,now,ops){
 }
 
 function advanceMobs(state,prog,worldFor,now,dt,ops){
-  const players=Object.values(state.players).filter(p=>p.alive&&now-p.seen<20000);
+  const players=Object.values(state.players).filter(p=>p.alive&&!p.spectator&&now-p.seen<20000);
   for(const p of players){
     const world=worldFor(p),cx=Math.floor(p.x/48),cz=Math.floor(p.z/48);
     const candidates=p.dimension==='overworld'?Array.from({length:4},(_,i)=>({id:`mob:overworld:${cx}:${cz}:${i}`,kind:['cow','sheep','chicken','enderman'][i],x:cx*48+12+i*7,z:cz*48+14+i%2*12})):p.dimension==='nether'?Array.from({length:4},(_,i)=>({id:'mob:blaze:'+i,kind:'blaze',x:FORTRESS.x+(i%2?18:-18),y:FORTRESS.y+2,z:i<2?-12:12})):[];
     for(const c of candidates){if(prog.mobs.length>=96||prog.mobs.some(m=>m.id===c.id))continue;const y=c.y??world.height(c.x,c.z)+1;if(world.collides(c.x+.5,y,c.z+.5,.6,c.kind==='enderman'?2.8:1.6))continue;prog.mobs.push({...c,x:c.x+.5,z:c.z+.5,y,homeX:c.x+.5,homeZ:c.z+.5,dimension:p.dimension,health:c.kind==='blaze'?20:c.kind==='enderman'?30:10,yaw:0,age:0,walk:0,attackAt:0,spawned:now});}
   }
   for(const mob of prog.mobs){if(mob.health<=0)continue;const nearby=players.filter(p=>p.dimension===mob.dimension).sort((a,b)=>Math.hypot(a.x-mob.x,a.z-mob.z)-Math.hypot(b.x-mob.x,b.z-mob.z));const p=nearby[0];if(!p)continue;const world=worldFor(p),distance=Math.hypot(p.x-mob.x,p.z-mob.z);if(distance>90)continue;mob.age+=dt;
-    const hostile=mob.kind==='blaze'||mob.target===p.id,tx=hostile&&distance<28?p.x:mob.homeX+Math.sin(mob.age*.25+mob.spawned)*4,tz=hostile&&distance<28?p.z:mob.homeZ+Math.cos(mob.age*.19+mob.spawned)*4,dx=tx-mob.x,dz=tz-mob.z,length=Math.hypot(dx,dz)||1,speed=hostile?mob.kind==='enderman'?3.6:1.7:.55;
+    const hostile=mob.kind==='blaze'||mob.kind==='enderman'&&mob.target===p.id,flee=!hostile&&mob.fleeUntil>now,tx=flee?mob.x+(mob.x-p.x)*3:hostile&&distance<28?p.x:mob.homeX+Math.sin(mob.age*.25+mob.spawned)*4,tz=flee?mob.z+(mob.z-p.z)*3:hostile&&distance<28?p.z:mob.homeZ+Math.cos(mob.age*.19+mob.spawned)*4,dx=tx-mob.x,dz=tz-mob.z,length=Math.hypot(dx,dz)||1,speed=flee?2.4:hostile?mob.kind==='enderman'?3.6:1.7:.55;
     mob.yaw=Math.atan2(-dx,-dz);if(length>1.5){const x=mob.x+dx/length*speed*dt,z=mob.z+dz/length*speed*dt;let y=mob.y;if(mob.kind==='blaze')y=FORTRESS.y+1.5+Math.sin(mob.age*1.3)*.55;else if(world.collides(x,y,z,.65,mob.kind==='enderman'?2.8:1.3)&&!world.collides(x,y+1,z,.65,mob.kind==='enderman'?2.8:1.3))y++;if(!world.collides(x,y,z,.65,mob.kind==='enderman'?2.8:1.3)){mob.x=x;mob.z=z;mob.walk+=speed*dt*3;mob.y=y;}}
     if(mob.kind!=='blaze'&&!world.collides(mob.x,mob.y-.1,mob.z,.6,1)){mob.y-=dt*5;if(mob.y<2)mob.health=0;}
-    if(hostile&&distance<2.6&&now-mob.attackAt>1100){mob.attackAt=now;ops.damage(p,mob.kind==='enderman'?5:3,mob.kind==='blaze'?'a blaze':'an Enderman');}
-    if(mob.kind==='blaze'&&distance<23&&distance>3&&now-mob.attackAt>2400){mob.attackAt=now;const dy=p.y+1-mob.y,L=Math.hypot(p.x-mob.x,dy,p.z-mob.z);const hit=world.ray({x:mob.x,y:mob.y+1,z:mob.z},{x:(p.x-mob.x)/L,y:dy/L,z:(p.z-mob.z)/L},L-.4,false,true);if(!hit){prog.arrows.push({id:'fireball-'+crypto.randomUUID(),owner:mob.id,dimension:mob.dimension,x:mob.x,y:mob.y+1,z:mob.z,vx:(p.x-mob.x)/L*10,vy:dy/L*10,vz:(p.z-mob.z)/L*10,damage:3,fire:true,at:now});}}
+    const attackGeometry=target=>{const origin={x:mob.x,y:mob.y+(mob.kind==='enderman'?2:1),z:mob.z},aim={x:target.x,y:target.y+1,z:target.z},dx=aim.x-origin.x,dy=aim.y-origin.y,dz=aim.z-origin.z,length=Math.hypot(dx,dy,dz)||.001,dir={x:dx/length,y:dy/length,z:dz/length};return{origin,dir,length,clear:!world.ray(origin,dir,Math.max(0,length-.35),false,true)};};
+    if(mob.attackResolvesAt&&now>=mob.attackResolvesAt){
+      const target=state.players[mob.attackTarget];mob.attackResolvesAt=null;
+      if(target?.alive&&!target.spectator&&now-target.seen<20000&&target.dimension===mob.dimension){
+        const g=attackGeometry(target);
+        if(g.clear&&g.length<=(mob.attackKind==='ranged'?23:2.9)){
+          if(mob.attackKind==='ranged')prog.arrows.push({id:'fireball-'+crypto.randomUUID(),owner:mob.id,dimension:mob.dimension,...g.origin,vx:g.dir.x*10,vy:g.dir.y*10,vz:g.dir.z*10,damage:3,fire:true,at:now});
+          else ops.damage(target,mob.kind==='enderman'?5:3,mob.kind==='blaze'?'a blaze':'an Enderman',mob);
+        }
+      }
+    }
+    if(hostile&&!mob.attackResolvesAt){
+      const g=attackGeometry(p),kind=g.length<=2.6?'melee':mob.kind==='blaze'&&g.length<23?'ranged':null;
+      if(kind&&g.clear&&now-mob.attackAt>(kind==='ranged'?2400:1100)){
+        mob.attackAt=mob.attackStarted=now;mob.attackKind=kind;mob.attackTarget=p.id;mob.attackResolvesAt=now+(kind==='ranged'?550:300);
+        ops.event('mob_attack',{target:mob.id,kind,player:p.id,dimension:mob.dimension,x:mob.x,y:mob.y,z:mob.z,attackAt:now,windup:kind==='ranged'?550:300});
+      }
+    }
   }
   prog.mobs=prog.mobs.filter(m=>(m.health>0||now-(m.hurtAt||m.spawned)<300000)&&players.some(p=>p.dimension===m.dimension&&Math.hypot(p.x-m.x,p.z-m.z)<180));
 }

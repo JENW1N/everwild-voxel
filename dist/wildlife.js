@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {B} from './blocks.js?v=21';
-import {hash,SEA} from './world.js?v=21';
-import {MobBatches} from './models.js?v=21';
+import {B} from './blocks.js?v=22';
+import {hash,SEA} from './world.js?v=22';
+import {MobBatches} from './models.js?v=22';
 
 const geometryCache=new Map(),materialCache=new Map();
 function material(color){if(!materialCache.has(color))materialCache.set(color,(()=>{const m=new THREE.MeshStandardMaterial({color,roughness:.85});m.onBeforeCompile=s=>{s.vertexShader='varying vec3 skinPoint;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nskinPoint=position;');s.fragmentShader='varying vec3 skinPoint;\n'+s.fragmentShader;s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 cell=floor(skinPoint*24.0);float grain=fract(sin(dot(cell,vec3(12.9898,78.233,37.719)))*43758.5453);diffuseColor.rgb*=.91+grain*.15;');};m.customProgramCacheKey=()=> 'tidelands-wildlife-pixel-v1';return m;})());return materialCache.get(color);}
@@ -63,7 +63,7 @@ export class Wildlife {
   this.clock+=dt;this.spawnClock+=dt;if(this.spawnClock>3){this.spawnClock=0;this.seedNear();}
   const {world:w,player:p,sky}=this.a;
   for(const e of [...this.list]){
-   e.age+=dt;e.hurt=Math.max(0,e.hurt-dt);e.attack=Math.max(0,e.attack-dt);e.invulnerable=Math.max(0,e.invulnerable-dt);
+   e.reducedFlashes=!!this.a.settings.reducedFlashes;e.age+=dt;e.hurt=Math.max(0,e.hurt-dt);e.attack=Math.max(0,e.attack-dt);e.invulnerable=Math.max(0,e.invulnerable-dt);
    if(e.health<=0){e.dying-=dt;if(e.dying<=0)this.list.splice(this.list.indexOf(e),1);continue;}
    const distance=e.position.distanceTo(p.position);if(distance>130){if(e.persistent)continue;this.list.splice(this.list.indexOf(e),1);if(e.cell&&!this.list.some(other=>other.cell===e.cell))this.spawned.delete(e.cell);continue;}
    if(e.kind==='mossback'){
@@ -79,13 +79,14 @@ export class Wildlife {
     const delta=target.sub(e.position),speed=shark?e.agitated>0?3.5:1.8:1.3;e.targetYaw=Math.atan2(-delta.x,-delta.z);e.yaw+=Math.atan2(Math.sin(e.targetYaw-e.yaw),Math.cos(e.targetYaw-e.yaw))*Math.min(1,dt*(shark?1.8:4));const next=e.position.clone().add(new THREE.Vector3(-Math.sin(e.yaw)*speed*dt,clampY(delta.y*dt),-Math.cos(e.yaw)*speed*dt));
     if([-1,0,1].every(t=>{const length=shark?1.55:.38,x=next.x-Math.sin(e.yaw)*length*t,z=next.z-Math.cos(e.yaw)*length*t;return w.waterAt(x,next.y+.3,z)&&w.waterAt(x,next.y-.3,z);})){e.position.copy(next);}else{e.origin.lerp(e.position,.5);e.yaw+=dt*2.5;}
     e.moveSpeed=speed;e.walk+=dt*speed*5;
-    if(shark&&e.agitated>0&&p.water&&distance<1.6&&e.attack===0){p.damage(4,'a reef shark',e.position);e.attack=2.5;}
+    if(shark&&e.agitated>0&&p.water&&distance<1.6&&e.attack===0){p.damage(4,'a reef shark',e.position);e.attack=2.5;e.attackStarted=e.age;}
    }
   }
   this.batches.draw(this.list.filter(e=>e.position.distanceToSquared(p.position)<16900),dt);
  }
  pose(e,dt){
   const r=e.rig,d=r.userData;r.position.copy(e.position);r.rotation.set(0,e.yaw+Math.PI,e.health<=0?(1-e.dying/.45)*Math.PI/2:0);
+  const bite=e.kind==='shark'&&e.attackStarted!==undefined?Math.max(0,1-(e.age-e.attackStarted)/.4):0;if(bite&&!this.a.settings.reducedMotion){r.rotation.x=-Math.sin(bite*Math.PI)*.2;r.position.addScaledVector(new THREE.Vector3(-Math.sin(e.yaw),0,-Math.cos(e.yaw)),Math.sin(bite*Math.PI)*.25);}else r.rotation.x=0;
   if(d.tail)d.tail.rotation.y=Math.sin(e.walk||e.age*4)*(e.kind==='shark'?.25:e.kind==='fish'?.45:.12);
   if(d.tailTip)d.tailTip.rotation.y=Math.sin(e.age*1.4+.8)*.22;
   if(d.wings){const glide=Math.sin(e.age*.7)>.2;d.wings.forEach((wing,i)=>wing.rotation.z=(i?1:-1)*(glide?.08:Math.sin(e.age*7)*.48));r.rotation.z=Math.sin(e.age*.2)*.12;}
@@ -93,7 +94,7 @@ export class Wildlife {
   r.updateMatrixWorld(true);
  }
  ray(origin,direction,max=5){let result=null;const ray=new THREE.Ray(),point=new THREE.Vector3(),inverse=new THREE.Matrix4(),box3=new THREE.Box3();for(const e of this.list){if(e.health<=0)continue;const size=e.type;inverse.makeRotationY(-e.yaw);const local=origin.clone().sub(e.position).applyMatrix4(inverse);ray.origin.copy(local);ray.direction.copy(direction).transformDirection(inverse);box3.min.set(-size.width/2,e.kind==='mossback'?0:-size.height/2,e.kind==='mossback'?-2.4:-size.depth/2);box3.max.set(size.width/2,e.kind==='mossback'?size.height:size.height/2,e.kind==='mossback'?4.1:size.depth/2);if(ray.intersectBox(box3,point)){const distance=point.distanceTo(local);if(distance<max&&(!result||distance<result.distance))result={entity:e,distance};}}return result;}
- hurt(e,damage,source){if(e.health<=0||e.invulnerable>0)return false;e.health-=damage;e.hurt=.4;e.invulnerable=.5;e.agitated=12;if(e.health<=0){e.dying=.45;this.a.dropItem({id:e.type.drop,count:e.type.count},e.position);}this.a.effects.impact(e.position,false,false);return true;}
+ hurt(e,damage,source){if(e.health<=0||e.invulnerable>0)return false;damage=Math.min(e.health,damage);e.health-=damage;e.hurt=.4;e.invulnerable=.5;e.agitated=12;if(e.health<=0){e.dying=.45;this.a.dropItem({id:e.type.drop,count:e.type.count},e.position);}this.a.effects.impact(e.position,false,false);this.a.combat?.damage(e.position.clone().add(new THREE.Vector3(0,e.type.height*.7,0)),damage,{mine:!!source});return true;}
  serialize(){return{spawned:[...this.spawned],list:this.list.filter(e=>e.health>0).map(e=>({kind:e.kind,position:e.position.toArray(),origin:e.origin.toArray(),health:e.health,yaw:e.yaw,age:e.age,persistent:e.persistent||false,cell:e.cell}))};}
  restore(data){this.attach();if(!data)return;this.spawned=new Set(data.spawned||[]);for(const d of (data.list||[]).slice(0,42)){if(!d.position?.every(Number.isFinite))continue;const e=this.spawn(d.kind,...d.position,{health:d.health,yaw:d.yaw,age:d.age||0,persistent:d.persistent,cell:d.cell});if(e&&d.origin?.every(Number.isFinite))e.origin.fromArray(d.origin);}}
 }

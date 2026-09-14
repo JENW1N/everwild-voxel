@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {B,BLOCKS} from './blocks.js?v=21';
+import {B,BLOCKS} from './blocks.js?v=22';
 
 // Gameplay advances in 20 fixed ticks per second; the camera interpolates between them.
 export class Player {
@@ -18,7 +18,7 @@ export class Player {
    if((-Math.sin(this.yaw)*dx-Math.cos(this.yaw)*dz)/len>0){const s=inv?.held?.id==='shield'?inv.held:inv?.offhand[0];if(s){s.durability-=Math.ceil(amount)+1;if(s.durability<=0){if(inv.held===s)inv.slots[inv.selected]=null;else inv.offhand[0]=null;this.blocking=false;}inv.changed();this.onBlock();this.damageTimer=.25;return 0;}}
   }
   if(!environmental&&inv){const armor=inv.armorPoints,tough=inv.toughness,reduction=Math.min(20,Math.max(armor/5,armor-amount/(2+tough/4)));inv.wearArmor(amount);amount*=1-reduction/25;}
-  this.health=Math.max(0,this.health-amount);this.damageTimer=.5;this.hurtTime=.35;if(source&&!environmental){const away=this.position.clone().sub(source);away.y=0;if(away.lengthSq()>.0001){away.normalize();this.velocity.x=this.velocity.x*.5+away.x*5;this.velocity.z=this.velocity.z*.5+away.z*5;this.velocity.y=Math.max(this.velocity.y,6);this.grounded=false;this.groundGrace=0;this.jumpBuffer=0;}}this.exhaust(.1);this.onDamage(amount,reason);return amount;
+  const applied=Math.min(this.health,amount);this.health=Math.max(0,this.health-amount);this.damageTimer=.5;this.hurtTime=.35;if(source&&!environmental){const away=this.position.clone().sub(source);away.y=0;if(away.lengthSq()>.0001){away.normalize();this.velocity.x=this.velocity.x*.5+away.x*5;this.velocity.z=this.velocity.z*.5+away.z*5;this.velocity.y=Math.max(this.velocity.y,6);this.grounded=false;this.groundGrace=0;this.jumpBuffer=0;}}this.exhaust(.1);this.onDamage(applied,reason,source);return applied;
  }
  collision(x=this.position.x,y=this.position.y,z=this.position.z){return this.world.collides(x,y,z,.6,this.bodyHeight);}
  moveAxis(axis,value){if(!value)return false;const steps=Math.max(1,Math.ceil(Math.abs(value)/.15)),inc=value/steps;

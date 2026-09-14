@@ -1,3 +1,4 @@
+import {mobAttackPose} from './combat-motion.js?v=22';
 import * as THREE from 'three';
 
 const materials=new Map(),geometries=new Map();
@@ -68,12 +69,15 @@ export function createMobModel(kind){
 export function animateMob(root,e,dt){
  const d=root.userData,moving=e.moveSpeed||0,blend=1-Math.exp(-dt*12);e.poseWeight=THREE.MathUtils.lerp(e.poseWeight||0,Math.min(1,moving/.7),blend);
  d.legs.forEach((leg,i)=>{const phase=d.legs.length===4?([0,Math.PI,Math.PI,0][i]):i*Math.PI;leg.rotation.x=Math.sin(e.walk+phase)*.60*e.poseWeight;});
- if(d.arms?.length){for(let i=0;i<2;i++)d.arms[i].rotation.x=e.kind==='zombie'?-Math.PI/2+Math.sin(e.walk+i)*.06:e.kind==='skeleton'?-1.25:-d.legs[i].rotation.x;}
+ d.body.rotation.set(0,0,0);if(d.head)d.head.rotation.z=0;
+ if(d.arms?.length){for(const arm of d.arms){arm.rotation.y=0;arm.rotation.z=0;}for(let i=0;i<2;i++)d.arms[i].rotation.x=e.kind==='zombie'?-Math.PI/2+Math.sin(e.walk+i)*.06:e.kind==='skeleton'?-1.25:-d.legs[i].rotation.x;}
  if(d.head){d.head.rotation.y=THREE.MathUtils.clamp(Math.atan2(Math.sin(e.targetYaw-e.yaw),Math.cos(e.targetYaw-e.yaw)),-.45,.45);d.head.rotation.x=e.grazing? .6:Math.sin(e.age*1.6)*.025;}
+ if(d.arms?.length)mobAttackPose(root,e.attackStarted===undefined?Infinity:e.age-e.attackStarted,e.attackKind,e.reducedMotion);
+ if(e.hurt>0&&!e.reducedMotion){d.body.rotation.x-=Math.min(.16,e.hurt*.45);if(d.head)d.head.rotation.z=Math.sin(e.hurt*12)*.08;}
  d.wings?.forEach((wing,i)=>wing.rotation.z=(i?1:-1)*(.12+(Math.abs(e.vy)>.2?Math.sin(e.age*18)*.6:Math.sin(e.age*2)*.025)));
  d.wool?.forEach(m=>m.visible=!e.sheared);
  root.position.copy(e.position);root.rotation.set(0,e.yaw+Math.PI,e.health<=0?Math.min(1,1-e.dying/.45)*Math.PI/2:0);
- const scale=e.babyAge>0?.5:1;root.scale.setScalar(scale*(e.fuse?1+Math.sin(e.fuse*20)*.03:1));
+ const scale=e.babyAge>0?.5:1;root.scale.setScalar(scale*(e.fuse&&!e.reducedMotion?1+Math.sin(e.fuse*20)*.03:1));
  if(d.head)d.head.scale.setScalar(e.babyAge>0?1.30:1);
  root.updateMatrixWorld(true);
 }
@@ -85,7 +89,7 @@ export class MobBatches {
   for(const e of list){if(!e.rig)e.rig=createMobModel(e.kind);if(e.pose)e.pose(dt);else animateMob(e.rig,e,dt);e.rig.traverse(m=>{
    if(!m.isMesh||!m.visible)return;const key=m.geometry.uuid+':'+m.material.uuid;let b=this.batches.get(key);
    if(!b){b=new THREE.InstancedMesh(m.geometry,m.material,320);b.instanceMatrix.setUsage(THREE.DynamicDrawUsage);b.castShadow=b.receiveShadow=true;b.frustumCulled=false;b.count=0;this.batches.set(key,b);this.scene.add(b);}
-   if(b.count>=320)return;b.setMatrixAt(b.count,m.matrixWorld);this.color.set(e.hurt>0?'#ff9d88':e.fuse>0&&Math.sin(e.fuse*20)>0?'#ffffff':'#ffffff');b.setColorAt(b.count++,this.color);
+   if(b.count>=320)return;b.setMatrixAt(b.count,m.matrixWorld);this.color.set(e.hurt>0&&!e.reducedFlashes?'#ff9d88':e.fuse>0&&!e.reducedFlashes&&Math.sin(e.fuse*20)>0?'#ffffff':'#ffffff');b.setColorAt(b.count++,this.color);
   });}
   for(const b of this.batches.values()){b.instanceMatrix.needsUpdate=true;if(b.instanceColor)b.instanceColor.needsUpdate=true;}
  }

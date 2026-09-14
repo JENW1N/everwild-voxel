@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import {presetSkin} from './skin-catalog.js?v=21';
-import { skinMaterial } from './models.js?v=21';
-import {LEGACY_FACES as legacyFaces} from './skin-import.js?v=21';
-export {normalizeSkin,inspectSkin} from './skin-import.js?v=21';
+import {presetSkin} from './skin-catalog.js?v=22';
+import { skinMaterial } from './models.js?v=22';
+import {LEGACY_FACES as legacyFaces} from './skin-import.js?v=22';
+export {normalizeSkin,inspectSkin} from './skin-import.js?v=22';
 
 const textures=new Map();
 function acquireTexture(url){

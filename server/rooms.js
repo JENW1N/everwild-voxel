@@ -91,11 +91,12 @@ function settleRound(state) {
   const survivors=rosterAlive(state);
   if(survivors.length<=1){state.phase='finished';state.winner=survivors[0]?.name||null;state.finishedAt=Date.now();const champion=survivors[0];state.victory={id:state.id+':'+state.round,startedAt:state.finishedAt,duration:10000,winner:champion?{id:champion.id,name:champion.name,skin:champion.skin,skinUrl:champion.skinUrl||null}:null};event(state,'round_end',{winner:state.winner,victory:state.victory});}
 }
-function damage(state,p,amount,reason,killer) {
+function damage(state,p,amount,reason,killer,source=state.players[killer]) {
+  if(!p.alive||p.spectator)return;const before=p.health;
   const inv=invFor(p), armor=inv.armorPoints;
   p.health=Math.max(0,p.health-Math.max(.5,amount*(1-Math.min(20,Math.max(armor/5,armor-amount/(2+inv.toughness/4)))/25)));
   inv.wearArmor(amount);storeInv(p,inv);
-  event(state,'hurt',{player:p.id,amount,health:p.health});
+  p.hurtAt=Date.now();event(state,'hurt',{player:p.id,amount:before-p.health,health:p.health,dimension:p.dimension,x:p.x,y:p.y+1.2,z:p.z,source:source?{id:source.id||null,x:source.x,y:source.y,z:source.z}:null});
   if(!p.health)eliminate(state,p,reason,killer);
 }
 
@@ -163,7 +164,7 @@ function simulatePlayer(state,p,input,world,now) {
   sim.keys={};for(const name of ['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','ControlLeft','ControlRight'])sim.keys[name]=!!input?.[name];
   sim.touchMove={x:clamp(input?.touchX,-1,1),z:clamp(input?.touchZ,-1,1)};
   sim.onVoid=()=>{sim.health=0;};
-  sim.onDamage=(amount,reason)=>event(state,'hurt',{player:p.id,amount,health:sim.health,reason});
+  sim.onDamage=(amount,reason)=>{p.hurtAt=now;event(state,'hurt',{player:p.id,amount,health:sim.health,reason,dimension:p.dimension,x:sim.position.x,y:sim.position.y+1.2,z:sim.position.z});};
   if(input?.jump)sim.jumpBuffer=.12;
   const elapsed=Math.min(2,Math.max(0,(now-(p.physicsAt||now))/1000))+(p.physicsRemainder||0);
   const ticks=Math.floor(elapsed/.05);p.physicsAt=now;p.physicsRemainder=elapsed-ticks*.05;
@@ -226,16 +227,16 @@ async function command(env,state,p,a,world,rev,pending,tag,now) {
     }
     storeInv(p,inv);return ok();
   }
+  if(a.type==='swing'&&p.alive&&!p.spectator&&(state.mode==='spleef'||state.mode!=='smp'&&state.phase!=='playing')){if(now-p.attackAt<500)return ok({hit:false});p.attackAt=now;event(state,'swing',{player:p.id,dimension:p.dimension});return ok({hit:false});}
   requireActive(state,p);
   if(['ignite','locate','insertEye','bucket','pearl','bowStart','bowRelease'].includes(a.type)){const result=await progressionAction(state,p,a,world,now,makeProgressionOps(env,state,p,world,rev,pending,tag,now));if(result)return ok(typeof result==='object'?result:{});}
   if(a.type==='interact'){interactBlock(state,p,targetBlock(world,p,a),world,now,makeProgressionOps(env,state,p,world,rev,pending,tag,now));return ok();}
   if(a.type==='open'){const target=targetBlock(world,p,a);if(![B.CHEST,B.FURNACE].includes(target.id))throw new HttpError(409,'That is not a container.');return ok(await openContainer(env,state,p,target,world,rev,pending,tag,now));}
   if(a.type==='swing') {
-    if(state.mode==='spleef')throw new HttpError(409,'Spleef has no player damage.');
     const inv=invFor(p),item=ITEMS[inv.held?.id]||{},cooldown=(item.tool==='sword'?625:item.tool==='axe'?1000:500);
     if(now-p.attackAt<cooldown)throw new HttpError(429,'Your attack is still recovering.');
-    p.attackAt=now;event(state,'swing',{player:p.id});
-    const entity=entityPosition(state,a.target);if(entity){const eye={x:p.x,y:p.y+1.55,z:p.z},range=dist(eye,entity),dir=direction(p),to={x:(entity.x-eye.x)/range,y:(entity.y-eye.y)/range,z:(entity.z-eye.z)/range};if(range<=3.25+entity.radius&&dir.x*to.x+dir.y*to.y+dir.z*to.z>.7&&!world.ray(eye,to,Math.max(0,range-entity.radius),false,true)){hitProgressionEntity(state,p,a.target,item.damage||2,now,makeProgressionOps(env,state,p,world,rev,pending,tag,now));inv.damageTool();storeInv(p,inv);return ok({hit:true});}return ok({hit:false});}
+    p.attackAt=now;event(state,'swing',{player:p.id,dimension:p.dimension});
+    const entity=entityPosition(state,a.target);if(entity){const eye={x:p.x,y:p.y+1.55,z:p.z},range=dist(eye,entity),dir=direction(p),to={x:(entity.x-eye.x)/range,y:(entity.y-eye.y)/range,z:(entity.z-eye.z)/range};if(range<=3.25+entity.radius&&dir.x*to.x+dir.y*to.y+dir.z*to.z>.7&&!world.ray(eye,to,Math.max(0,range-entity.radius),false,true)){const hit=hitProgressionEntity(state,p,a.target,item.damage||2,now,makeProgressionOps(env,state,p,world,rev,pending,tag,now));if(hit){inv.damageTool();storeInv(p,inv);}return ok({hit});}return ok({hit:false});}
     const target=state.players[a.target];
     if(!target||target.id===p.id||!target.alive||target.spectator||target.dimension!==p.dimension||!live(target))return ok({hit:false});
     const eye={x:p.x,y:p.y+1.55,z:p.z},center={x:target.x,y:target.y+.9,z:target.z},range=dist(eye,center);
@@ -247,7 +248,7 @@ async function command(env,state,p,a,world,rev,pending,tag,now) {
       const ti=invFor(target),shield=ti.offhand[0]?.id==='shield'?ti.offhand[0]:ti.held;
       if(shield?.id!=='shield'){target.blocking=false;damage(state,target,item.damage||2,p.name,p.id);inv.damageTool();storeInv(p,inv);return ok({hit:true});}
       shield.durability-=3;if(shield.durability<=0){if(shield===ti.held)ti.slots[ti.selected]=null;else ti.offhand[0]=null;target.blocking=false;}storeInv(target,ti);
-      if(item.tool==='axe'){target.shieldDisabledUntil=now+3000;target.blocking=false;}event(state,'shield',{player:target.id,attacker:p.id});return ok({blocked:true});
+      if(item.tool==='axe'){target.shieldDisabledUntil=now+3000;target.blocking=false;}event(state,'shield',{player:target.id,attacker:p.id,dimension:target.dimension});return ok({blocked:true});
     }
     damage(state,target,item.damage||2,p.name,p.id);inv.damageTool();storeInv(p,inv);
     target.vx=to.x*4;target.vy=5;target.vz=to.z*4;if(target.physics)target.physics.grounded=false;event(state,'knockback',{player:target.id,x:target.vx,y:target.vy,z:target.vz});return ok({hit:true});
@@ -277,7 +278,7 @@ async function command(env,state,p,a,world,rev,pending,tag,now) {
   if(a.type==='pickup') { const d=state.drops.find(v=>v.id===a.drop);if(!d||d.dimension!==p.dimension||dist(p,d)>1.8||d.owner===p.id&&now-d.at<1200)return ok();if(world.ray({x:p.x,y:p.y+.6,z:p.z},{x:(d.x-p.x)/Math.max(.01,dist(p,d)),y:(d.y-p.y-.6)/Math.max(.01,dist(p,d)),z:(d.z-p.z)/Math.max(.01,dist(p,d))},Math.max(0,dist(p,d)-.4),false,true))return ok();const inv=invFor(p),left=inv.add(d.item,d.count,d.durability);d.count=left;if(!left)state.drops=state.drops.filter(v=>v!==d);storeInv(p,inv);return ok(); }
   throw new HttpError(400,'Unknown game action.');
 }
-function makeProgressionOps(env,state,p,world,rev,pending,tag,now){return{inventory:()=>invFor(p),saveInventory:inv=>storeInv(p,inv),target:a=>targetBlock(world,p,a),direction:()=>direction(p),block:(x,y,z,id,blockState)=>blockWrite(env,state,p,rev,pending,tag,x,y,z,id,blockState),dimensionBlock:(dimension,x,y,z,id)=>blockWrite(env,state,{...p,dimension},rev,pending,tag,x,y,z,id),event:(type,data)=>event(state,type,data),damage:(target,amount,reason)=>damage(state,target,amount,reason),drop:(position,stack)=>state.drops.push(dropStack({...p,...position},stack,now)),arrowHit:(target,arrow,owner)=>{if(state.mode!=='smp'&&state.phase!=='playing')return;const inv=invFor(target),shield=[inv.held,inv.offhand[0]].find(s=>s?.id==='shield'),d=direction(target),facing=-d.x*arrow.vx-d.z*arrow.vz;if(target.blocking&&shield&&facing>0){shield.durability-=2;if(shield.durability<=0){if(inv.held===shield)inv.slots[inv.selected]=null;else inv.offhand[0]=null;target.blocking=false;}storeInv(target,inv);event(state,'shield',{player:target.id});}else damage(state,target,arrow.damage,owner.name||'a blaze fireball',owner.id);}};}
+function makeProgressionOps(env,state,p,world,rev,pending,tag,now){return{inventory:()=>invFor(p),saveInventory:inv=>storeInv(p,inv),target:a=>targetBlock(world,p,a),direction:()=>direction(p),block:(x,y,z,id,blockState)=>blockWrite(env,state,p,rev,pending,tag,x,y,z,id,blockState),dimensionBlock:(dimension,x,y,z,id)=>blockWrite(env,state,{...p,dimension},rev,pending,tag,x,y,z,id),event:(type,data)=>event(state,type,data),damage:(target,amount,reason,source)=>damage(state,target,amount,reason,source?.id,source),drop:(position,stack)=>state.drops.push(dropStack({...p,...position},stack,now)),arrowHit:(target,arrow,owner)=>{if(state.mode!=='smp'&&state.phase!=='playing')return;const inv=invFor(target),shield=[inv.held,inv.offhand[0]].find(s=>s?.id==='shield'),d=direction(target),facing=-d.x*arrow.vx-d.z*arrow.vz;if(target.blocking&&shield&&facing>0){shield.durability-=2;if(shield.durability<=0){if(inv.held===shield)inv.slots[inv.selected]=null;else inv.offhand[0]=null;target.blocking=false;}storeInv(target,inv);event(state,'shield',{player:target.id,attacker:owner.id,dimension:target.dimension});}else damage(state,target,arrow.damage,owner.name||'a blaze fireball',owner.id,owner);}};}
 function direction(p) { return{x:-Math.sin(p.yaw)*Math.cos(p.pitch),y:Math.sin(p.pitch),z:-Math.cos(p.yaw)*Math.cos(p.pitch)}; }
 function targetBlock(world,p,a) {
   if(![a.x,a.y,a.z].every(Number.isInteger))throw new HttpError(400,'Invalid block position.');
@@ -294,7 +295,7 @@ export async function snapshot(env,result,profileId,query={}) {
   const radius=clamp(Number(query.radius)||112,32,160),cx=Math.floor(view.x/16),cz=Math.floor(view.z/16),sameArea=query.area?.cx===cx&&query.area?.cz===cz&&query.area?.radius===radius&&query.area?.dimension===p.dimension&&query.area?.round===state.round,after=sameArea?Math.max(0,finite(Number(query.after))):0;
   const blocks=await all(env,'SELECT x,y,z,block,state,revision FROM world_blocks WHERE room_id=? AND dimension=? AND revision>? AND revision<=? AND x BETWEEN ? AND ? AND z BETWEEN ? AND ? ORDER BY revision,x,y,z LIMIT 8000',state.id,p.dimension,after,revision,cx*16-radius,cx*16+radius+15,cz*16-radius,cz*16+radius+15);
   const complete=blocks.length<8000;if(!complete){const tail=blocks.at(-1).revision;while(blocks.length&&blocks.at(-1).revision===tail)blocks.pop();}const through=complete?revision:(blocks.at(-1)?.revision||after);
-  return{server:{...SERVER_RULES[state.id],exploration:state.exploration,time:((Date.now()-(state.timeOrigin||Date.now()))/900000+.28)%1,phase:state.phase,round:state.round,roster:state.roster.length,winner:state.winner,victory:state.phase==='finished'?state.victory||null:null,startedAt:state.startedAt,countdownAt:state.countdownAt||null,resetAt:state.phase==='finished'?(state.finishedAt||Date.now())+15000:null},revision,now:Date.now(),self:{...p,session:undefined},session:result.result?.session,actions:result.result?.actions||[],players:Object.values(state.players).filter(q=>q.id!==p.id&&live(q)).map(q=>({id:q.id,name:q.name,admin:q.admin,skin:q.skin,skinUrl:q.skinUrl,x:q.x,y:q.y,z:q.z,yaw:q.yaw,pitch:q.pitch,dimension:q.dimension,health:q.health,alive:q.alive,spectator:q.spectator,pose:q.pose,attackAt:q.attackAt,teleport:q.teleport})),blocks:blocks.map(b=>({...b,state:b.state?JSON.parse(b.state):null})),events:state.events.filter(e=>e.id>(Number(query.event)||0)),drops:state.drops.filter(d=>d.dimension===p.dimension),progression:state.progression?{...state.progression,mobs:state.progression.mobs.filter(m=>m.dimension===p.dimension),arrows:state.progression.arrows.filter(a=>a.dimension===p.dimension)}:null,area:{cx,cz,radius,after,complete,through}};
+  return{server:{...SERVER_RULES[state.id],exploration:state.exploration,time:((Date.now()-(state.timeOrigin||Date.now()))/900000+.28)%1,phase:state.phase,round:state.round,roster:state.roster.length,winner:state.winner,victory:state.phase==='finished'?state.victory||null:null,startedAt:state.startedAt,countdownAt:state.countdownAt||null,resetAt:state.phase==='finished'?(state.finishedAt||Date.now())+15000:null},revision,now:Date.now(),self:{...p,session:undefined},session:result.result?.session,actions:result.result?.actions||[],players:Object.values(state.players).filter(q=>q.id!==p.id&&live(q)).map(q=>({id:q.id,name:q.name,admin:q.admin,skin:q.skin,skinUrl:q.skinUrl,x:q.x,y:q.y,z:q.z,yaw:q.yaw,pitch:q.pitch,dimension:q.dimension,health:q.health,alive:q.alive,spectator:q.spectator,pose:q.pose,attackAt:q.attackAt,hurtAt:q.hurtAt,teleport:q.teleport})),blocks:blocks.map(b=>({...b,state:b.state?JSON.parse(b.state):null})),events:state.events.filter(e=>e.id>(Number(query.event)||0)),drops:state.drops.filter(d=>d.dimension===p.dimension),progression:state.progression?{...state.progression,mobs:state.progression.mobs.filter(m=>m.dimension===p.dimension),arrows:state.progression.arrows.filter(a=>a.dimension===p.dimension)}:null,area:{cx,cz,radius,after,complete,through}};
 }
 
 function enterSpectator(state,p){const target=rosterAlive(state).find(q=>q.id!==p.id);p.spectator=true;p.alive=false;p.health=0;p.dimension=state.mode;p.spectating=target?.id||null;Object.assign(p,target?{x:target.x,y:target.y+5,z:target.z}:arenaSpawn(state.mode,0,Math.max(2,state.roster.length)));p.vx=p.vy=p.vz=0;p.blocking=false;p.container=null;p.mining=null;p.bowAt=0;p.inventory=new Inventory().serialize();p.invRevision++;p.epoch++;p.teleport++;}
