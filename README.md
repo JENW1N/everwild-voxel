@@ -13,8 +13,8 @@ For local play, extract the game archive, install Node.js if needed, and double-
 | Control | Action |
 |---|---|
 | WASD / mouse | Move / look |
-| Space | Jump or swim up; double-tap for Creative flight |
-| Ctrl / Shift | Sprint / sneak; Shift descends while flying |
+| Space | Jump, swim up, tread water, or climb out onto a low bank; double-tap for Creative flight |
+| Ctrl / Shift | Sprint or swim faster / sneak or dive; Shift descends while flying |
 | Hold left mouse | Mine or attack |
 | Right mouse | Place a block or use a workstation |
 | Hold right mouse | Eat, draw a bow, or raise a shield |
@@ -63,6 +63,14 @@ The atmosphere uses distance and altitude rather than a short, uniform fog wall.
 
 Detailed chunks and distant tiles build incrementally. Terrain edits survive loading and distance changes, and horizon generation creates no distant creatures, loot, or active simulation.
 
+## Swimming and movement
+
+Hold Space while moving toward a bank to climb out onto a clear, supported ledge up to one block above the water. The exit checks the full body path and headroom; tall walls, fences and obstructed landings stay solid. Hold Space in open water to tread steadily, Shift to dive, and Ctrl while moving forward to swim faster. Touch devices have a Dive button beside Jump while in water.
+
+Jump presses just before landing are briefly buffered, and stepping off an edge has a short grace period. Ordinary walking, sprinting and jump height remain the same. Stair and shore camera movement eases upward; swimming adds subtle hand movement that respects Reduced motion.
+
+Camera immersion follows the visible source/flowing water surface. Looking up from underwater reveals the sky through the interface; nearby underwater detail stays clearer, with gentle directional tint, softer shoreline contact and steadier highlights. Surface treading no longer repeatedly triggers splash sounds. These changes work in existing saved worlds.
+
 ## Feel and presentation
 
 Held items ease into view, respond subtly to turning and sprinting, and settle after a landing. Material footsteps and landing sounds distinguish wood, stone, grass and loose ground. Hand lighting adapts smoothly between daylight and shelter. Core movement and combat timings remain the same.
@@ -96,7 +104,7 @@ Water flows seven blocks over a level surface; lava flows more slowly over three
 - Falling sand and gravel; growing saplings and leaf decay; bone meal; basic redstone dust carrying power up to 15 blocks to lamps and doors; visible furnace activity and ten-second smelting.
 - Equipment and block state persist in saves. Earlier Everwild saves receive the new default fields. JSON export/import, autosave, death and respawning remain available.
 
-New terrain includes island habitats, reefs, forests, highlands, connected caves, ores, shipwrecks, beacons, ruins and fossil clearings. Legacy worlds preserve their original rivers and settlements. Animals, hostile creatures, flowing water, TNT, farms, chests, torches, weather, day/night, material sounds and optional ambient music remain part of the game.
+The legacy Tidelands generator includes island habitats, reefs, forests, highlands, connected caves, ores, shipwrecks, beacons, ruins and fossil clearings. Existing worlds preserve their original terrain and settlements. Animals, hostile creatures, flowing water, TNT, farms, chests, torches, weather, day/night, material sounds and optional ambient music remain part of the game.
 
 This is a compact original sandbox inspired by Minecraft. It does not include Minecraft's complete progression, multiplayer, other dimensions, villagers, pistons, repeaters, or full redstone rules. Distant Tidelands chunks are evicted and regenerated while edits persist. Classic worlds retain their original generation. Export important worlds from the pause menu; browser saves belong to that browser profile and site origin.
 

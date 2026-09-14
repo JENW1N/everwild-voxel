@@ -18,3 +18,8 @@
 
 .classic-world .journal-meta{color:#555}.classic-world .course small{color:#fff!important;text-shadow:none}
 @media(pointer:coarse){.classic-world #touch-controls button{min-width:44px;min-height:44px;background:#777c;box-shadow:inset 2px 2px #aaa,inset -2px -2px #484848;border:2px solid #222}.classic-world #journal-button{min-width:44px;min-height:44px}.classic-world #toast{left:50%;right:auto;top:12px;transform:translateX(-50%);width:max-content;max-width:min(400px,calc(100vw - 160px));pointer-events:none}}
+
+.classic-world #underwater{background:radial-gradient(ellipse at center,#10576908 30%,#10455555 100%);transition:opacity .10s linear}
+
+@media(pointer:coarse){.classic-world #touch-dive{bottom:190px;right:78px}}
+@media(pointer:coarse) and (max-height:500px){.classic-world #touch-dive{bottom:185px;right:78px}}

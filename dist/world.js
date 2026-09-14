@@ -1,6 +1,6 @@
-import {MainlandTerrain} from './mainland.js?v=12';
-import{TidelandsTerrain}from './tidelands.js?v=12';
-import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=12';
+import {MainlandTerrain} from './mainland.js?v=13';
+import{TidelandsTerrain}from './tidelands.js?v=13';
+import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=13';
 export const SIZE=16,HEIGHT=96,SEA=27;
 const fade=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 export function hash(x,z,seed=817){let h=Math.imul(x,374761393)^Math.imul(z,668265263)^seed;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295;}
@@ -24,6 +24,9 @@ export class World{
  get(x,y,z){x=Math.floor(x);y=Math.floor(y);z=Math.floor(z);if(y<0)return B.BEDROCK;if(y>=HEIGHT)return 0;let cx=Math.floor(x/SIZE),cz=Math.floor(z/SIZE);return this.chunk(cx,cz).data[(x-cx*SIZE)+(z-cz*SIZE)*SIZE+y*SIZE*SIZE];}
  set(x,y,z,id,record=true,state=null){x=Math.floor(x);y=Math.floor(y);z=Math.floor(z);if(y<1||y>=HEIGHT)return false;let cx=Math.floor(x/SIZE),cz=Math.floor(z/SIZE);const c=this.chunk(cx,cz),pos=[x,y,z].join(',');const previous=c.data[(x-cx*SIZE)+(z-cz*SIZE)*SIZE+y*SIZE*SIZE];c.data[(x-cx*SIZE)+(z-cz*SIZE)*SIZE+y*SIZE*SIZE]=id;if(state)this.states.set(pos,{...state});else if(previous!==id)this.states.delete(pos);if(record){this.edits.set(pos,id);if(!this.editsByChunk.has(c.key))this.editsByChunk.set(c.key,new Map());this.editsByChunk.get(c.key).set(pos,id);}if(BLOCKS[id]?.light)this.lights.set(pos,{x,y,z,id});else this.lights.delete(pos);this.dirty.add(c.key);if(x%SIZE===0)this.dirty.add(this.key(cx-1,cz));if(((x%SIZE)+SIZE)%SIZE===15)this.dirty.add(this.key(cx+1,cz));if(z%SIZE===0)this.dirty.add(this.key(cx,cz-1));if(((z%SIZE)+SIZE)%SIZE===15)this.dirty.add(this.key(cx,cz+1));if(previous!==id)this.onChange?.(x,y,z,id,previous);return true;}
  waterAt(x,y,z){const id=this.get(x,y,z);return id===B.WATER||!!BLOCKS[id]?.waterlogged;}
+ // Match the visible top of source/flowing water without changing voxel membership.
+ waterSurfaceAt(x,y,z){const by=Math.floor(y);if(!this.waterAt(x,by,z))return null;if(this.waterAt(x,by+1,z))return by+1;const f=this.fluids?.get([Math.floor(x),by,Math.floor(z)].join(','));return by+(f?.falling?1:.875-(f?.level||0)*.095);}
+ submergedAt(x,y,z){const top=this.waterSurfaceAt(x,y,z);return top!==null&&y<top;}
  skyVisible(x,y,z){for(let yy=Math.floor(y);yy<HEIGHT;yy++){const id=this.get(x,yy,z);if(BLOCKS[id]?.solid&&![B.GLASS,B.GLASS_PANE].includes(id))return false;}return true;}
  boxesAt(x,y,z,visual=false){const id=this.get(x,y,z),b=BLOCKS[id],state={...this.stateAt(x,y,z),visual};if(b?.shape==='fence'||b?.shape==='pane'){state.connections=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dz])=>{const n=this.get(x+dx,y,z+dz);return n===id||[B.FENCE_GATE,B.FENCE_GATE_OPEN].includes(n)||!!BLOCKS[n]?.solid&&!BLOCKS[n].shape&&(b.shape==='pane'||!BLOCKS[n].transparent);});}return boxesFor(id,state);}
  stateAt(x,y,z){return this.states.get([Math.floor(x),Math.floor(y),Math.floor(z)].join(','))||{};}

@@ -1,6 +1,6 @@
-import{humanoid}from './models.js?v=12';
+import{humanoid}from './models.js?v=13';
 import * as THREE from 'three';
-import {ITEMS} from './blocks.js?v=12';
+import {ITEMS} from './blocks.js?v=13';
 
 const patterns={
  heart:['01100110','12211221','12322221','12222221','01222210','00122100','00011000','00000000'],

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {B,BLOCKS,ITEMS,solid} from './blocks.js?v=12';
-import {newStack} from './inventory.js?v=12';
+import {B,BLOCKS,ITEMS,solid} from './blocks.js?v=13';
+import {newStack} from './inventory.js?v=13';
 const positionKey=p=>[p.x,p.y,p.z].join(','),bedStep=r=>[[0,-1],[1,0],[0,1],[-1,0]][r||0];
 export function installInteractions(a){
  const consume=(list,index,n=1)=>{if(a.player.mode==='creative')return true;const s=list[index];if(!s||s.count<n)return false;s.count-=n;if(!s.count)list[index]=null;a.inventory.changed();return true;};

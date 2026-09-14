@@ -1,7 +1,7 @@
-import {airUniforms,airGLSL} from './atmosphere.js?v=12';
-import {horizonUniforms,horizonGLSL} from './horizon.js?v=12';
+import {airUniforms,airGLSL} from './atmosphere.js?v=13';
+import {horizonUniforms,horizonGLSL} from './horizon.js?v=13';
 import * as THREE from 'three';
-import {SEA} from './world.js?v=12';
+import {SEA} from './world.js?v=13';
 
 export function waterMaterial(){
  return new THREE.ShaderMaterial({transparent:true,depthWrite:true,side:THREE.DoubleSide,uniforms:{...airUniforms,...horizonUniforms,
@@ -33,17 +33,19 @@ export function waterMaterial(){
    vec3 view=normalize(cameraPosition-vWorld);float fresnel=.025+.975*pow(1.-max(dot(view,n),0.),5.);
    float depth=max(0.,linearDepth(texture2D(sceneDepth,uv).r)-vDepth)*length(cameraPosition-vWorld)/max(vDepth,.05);
    vec2 distortion=(viewMatrix*vec4(n.x,0.,n.z,0.)).xy*.014*min(depth*.25,1.);vec2 refractUv=clamp(uv+distortion,vec2(.002),vec2(.998));
-   if(linearDepth(texture2D(sceneDepth,refractUv).r)<vDepth)refractUv=uv;
+   float foreground=linearDepth(texture2D(sceneDepth,refractUv).r)-vDepth;refractUv=mix(uv,refractUv,smoothstep(.02,.25,foreground));
    vec3 bottom=texture2D(sceneColor,refractUv).rgb;vec3 absorption=exp(-vec3(.24,.065,.035)*depth);
    vec3 water=mix(vec3(.015,.13,.16)*(.20+daylight*.80),bottom,absorption);
    vec3 ray=reflect(-view,n);vec3 reflected=mix(skyBottom,skyTop,pow(max(ray.y,0.),.48));
    vec4 rippleProjection=reflectionMatrix*vec4(vWorld+vec3(n.x,0.,n.z)*.65,1.);vec2 reflectUv=rippleProjection.xy/rippleProjection.w;
    float seaSurface=1.-smoothstep(.12,.5,abs(vWorld.y-${SEA+.875}));
    if(hasReflection>.5&&seaSurface>.5&&top>.5&&gl_FrontFacing&&all(greaterThan(reflectUv,vec2(.002)))&&all(lessThan(reflectUv,vec2(.998)))){float edge=min(min(reflectUv.x,1.-reflectUv.x),min(reflectUv.y,1.-reflectUv.y));reflected=mix(reflected,texture2D(reflection,reflectUv).rgb,smoothstep(.002,.035,edge));}
-   vec3 halfVector=normalize(view+sunDirection);float glint=pow(max(dot(n,halfVector),0.),mix(260.,80.,rain))*daylight*(1.-rain*.8);
-   if(!gl_FrontFacing){water=bottom;reflected=vec3(.018,.11,.14)*(.3+daylight*.7);reflected=atmosphere(reflected,vWorld-cameraPosition);}
+   vec3 halfVector=normalize(view+sunDirection);float sparkleAA=1.+dot(fwidth(n),fwidth(n))*3500.;float glint=pow(max(dot(n,halfVector),0.),mix(260.,80.,rain)/sparkleAA)*daylight*(1.-rain*.8)/sqrt(sparkleAA);
+   if(!gl_FrontFacing){water=bottom;float internalReflection=1.-smoothstep(.58,.74,max(dot(view,n),0.));fresnel=mix(fresnel,.90,internalReflection*.8);reflected=airWater*(.8+.2*daylight);}
+   float interfaceFade=smoothstep(.025,.22,abs(cameraPosition.y-vWorld.y));fresnel=mix(min(fresnel,.06),fresnel,interfaceFade);
    vec3 color=mix(atmosphere(water,vWorld-cameraPosition),reflected,clamp(fresnel,.025,.96))+vec3(1.,.84,.59)*glint*1.5;
-   float foam=(1.-smoothstep(.05,.6,depth))*(.45+.55*sin(vWorld.x*9.+vWorld.z*7.+waterTime*2.));color=mix(color,vec3(.63,.79,.80)*(.3+daylight*.7),foam*.28*top*float(gl_FrontFacing));
+   float shoreDepth=depth*max(abs(view.y),.08),contactAA=clamp(fwidth(shoreDepth),.015,.055);float foam=(1.-smoothstep(.025,.13+contactAA,shoreDepth))*(.65+.35*sin(vWorld.x*2.7+vWorld.z*2.1+waterTime*1.2));color=mix(color,vec3(.63,.79,.80)*(.3+daylight*.7),clamp(foam*.11*top*float(gl_FrontFacing),0.,.11));
+   float backgroundDepth=texture2D(sceneDepth,uv).r;vec3 through=texture2D(sceneColor,uv).rgb;if(backgroundDepth<.99999)through=atmosphere(through,(vWorld-cameraPosition)*linearDepth(backgroundDepth)/max(vDepth,.05));color=mix(through,color,interfaceFade);
    float edgeFog=smoothstep(airRange*.78,airRange*.98,length(vWorld-cameraPosition));if(airUnderwater<.5)color=mix(color,airHorizon,edgeFog*edgeFog);gl_FragColor=vec4(color,1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
@@ -57,7 +59,7 @@ export class OceanRenderer{
   this.output=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:2});this.postScene=new THREE.Scene();this.postCamera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);this.postMaterial=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{inputColor:{value:this.output.texture}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform sampler2D inputColor;varying vec2 vUv;void main(){gl_FragColor=texture2D(inputColor,vUv);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'});this.postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),this.postMaterial));
   this.color=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,depthTexture:new THREE.DepthTexture(1,1,THREE.UnsignedIntType)});
   this.mirror=new THREE.WebGLRenderTarget(640,640,{type:THREE.HalfFloatType});this.mirrorCamera=new THREE.PerspectiveCamera();this.clip=new THREE.Plane(new THREE.Vector3(0,1,0),-(SEA+.83));
-  this.bias=new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);this.size=new THREE.Vector2();this.direction=new THREE.Vector3();
+  this.bias=new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);this.size=new THREE.Vector2();this.direction=new THREE.Vector3();this.captureClear=new THREE.Color();
   material.uniforms.sceneColor.value=this.color.texture;material.uniforms.sceneDepth.value=this.color.depthTexture;material.uniforms.reflection.value=this.mirror.texture;
  }
  render(time){
@@ -67,9 +69,11 @@ export class OceanRenderer{
   const waters=[];s.traverse(o=>{if(o.isMesh&&o.material===m&&o.visible){waters.push(o);o.visible=false;}});
   if(!waters.length){const target=r.getRenderTarget();r.setRenderTarget(this.output);r.render(s,c);r.setRenderTarget(target);r.render(this.postScene,this.postCamera);return;}
   const oldTarget=r.getRenderTarget(),oldClip=r.clippingPlanes,shadowUpdate=r.shadowMap.autoUpdate;
-  const rainBefore=sky.rain.visible;sky.rain.visible=false;airUniforms.airEnabled.value=0;r.setRenderTarget(this.color);r.render(s,c);airUniforms.airEnabled.value=1;sky.rain.visible=rainBefore;r.shadowMap.autoUpdate=false;
+  const rainBefore=sky.rain.visible,skyParts=[sky.dome,sky.clouds,sky.stars,sky.sun,sky.moon],skyVisibility=skyParts.map(o=>o.visible),airEnabled=airUniforms.airEnabled.value,clearAlpha=r.getClearAlpha();r.getClearColor(this.captureClear);sky.rain.visible=false;airUniforms.airEnabled.value=0;
+  if(sky.immersion>0){sky.dome.visible=sky.clouds.visible=sky.stars.visible=true;sky.sun.visible=sky.airSunVisible;sky.moon.visible=sky.airMoonVisible;r.setClearColor(sky.skyMat.uniforms.bottomColor.value);}
+  try{r.setRenderTarget(this.color);r.render(s,c);}finally{airUniforms.airEnabled.value=airEnabled;sky.rain.visible=rainBefore;skyParts.forEach((o,i)=>o.visible=skyVisibility[i]);r.setClearColor(this.captureClear,clearAlpha);}r.shadowMap.autoUpdate=false;
   u.hasReflection.value=0;
-  if(this.reflectEnabled&&c.position.y>SEA+.9){
+  if(this.reflectEnabled&&c.position.y>SEA+.885){
    const mc=this.mirrorCamera;mc.copy(c);mc.position.y=2*(SEA+.875)-c.position.y;c.getWorldDirection(this.direction);this.direction.y*=-1;mc.up.set(0,-1,0);mc.lookAt(mc.position.clone().add(this.direction));mc.updateMatrixWorld();
    if(time-this.reflectionTime>1/24||this.reflectionTime<0){r.clippingPlanes=[this.clip];r.setRenderTarget(this.mirror);const rainVisible=sky.rain.visible;sky.rain.visible=false;airUniforms.airMirror.value=1;r.render(s,mc);airUniforms.airMirror.value=0;sky.rain.visible=rainVisible;this.reflectionTime=time;
     u.reflectionMatrix.value.copy(this.bias).multiply(mc.projectionMatrix).multiply(mc.matrixWorldInverse);

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {B,BLOCKS,solid} from './blocks.js?v=12';
-import {newStack} from './inventory.js?v=12';
-import {blockGeometry} from './effects.js?v=12';
+import {B,BLOCKS,solid} from './blocks.js?v=13';
+import {newStack} from './inventory.js?v=13';
+import {blockGeometry} from './effects.js?v=13';
 const neighbors=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],logs=[B.LOG,B.PINE_LOG,B.BIRCH_LOG,B.MAPLE_LOG],leaves=[B.LEAVES,B.PINE_LEAVES,B.BIRCH_LEAVES,B.MAPLE_LEAVES];
 const key=(x,y,z)=>[x,y,z].join(',');
 export class Simulation{

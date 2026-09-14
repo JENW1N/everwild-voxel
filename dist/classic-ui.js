@@ -1,8 +1,8 @@
-import {GameUI} from './ui.js?v=12';
-import {B,BLOCKS,ITEMS} from './blocks.js?v=12';
-import {RECIPES,newStack,matches,requirements,itemName,SMELTING,FUEL} from './inventory.js?v=12';
-import {itemTextures} from './texture-pack.js?v=12';
-import {hudIcon,AvatarPreview} from './pixel-ui.js?v=12';
+import {GameUI} from './ui.js?v=13';
+import {B,BLOCKS,ITEMS} from './blocks.js?v=13';
+import {RECIPES,newStack,matches,requirements,itemName,SMELTING,FUEL} from './inventory.js?v=13';
+import {itemTextures} from './texture-pack.js?v=13';
+import {hudIcon,AvatarPreview} from './pixel-ui.js?v=13';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const category=item=>typeof item.id==='number'?(item.interact||item.shape==='wire'?'utility':item.shape==='cross'||item.climb?'nature':'blocks'):item.equipment!==undefined||item.damage||item.tool||item.shield||item.weapon?'equipment':item.food?'food':'materials';
 export class ClassicUI extends GameUI{
@@ -41,7 +41,7 @@ export class ClassicUI extends GameUI{
   $('health').classList.toggle('hurt-flash',p.damageTimer>.25);$('health').classList.toggle('low-health',p.health<=4);
   let xp=p.xp,level=0,cost=7;while(xp>=cost){xp-=cost;level++;cost=level>=30?112+(level-30)*9:level>=15?37+(level-15)*5:7+level*2;}
   $('xp-level').textContent=level||'';$('experience').firstElementChild.style.width=(xp/cost*100)+'%';$('survival').classList.toggle('hidden',p.mode==='creative');
-  $('coordinates').textContent=a.settings.coordinates?`${Math.floor(p.position.x)} / ${Math.floor(p.position.y)} / ${Math.floor(p.position.z)}`:'';$('location').classList.toggle('show-coordinates',!!a.settings.coordinates);$('underwater').style.opacity=p.eyeWater?1:0;
+  $('coordinates').textContent=a.settings.coordinates?`${Math.floor(p.position.x)} / ${Math.floor(p.position.y)} / ${Math.floor(p.position.z)}`:'';$('location').classList.toggle('show-coordinates',!!a.settings.coordinates);$('underwater').style.opacity=a.sky.immersion||0;
   $('attack-indicator').style.setProperty('--charge',Math.min(1,a.attackCharge||0));$('attack-indicator').classList.toggle('visible',(a.attackCharge||0)<1&&!!ITEMS[a.inventory.held?.id]?.tool);
   if(this.furnace){const f=this.furnace;const arrow=document.querySelector('.smelt-arrow i');if(arrow)arrow.style.width=Math.min(100,f.progress/10*100)+'%';const fire=document.querySelector('.furnace-fire');fire?.classList.toggle('lit',f.burn>0);const key=f.slots.map(s=>s?s.id+':'+s.count:'').join(',');if(key!==this.furnaceKey){this.furnaceKey=key;this.drawInventory();}}
  }

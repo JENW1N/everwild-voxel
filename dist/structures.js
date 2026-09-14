@@ -1,5 +1,5 @@
-import{buildCamp}from './tidelands.js?v=12';
-import{B}from './blocks.js?v=12';
+import{buildCamp}from './tidelands.js?v=13';
+import{B}from './blocks.js?v=13';
 export function buildSettlement(world){if(world.generator===3)return;if(world.generator===2)return buildCamp(world);
  const put=(x,y,z,id,state=null)=>world.set(x,y,z,id,false,state);
  const clear=(x,z,w,d,y)=>{for(let a=x-1;a<=x+w;a++)for(let b=z-1;b<=z+d;b++){for(let h=y;h<y+10;h++)put(a,h,b,0);for(let h=y-3;h<y;h++)put(a,h,b,B.DIRT);put(a,y-1,b,B.GRASS);}};

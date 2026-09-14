@@ -1,4 +1,4 @@
-import {B} from './blocks.js?v=12';
+import {B} from './blocks.js?v=13';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export function installFrontierUI(a){
@@ -15,7 +15,7 @@ export function installFrontierUI(a){
  $('quickhelp').innerHTML='<kbd>E</kbd> Inventory <kbd>J</kbd> Journal <kbd>R</kbd> Observe <kbd>Esc</kbd> Pause';
  // Keyboard focus is kept inside the current game dialog and restored when it closes.
  const focusable=()=>[...document.querySelectorAll('.panel summary,.panel a[href],.panel button:not(:disabled),.panel input:not(:disabled),.panel select:not(:disabled),.panel textarea:not(:disabled),.panel [tabindex="0"]')].filter(n=>n.offsetParent!==null&&(!n.closest('details:not([open])')||n.tagName==='SUMMARY'));let opener=null;
- const panel=ui.panel.bind(ui);ui.panel=(...args)=>{if(!document.querySelector('.panel'))opener=document.activeElement;a.player.observing=false;a.player.touchMove={x:0,z:0};a.clearMining?.();panel(...args);const section=document.querySelector('.panel');section?.setAttribute('role','dialog');section?.setAttribute('aria-modal','true');section?.setAttribute('aria-label',args[0]);if(section)section.tabIndex=-1;setTimeout(()=>{if(!section?.isConnected)return;(section.querySelector('[data-journal-tab="'+a.expedition.tab+'"]')||focusable()[0]||section).focus({preventScroll:true});},0);};
+ const panel=ui.panel.bind(ui);ui.panel=(...args)=>{if(!document.querySelector('.panel'))opener=document.activeElement;a.player.observing=false;a.player.touchMove={x:0,z:0};a.player.jumpQueued=false;a.player.jumpBuffer=a.player.groundGrace=0;a.clearMining?.();panel(...args);const section=document.querySelector('.panel');section?.setAttribute('role','dialog');section?.setAttribute('aria-modal','true');section?.setAttribute('aria-label',args[0]);if(section)section.tabIndex=-1;setTimeout(()=>{if(!section?.isConnected)return;(section.querySelector('[data-journal-tab="'+a.expedition.tab+'"]')||focusable()[0]||section).focus({preventScroll:true});},0);};
  const close=ui.close.bind(ui);ui.close=()=>{close();if(a.playing)document.getElementById('game').focus({preventScroll:true});else if(opener?.isConnected)opener.focus({preventScroll:true});opener=null;};
  document.addEventListener('keydown',e=>{if(e.code!=='Tab'||!ui.kind)return;const items=focusable();if(!items.length)return;const index=items.indexOf(document.activeElement);e.preventDefault();items[index<0?(e.shiftKey?items.length-1:0):(index+(e.shiftKey?-1:1)+items.length)%items.length].focus();});
  addEventListener('blur',()=>{a.player.observing=false;a.player.touchMove={x:0,z:0};});
