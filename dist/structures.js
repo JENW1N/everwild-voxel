@@ -1,6 +1,6 @@
 import{buildCamp}from './tidelands.js?v=22';
 import{B}from './blocks.js?v=22';
-export function buildSettlement(world){if(world.generator===3)return;if(world.generator===2)return buildCamp(world);
+export function buildSettlement(world){if(world.generator>=3)return;if(world.generator===2)return buildCamp(world);
  const put=(x,y,z,id,state=null)=>world.set(x,y,z,id,false,state);
  const clear=(x,z,w,d,y)=>{for(let a=x-1;a<=x+w;a++)for(let b=z-1;b<=z+d;b++){for(let h=y;h<y+10;h++)put(a,h,b,0);for(let h=y-3;h<y;h++)put(a,h,b,B.DIRT);put(a,y-1,b,B.GRASS);}};
  function cabin(x,z,w=7,d=7){const y=world.height(x+Math.floor(w/2),z+Math.floor(d/2))+1;clear(x,z,w,d,y);for(let a=0;a<w;a++)for(let b=0;b<d;b++){put(x+a,y-1,z+b,B.COBBLE);put(x+a,y,z+b,B.PLANKS);if(a===0||a===w-1||b===0||b===d-1){for(let h=1;h<5;h++){const corner=(a===0||a===w-1)&&(b===0||b===d-1);put(x+a,y+h,z+b,corner?B.LOG:B.PLANKS);}if(a>1&&a<w-2){put(x+a,y+2,z+b,B.GLASS);put(x+a,y+3,z+b,B.GLASS);}if(b>1&&b<d-2){put(x+a,y+2,z+b,B.GLASS);put(x+a,y+3,z+b,B.GLASS);}}}const doorX=x+Math.floor(w/2);put(doorX,y+1,z+d-1,B.DOOR);put(doorX,y+2,z+d-1,B.DOOR_TOP);put(doorX,y,z+d,B.PLANKS);for(let r=0;r<Math.ceil(w/2)+1;r++){for(let b=-1;b<=d;b++){put(x-1+r,y+5+r,z+b,B.OAK_STAIRS,{rotation:1});put(x+w-r,y+5+r,z+b,B.OAK_STAIRS,{rotation:3});if(r<Math.ceil(w/2)){for(let a=r;a<w-r;a++)if(b===0||b===d-1)put(x+a,y+5+r,z+b,B.PLANKS);}}}

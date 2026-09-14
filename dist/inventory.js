@@ -56,3 +56,4 @@ for(const[id,ingredient]of[[B.IRON_BLOCK,'iron_ingot'],[B.GOLD_BLOCK,'gold_ingot
 
 recipe('blaze_powder',2,['B'],{B:'blaze_rod'});recipe('eye_of_ender',1,['PE'],{P:'blaze_powder',E:'ender_pearl'});
 recipe(B.PLANKS,4,['L'],{L:B.CRIMSON_STEM});recipe(B.BIRCH_PLANKS,4,['L'],{L:B.WARPED_STEM});
+recipe('string',4,['W'],{W:B.WOOL});

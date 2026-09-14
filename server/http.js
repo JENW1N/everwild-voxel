@@ -1,6 +1,5 @@
-export class HttpError extends Error {
-  constructor(status, message, details = {}) { super(message); this.status = status; this.details = details; }
-}
+import {HttpError} from '../dist/http-error.js';
+export {HttpError};
 export function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 }

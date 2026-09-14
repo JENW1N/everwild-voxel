@@ -10,7 +10,7 @@ export class CombatFeedback{
   confirm(critical=false,blocked=false){this.hitUntil=performance.now()+220;this.hit.className=blocked?'blocked':critical?'critical':'';this.hit.dataset.label=blocked?'BLOCKED':'';if(!blocked)this.a.audio.tone(critical?940:720,.045,'sine',.025);}
   damage(position,amount,options={}){
     if(!(amount>0)||!Number.isFinite(amount)||!this.a.playing)return;
-    if(options.dimension&&options.dimension!==this.a.online?.dimension)return;
+    if(options.dimension&&options.dimension!==(this.a.online?.active?this.a.online.dimension:this.a.journey?.dimension))return;
     const point=new THREE.Vector3(position.x,position.y,position.z);if(point.distanceTo(this.a.player.position)>32)return;
     if(this.items.length>=24)this.recycle(this.items.shift());
     const element=this.pool.pop()||document.createElement('span');element.className='combat-number'+(options.critical?' critical':'');element.textContent=(options.critical?'✦ ':'')+'−'+label(amount);this.root.append(element);
@@ -21,7 +21,7 @@ export class CombatFeedback{
   recycle(item){item.element.remove();if(this.pool.length<24)this.pool.push(item.element);}
   clear(){for(const item of this.items)this.recycle(item);this.items=[];this.hitUntil=this.hurtUntil=0;this.root.style.display='none';}
   update(){
-    const a=this.a,now=performance.now(),key=(a.online?.active?a.online.dimension+':'+a.online.epoch:'solo');
+    const a=this.a,now=performance.now(),key=(a.online?.active?a.online.dimension+':'+a.online.epoch:'solo:'+a.journey?.dimension);
     if(this.world!==a.world||this.key!==key){this.clear();this.world=a.world;this.key=key;}
     const visible=a.playing&&!a.paused&&!a.online?.victory.active;this.root.style.display=visible?'':'none';
     this.hit.style.opacity=now<this.hitUntil?'1':'0';const incoming=now<this.hurtUntil&&!a.online?.spectating;
