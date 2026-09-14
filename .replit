@@ -1,5 +1,5 @@
 entrypoint = "scripts/serve-production.mjs"
-modules = ["nodejs-24"]
+modules = ["nodejs-20"]
 run = ["node", "scripts/serve-production.mjs"]
 
 [deployment]
@@ -9,3 +9,6 @@ run = ["env", "NODE_ENV=production", "node", "scripts/serve-production.mjs"]
 [[ports]]
 localPort = 3000
 externalPort = 80
+
+[nix]
+channel = "stable-25_05"
