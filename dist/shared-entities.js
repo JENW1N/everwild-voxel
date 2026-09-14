@@ -1,9 +1,9 @@
-import {attackPose,mobAttackPose} from './combat-motion.js?v=22';
+import {attackPose,mobAttackPose} from './combat-motion.js?v=23';
 import * as THREE from 'three';
-import { createMobModel,humanoid,animateMob } from './models.js?v=22';
-import { heldItem,disposeHeld } from './held-items.js?v=22';
-import { createDragonModel,animateDragonModel,disposeDragonModel } from './dragon-model.js?v=22';
-import { ITEMS } from './blocks.js?v=22';
+import { createMobModel,humanoid,animateMob } from './models.js?v=23';
+import { heldItem,disposeHeld } from './held-items.js?v=23';
+import { createDragonModel,animateDragonModel,disposeDragonModel } from './dragon-model.js?v=23';
+import { ITEMS } from './blocks.js?v=23';
 
 const hurtTint=new THREE.Color(0xff6b65);
 function solidPart(group,size,position,material){const m=new THREE.Mesh(new THREE.BoxGeometry(...size),material);m.position.set(...position);m.castShadow=true;group.add(m);return m;}

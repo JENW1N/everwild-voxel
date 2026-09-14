@@ -1,4 +1,4 @@
-import {mobAttackPose} from './combat-motion.js?v=22';
+import {mobAttackPose} from './combat-motion.js?v=23';
 import * as THREE from 'three';
 
 const materials=new Map(),geometries=new Map();

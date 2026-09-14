@@ -1,7 +1,7 @@
-import {B} from './blocks.js?v=22';
-import {hash} from './world.js?v=22';
-import {FORTRESS} from './online-rules.js?v=22';
-import {protectedArea} from './exploration.js?v=22';
+import {B} from './blocks.js?v=23';
+import {hash} from './world.js?v=23';
+import {FORTRESS} from './online-rules.js?v=23';
+import {protectedArea} from './exploration.js?v=23';
 
 export const NETHER_BIOMES=['Ember Wastes','Crimson Groves','Warped Hollows','Basalt Deltas','Soul Dunes'];
 export class NetherTerrain {

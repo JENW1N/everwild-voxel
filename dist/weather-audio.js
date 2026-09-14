@@ -1,4 +1,4 @@
-import{B}from './blocks.js?v=22';
+import{B}from './blocks.js?v=23';
 export function installWeatherAudio(audio,app){
  const bed=(buffer,frequency)=>{const c=audio.ctx,source=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();source.buffer=buffer;source.loop=true;filter.type='lowpass';filter.frequency.value=frequency;gain.gain.value=0;source.connect(filter);filter.connect(gain);gain.connect(audio.worldFilter);source.start();return{source,filter,gain};};
  audio.weather=(sky,covered,underwater,playing)=>{

@@ -4,7 +4,7 @@ A browser voxel game with shared survival, Skywars and Spleef, plus the existing
 
 ## Play
 
-Online: https://everwild-voxel-jluke.jenwin2.chatgpt.site — access follows the site's current sharing settings.
+Play at [minecraftish.com](https://minecraftish.com). The standalone Replit deployment provides account-based multiplayer; Singleplayer works without signing in.
 
 ## Run or deploy
 
@@ -51,11 +51,13 @@ Existing solo saves keep their original terrain; create a new solo world to see 
 
 ## Reaching the End
 
-1. Mine obsidian with a diamond pickaxe. Build a vertical obsidian frame with a 2×3 opening, then use flint and steel on its inside edge. Stand in the portal briefly to travel. Its return anchor checks support and headroom.
-2. Explore the Nether fortress east of the arrival portal. Blazes defend its bridges with visible fireballs; fortress chests and defeated blazes provide blaze rods.
-3. Craft rods into blaze powder, then combine powder with Ender pearls for Eyes of Ender. Endermen and the stronghold chest supply pearls. Use an Eye in the Overworld to locate the stronghold; its stair entrance is west of the portal room.
-4. Fill all twelve portal frames. Enter the activated portal to reach the End. Destroy the eight crystals to stop healing, then attack the dragon with arrows or during its landing phase. Avoid its contact attacks and breath.
-5. Defeating the dragon opens the return portal and leaves a dragon egg. Progress is shared and persists across sessions; the boss is not automatically reset.
+This route works in **Singleplayer and Everwild SMP**. Singleplayer saves each dimension, its inventory and builds, and the dragon’s progress locally; SMP shares and persists its own progression on the server. Older solo worlds retain their terrain and edits and gain the stronghold.
+
+1. Mine obsidian with a diamond pickaxe, or cast it with lava and water. Build a vertical obsidian frame with a clear opening at least **2 blocks wide × 3 high** (4×5 outside; corners optional). Openings up to 21×21 work. Right-click an inside obsidian face with flint and steel, then stand inside for about one second. Gravel has a 10% chance to drop flint; combine it with an iron ingot for flint and steel. A shield in the offhand does not intercept ignition.
+2. Explore the Nether fortress east of the arrival portal, around X48, Z0. Blazes defend its bridges with visible fireballs; fortress chests and defeated blazes provide blaze rods.
+3. Craft rods into blaze powder, then combine powder with Ender pearls for Eyes of Ender. Endermen and the stronghold chest supply pearls. Use an Eye in the Overworld to locate the stronghold at X192, Z−192; its stair entrance is west at X112, Z−192.
+4. Fill all twelve portal frames. Enter the activated portal to reach the End. Destroy the eight crystals to stop healing, then attack the dragon with arrows or during its landing phase. Craft one wool into four string to make a bow; stronghold chests also supply arrows. Avoid its contact attacks and breath.
+5. Defeating the dragon opens the return portal and leaves a dragon egg. Progress persists across sessions; in SMP it is shared, and the boss is not automatically reset. In solo, dying in the Nether or End returns you to your Overworld respawn point.
 
 This is a browser recreation with its own server protocol and artwork, not a Minecraft-compatible server. The single-player expedition, boats, automated redstone, farming simulation and wildlife systems below remain single-player features; the shared rooms focus on survival building, combat and dimension progression. Existing solo saves remain separate from multiplayer.
 
@@ -167,7 +169,7 @@ This is a compact original sandbox inspired by Minecraft, with multiplayer and m
 
 ## Source and asset credits
 
-`dist/` contains the browser source and assets. There is no build step. Game systems are separated into ES modules; Three.js is locally bundled under its MIT license.
+`dist/` contains the authored browser source and assets. `pnpm build` creates the generated client and Worker bundles; the standalone server serves the authored client directly. Game systems are separated into ES modules; Three.js is locally bundled under its MIT license.
 
 Pixel Perfection textures and adaptations by Hugh “XSSheep” Rutland and contributors use CC BY-SA 4.0. Monocraft by Idrees Hassan uses SIL OFL 1.1. Existing Kenney sound effects and ambient/animal recordings retain their CC0 credits. Full source links, adaptations and licenses are in `dist/assets/licenses/`; the font license is also in `dist/assets/fonts/`. The original game logic and functional UI graphics are separate from those third-party assets.
 

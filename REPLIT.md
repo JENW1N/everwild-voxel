@@ -14,14 +14,18 @@ This repository includes the browser game, local assets, real multiplayer server
 The `.replit` build command and start command are already configured. If the Publishing UI asks for them:
 
 ```sh
-# Build
-npx --yes pnpm@10.26.1 install --frozen-lockfile && npx --yes pnpm@10.26.1 run build
+# Build (Replit installs the locked dependencies first)
+npx --yes pnpm@10.26.1 run build
 
 # Run (production environment)
 node scripts/serve-production.mjs
 ```
 
 The root page is the game. `/healthz` should return `ok: true`, `realtime: true`, and `persistence: "postgres"` in production. Startup intentionally refuses production without a database so a republish cannot silently erase everything from a temporary local disk.
+
+## Updating minecraftish.com
+
+Pull `main` from the existing GitHub repository in Replit’s Git panel, then Republish the existing Reserved VM. Keep the production database and deployment secrets in place. Version 0.21.0 adds the complete solo Nether/End route and portal fixes for both solo and SMP; refresh the game tab after publishing. Existing browser saves upgrade when loaded. Editor preview details are in [REPLIT-EDITOR.md](REPLIT-EDITOR.md).
 
 ## Optional administrator
 

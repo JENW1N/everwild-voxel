@@ -1,5 +1,5 @@
-import{MobBatches}from './models.js?v=22';
-import * as THREE from 'three';import{B}from './blocks.js?v=22';import{hash}from './world.js?v=22';
+import{MobBatches}from './models.js?v=23';
+import * as THREE from 'three';import{B}from './blocks.js?v=23';import{hash}from './world.js?v=23';
 const TYPES={pig:{health:10,speed:1.15,width:.65,height:1.04,depth:1.52,drop:'raw_meat',count:2},sheep:{health:8,speed:1.05,width:.72,height:1.43,depth:1.65,drop:B.WOOL,count:2},cow:{health:12,speed:.8,width:.85,height:1.66,depth:1.65,drop:'leather',count:2},chicken:{health:4,speed:1.3,width:.4,height:.8,drop:'feather',count:2},zombie:{health:20,speed:1.7,width:.6,height:1.85,drop:'rotten_flesh',count:2,hostile:true},skeleton:{health:20,speed:1.45,width:.6,height:1.95,drop:'bone',count:2,hostile:true},crawler:{health:16,speed:1.8,width:.6,height:1.6,drop:'gunpowder',count:2,hostile:true}};
 export class Creatures{
  constructor(world,scene,audio){this.world=world;this.scene=scene;this.audio=audio;this.list=[];this.parts=[];this.clock=0;this.spawnClock=0;this.onDrop=()=>{};this.onExplode=()=>{};this.onShoot=()=>{};this.onHit=()=>{};this.batches=new MobBatches(scene);this.mesh={count:0};}

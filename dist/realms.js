@@ -1,7 +1,7 @@
-import {NetherTerrain} from './nether.js?v=22';
-import {protectedArea} from './exploration.js?v=22';
-import { B } from './blocks.js?v=22';
-import { arenaRadius, arenaSpawn, FORTRESS, STRONGHOLD } from './online-rules.js?v=22';
+import {NetherTerrain} from './nether.js?v=23';
+import {protectedArea} from './exploration.js?v=23';
+import { B } from './blocks.js?v=23';
+import { arenaRadius, arenaSpawn, FORTRESS, STRONGHOLD } from './online-rules.js?v=23';
 
 export class RealmTerrain {
   constructor(world){this.world=world;this.kind=world.generator;this.count=world.realmOptions.count||2;this.round=world.realmOptions.round||0;this.nether=this.kind===4?new NetherTerrain(world):null;}

@@ -1,9 +1,9 @@
-import {findPortalFrame} from './portal-frame.js?v=22';
+import {findPortalFrame} from './portal-frame.js?v=23';
 export {findPortalFrame};
-import { B,ITEMS } from './blocks.js?v=22';
-import { STRONGHOLD,FORTRESS } from './online-rules.js?v=22';
+import { B,ITEMS } from './blocks.js?v=23';
+import { STRONGHOLD,FORTRESS } from './online-rules.js?v=23';
 import { HttpError } from './http-error.js';
-import { newStack } from './inventory.js?v=22';
+import { newStack } from './inventory.js?v=23';
 
 export function progressState(state){
   if(!state.progression)state.progression={eyes:[],portalOpen:false,dragon:{health:200,maxHealth:200,phase:'circling',phaseAt:0,age:0,x:0,y:65,z:30,yaw:0,crystals:Array.from({length:8},(_,i)=>({id:'crystal-'+i,x:Math.round(Math.sin(i*Math.PI/4)*37),y:59+i%4*5,z:Math.round(Math.cos(i*Math.PI/4)*37),alive:true})),defeated:false,attackAt:0},mobs:[],arrows:[],lastTick:Date.now()};

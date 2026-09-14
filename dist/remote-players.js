@@ -1,9 +1,9 @@
-import {playerSwing} from './combat-motion.js?v=22';
+import {playerSwing} from './combat-motion.js?v=23';
 import * as THREE from 'three';
-import { playerModel,dressPlayer } from './pixel-ui.js?v=22';
-import { heldItem,disposeHeld } from './held-items.js?v=22';
-import { applySkin,disposeSkin } from './skins.js?v=22';
-import { ITEMS } from './blocks.js?v=22';
+import { playerModel,dressPlayer } from './pixel-ui.js?v=23';
+import { heldItem,disposeHeld } from './held-items.js?v=23';
+import { applySkin,disposeSkin } from './skins.js?v=23';
+import { ITEMS } from './blocks.js?v=23';
 
 export class RemotePlayers {
   constructor(a){this.a=a;this.players=new Map();}

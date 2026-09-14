@@ -1,4 +1,4 @@
-import {B,solid} from './blocks.js?v=22';
+import {B,solid} from './blocks.js?v=23';
 const key=(x,y,z)=>[x,y,z].join(','),sides=[[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]],neighbors=[...sides,[0,1,0],[0,-1,0]];
 const liquid=id=>id===B.WATER||id===B.LAVA;
 

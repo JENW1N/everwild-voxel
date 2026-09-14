@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {B,BLOCKS} from './blocks.js?v=22';
+import {B,BLOCKS} from './blocks.js?v=23';
 
 // Gameplay advances in 20 fixed ticks per second; the camera interpolates between them.
 export class Player {

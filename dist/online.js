@@ -1,15 +1,15 @@
-import {SKIN_PRESETS,presetSkin,skinName} from './skin-catalog.js?v=22';
-import {VictorySequence} from './victory.js?v=22';
-import {SpectatorCamera} from './spectator.js?v=22';
-import {nearbyPlaces,PLACE_NOTES} from './exploration-journal.js?v=22';
-import {SharedEntities} from './shared-entities.js?v=22';
+import {SKIN_PRESETS,presetSkin,skinName} from './skin-catalog.js?v=23';
+import {VictorySequence} from './victory.js?v=23';
+import {SpectatorCamera} from './spectator.js?v=23';
+import {nearbyPlaces,PLACE_NOTES} from './exploration-journal.js?v=23';
+import {SharedEntities} from './shared-entities.js?v=23';
 import * as THREE from 'three';
-import { B,BLOCKS,ITEMS } from './blocks.js?v=22';
-import { World } from './world.js?v=22';
-import { Inventory } from './inventory.js?v=22';
-import { REALMS } from './online-rules.js?v=22';
-import { applySkin,normalizeSkin,inspectSkin,skinThumbnail } from './skins.js?v=22';
-import { RemotePlayers } from './remote-players.js?v=22';
+import { B,BLOCKS,ITEMS } from './blocks.js?v=23';
+import { World } from './world.js?v=23';
+import { Inventory } from './inventory.js?v=23';
+import { REALMS } from './online-rules.js?v=23';
+import { applySkin,normalizeSkin,inspectSkin,skinThumbnail } from './skins.js?v=23';
+import { RemotePlayers } from './remote-players.js?v=23';
 
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const titles=Object.fromEntries(SKIN_PRESETS.map(s=>[s.id,s.name]));

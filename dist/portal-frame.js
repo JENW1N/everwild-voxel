@@ -1,4 +1,4 @@
-import { B } from './blocks.js?v=22';
+import { B } from './blocks.js?v=23';
 
 const MAX_WIDTH = 21;
 const MAX_HEIGHT = 21;

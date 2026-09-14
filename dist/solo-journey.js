@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import {B,BLOCKS,ITEMS} from './blocks.js?v=22';
-import {World} from './world.js?v=22';
-import {Inventory,newStack} from './inventory.js?v=22';
-import {buildSettlement} from './structures.js?v=22';
-import {REALMS,STRONGHOLD} from './online-rules.js?v=22';
-import {progressState,progressionAction,portalTick,advanceProgression,hitProgressionEntity,safePortalExit} from './progression-core.js?v=22';
+import {B,BLOCKS,ITEMS} from './blocks.js?v=23';
+import {World} from './world.js?v=23';
+import {Inventory,newStack} from './inventory.js?v=23';
+import {buildSettlement} from './structures.js?v=23';
+import {REALMS,STRONGHOLD} from './online-rules.js?v=23';
+import {progressState,progressionAction,portalTick,advanceProgression,hitProgressionEntity,safePortalExit} from './progression-core.js?v=23';
 
 const dimensions=['overworld','nether','end'];
 const weatherKeys=['time','day','weather','automatic','frontClock','nextFront','wetness','rainAmount','cloudAmount'];

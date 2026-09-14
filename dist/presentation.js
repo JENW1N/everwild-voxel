@@ -1,10 +1,10 @@
-import {playerSwing} from './combat-motion.js?v=22';
+import {playerSwing} from './combat-motion.js?v=23';
 import * as THREE from 'three';
-import {ITEMS} from './blocks.js?v=22';
-import {itemTextures} from './texture-pack.js?v=22';
-import {skinBox} from './models.js?v=22';
-import {heldItem,disposeHeld,spriteGeometry} from './held-items.js?v=22';
-import {playerModel,dressPlayer} from './pixel-ui.js?v=22';
+import {ITEMS} from './blocks.js?v=23';
+import {itemTextures} from './texture-pack.js?v=23';
+import {skinBox} from './models.js?v=23';
+import {heldItem,disposeHeld,spriteGeometry} from './held-items.js?v=23';
+import {playerModel,dressPlayer} from './pixel-ui.js?v=23';
 
 export class FirstPerson {
  constructor(renderer,materials,camera,icons){
