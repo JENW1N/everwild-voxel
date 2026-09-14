@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {B} from './blocks.js?v=16';
-import {SEA} from './world.js?v=16';
-import {newStack} from './inventory.js?v=16';
+import {B} from './blocks.js?v=18';
+import {SEA} from './world.js?v=18';
+import {newStack} from './inventory.js?v=18';
 
 const boatWood=new THREE.TextureLoader().load('./assets/blocks/oak_planks.png');boatWood.colorSpace=THREE.SRGBColorSpace;boatWood.magFilter=THREE.NearestFilter;boatWood.minFilter=THREE.NearestMipmapLinearFilter;
 export function boatModel(materials){

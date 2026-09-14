@@ -7,13 +7,16 @@ import { HttpError } from './http.js';
 
 function loot(state,p,position,kind){
   const slots=Array(kind==='furnace'?3:27).fill(null);if(kind==='furnace')return{slots,burn:0,progress:0,at:Date.now()};
-  const base=new World(state.seed,REALMS[p.dimension],{online:true,count:state.roster.length,round:state.round});
+  const base=new World(state.seed,REALMS[p.dimension],{online:true,exploration:state.exploration,count:state.roster.length,round:state.round});
   if(base.get(...position)!==B.CHEST)return{slots};
   let stacks;
   if(p.dimension==='skywars')stacks=Math.hypot(position[0],position[2])<14?[['diamond_sword',1],['diamond_helmet',1],['bow',1],['arrow',24],['ender_pearl',2],['steak',8]]:[['iron_sword',1],['iron_chestplate',1],['bow',1],['arrow',16],[B.PLANKS,48],['bread',8],['shield',1]];
-  else if(p.dimension==='nether')stacks=[['blaze_rod',4],['gold_ingot',5],['diamond',2],['bread',6]];
+  else if(p.dimension==='nether'){
+    const landmark=base.terrain.nearLandmarks(position[0],position[2],36).sort((a,b)=>Math.hypot(a.x-position[0],a.z-position[2])-Math.hypot(b.x-position[0],b.z-position[2]))[0];
+    stacks=({bastion:[['gold_ingot',12],['diamond',2],['iron_pickaxe',1],[B.BLACKSTONE_BRICKS,24]],camp:[['bread',12],[B.CRIMSON_STEM,20],[B.SHROOMLIGHT,5],['iron_ingot',4]],shrine:[['ender_pearl',3],[B.WARPED_STEM,16],[B.SHROOMLIGHT,6],['arrow',16]],fossil:[['bone',18],['diamond',1],['gold_ingot',4],[B.TORCH,20]]})[landmark?.kind]||[['blaze_rod',4],['gold_ingot',5],['diamond',2],['bread',6]];
+  }
   else if(Math.hypot(position[0]-STRONGHOLD.x,position[2]-STRONGHOLD.z)<20)stacks=[['ender_pearl',12],['eye_of_ender',2],['bread',10],['iron_ingot',5],['arrow',24]];
-  else stacks=[['bread',4],['iron_ingot',3],['string',3]];
+  else{const generated=base.containers[position.join(',')];stacks=generated?.filter(Boolean).map(s=>[s.id,s.count])||[['bread',4],['iron_ingot',3],['string',3]];}
   stacks.forEach(([id,count],i)=>slots[(i*4+2)%27]=newStack(id,count));return{slots};
 }
 export function writeContainer(env,state,p,position,data,rev,tag){return statement(env,'INSERT INTO containers (room_id,dimension,position,data,revision) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM rooms WHERE id=? AND commit_tag=?) ON CONFLICT(room_id,dimension,position) DO UPDATE SET data=excluded.data,revision=excluded.revision',state.id,p.dimension,position,JSON.stringify(data),rev,state.id,tag);}

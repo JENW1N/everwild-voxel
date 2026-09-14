@@ -1,3 +1,5 @@
+import {recordExploration} from '../dist/exploration-journal.js';
+import {explorationProtection} from '../dist/exploration.js';
 import {interactBlock,placeBlock} from './building.js';
 import {progressState,safePortalExit,portalTick,progressionAction,hitProgressionEntity,entityPosition,advanceProgression} from './progression.js';
 import {openContainer,loadContainer,containerInventory,writeContainer} from './containers.js';
@@ -15,7 +17,7 @@ const PAUSE_MS = 60000;
 const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 const key = (x,y,z) => [x,y,z].join(',');
 const freshInventory = mode => { const inv = new Inventory(); for (const [id,n] of spawnItems(mode)) inv.add(id,n); return inv.serialize(); };
-function freshRoom(id) { return { id, mode:id, seed:SERVER_RULES[id].seed, phase:id==='smp'?'survival':'lobby', round:0, players:{}, roster:[], events:[], nextEvent:1, drops:[], winner:null, startedAt:0, time:0.28,timeOrigin:Date.now() }; }
+function freshRoom(id) { return { id, mode:id, seed:SERVER_RULES[id].seed, phase:id==='smp'?'survival':'lobby', round:0, players:{}, roster:[], events:[], nextEvent:1, drops:[], winner:null, startedAt:0, time:0.28,timeOrigin:Date.now(),exploration:{revision:1,protected:{overworld:[],nether:[]}} }; }
 function event(state,type,data={}) { state.events.push({ id:state.nextEvent++, type, at:Date.now(), ...data }); if(state.events.length>80)state.events.shift(); }
 function live(player,now=Date.now()) { return now-player.seen<LIVE_MS; }
 function rosterAlive(state) { return state.roster.map(id=>state.players[id]).filter(p=>p&&p.alive&&live(p)); }
@@ -23,10 +25,10 @@ function requireActive(state,p) { if (!p.alive || p.spectator || (state.mode!=='
 function makePlayer(profile, state, saved) {
   const p = { ...publicProfile(profile), x:8.5,y:55,z:8.5, yaw:0,pitch:0,dimension:state.mode==='smp'?'overworld':'lobby', health:20,food:20,oxygen:20,alive:true,spectator:false, inventory:freshInventory(state.mode==='smp'?'smp':'lobby'), seq:0,invRevision:0,seen:Date.now(),session:crypto.randomUUID(),blocking:false,attackAt:0,teleport:1,epoch:state.round,fallTop:0,lastGroundAt:Date.now(),airStartY:0 };
   if (state.mode !== 'smp') { Object.assign(p,lobbySpawn()); p.inventory=new Inventory().serialize(); p.spectator=state.phase==='playing'; }
-  else if (saved) { for(const prop of ['x','y','z','yaw','pitch','dimension','health','food','oxygen','inventory','alive','vx','vy','vz','physics','netherReturn','spawn'])if(saved[prop]!==undefined)p[prop]=saved[prop]; }
+  else if (saved) { for(const prop of ['x','y','z','yaw','pitch','dimension','health','food','oxygen','inventory','alive','vx','vy','vz','physics','netherReturn','spawn','journal'])if(saved[prop]!==undefined)p[prop]=saved[prop]; }
   p.physicsAt=Date.now();p.physics??={fallStart:p.y};return p;
 }
-function safeSave(p) { const out = {}; for(const k of ['x','y','z','yaw','pitch','dimension','health','food','oxygen','inventory','alive','vx','vy','vz','physics','netherReturn','spawn'])out[k]=p[k]; return JSON.stringify(out); }
+function safeSave(p) { const out = {}; for(const k of ['x','y','z','yaw','pitch','dimension','health','food','oxygen','inventory','alive','vx','vy','vz','physics','netherReturn','spawn','journal'])out[k]=p[k]; return JSON.stringify(out); }
 function saveStatement(env,state,p,tag) {
   return statement(env,'INSERT INTO player_saves (profile_id,room_id,data,updated_at) SELECT ?,?,?,? WHERE EXISTS (SELECT 1 FROM rooms WHERE id=? AND commit_tag=?) ON CONFLICT(profile_id,room_id) DO UPDATE SET data=excluded.data,updated_at=excluded.updated_at',p.id,state.id,safeSave(p),Date.now(),state.id,tag);
 }
@@ -41,6 +43,11 @@ export async function transactRoom(env,id,operation) {
   await run(env,'INSERT OR IGNORE INTO rooms (id,revision,commit_tag,data,updated_at) VALUES (?,0,?,?,?)',id,crypto.randomUUID(),JSON.stringify(freshRoom(id)),Date.now());
   for(let attempt=0;attempt<9;attempt++) {
     const row=await first(env,'SELECT * FROM rooms WHERE id=?',id), state=JSON.parse(row.data), tag=crypto.randomUUID(), pending=[],expired=new Map();
+    if(state.mode==='smp'&&!state.exploration){
+      const [edits,containers,saves]=await Promise.all([all(env,'SELECT dimension,x,z FROM world_blocks WHERE room_id=?',state.id),all(env,'SELECT dimension,position FROM containers WHERE room_id=?',state.id),all(env,'SELECT data FROM player_saves WHERE room_id=?',state.id)]);
+      const points=[...edits,...containers.map(c=>{const[x,,z]=c.position.split(',').map(Number);return{dimension:c.dimension,x,z};}),...saves.map(s=>JSON.parse(s.data)),...Object.values(state.players)];state.exploration=explorationProtection(points);
+      for(const p of Object.values(state.players)){p.epoch++;p.teleport++;p.mining=null;p.container=null;p.bowAt=0;}
+    }
     for(const p of Object.values(state.players))if(Date.now()-p.seen>PAUSE_MS){expired.set(p.id,p);if(state.mode==='smp')pending.push(saveStatement(env,state,p,tag));delete state.players[p.id];}
     const result=await operation(state,row.revision+1,pending,tag,expired);
     const update=statement(env,'UPDATE rooms SET revision=?,commit_tag=?,data=?,updated_at=? WHERE id=? AND revision=?',row.revision+1,tag,JSON.stringify(state),Date.now(),id,row.revision);
@@ -53,7 +60,7 @@ export async function transactRoom(env,id,operation) {
 }
 
 async function terrain(env,state,p) {
-  const world=new World(state.seed,REALMS[p.dimension]||3,{ online:true,count:Math.max(2,state.roster.length), round:state.round });
+  const world=new World(state.seed,REALMS[p.dimension]||3,{ online:true,exploration:state.exploration,count:Math.max(2,state.roster.length), round:state.round });
   const arrows=state.progression?.arrows?.filter(a=>a.owner===p.id)||[];const range=Math.min(192,Math.max(state.mode==='smp'?96:12,...arrows.map(a=>Math.ceil(Math.hypot(a.x-p.x,a.z-p.z))+5)));
   const edits=await all(env,'SELECT x,y,z,block,state FROM world_blocks WHERE room_id=? AND dimension=? AND x BETWEEN ? AND ? AND z BETWEEN ? AND ?',state.id,p.dimension,Math.floor(p.x)-range,Math.floor(p.x)+range,Math.floor(p.z)-range,Math.floor(p.z)+range);
   for(const e of edits)world.set(e.x,e.y,e.z,e.block,true,e.state?JSON.parse(e.state):null);
@@ -115,7 +122,7 @@ export async function actRoom(env,id,profile,body) {
     // An arrow must not fall back to pristine terrain when its shooter is idle.
     const points=[...Object.values(state.players).filter(q=>live(q,now)),...(state.progression?.arrows||[]),...Object.values(state.players).filter(q=>q.netherReturn).map(q=>({...q.netherReturn,dimension:'overworld'})),{dimension:'overworld',x:192,z:-192},{dimension:'nether',x:0,z:0},{dimension:'end',x:0,z:56}];
     const dimensionWorlds=new Map();
-    await Promise.all([...new Set(points.map(q=>q.dimension))].map(async dimension=>{const group=points.filter(q=>q.dimension===dimension),w=new World(state.seed,REALMS[dimension]||3,{online:true,count:Math.max(2,state.roster.length),round:state.round}),range=state.mode==='smp'?96:16;const edits=await all(env,'SELECT x,y,z,block,state FROM world_blocks WHERE room_id=? AND dimension=? AND x BETWEEN ? AND ? AND z BETWEEN ? AND ?',state.id,dimension,Math.floor(Math.min(...group.map(q=>q.x)))-range,Math.ceil(Math.max(...group.map(q=>q.x)))+range,Math.floor(Math.min(...group.map(q=>q.z)))-range,Math.ceil(Math.max(...group.map(q=>q.z)))+range);for(const e of edits)w.set(e.x,e.y,e.z,e.block,true,e.state?JSON.parse(e.state):null);dimensionWorlds.set(dimension,w);}));
+    await Promise.all([...new Set(points.map(q=>q.dimension))].map(async dimension=>{const group=points.filter(q=>q.dimension===dimension),w=new World(state.seed,REALMS[dimension]||3,{online:true,exploration:state.exploration,count:Math.max(2,state.roster.length),round:state.round}),range=state.mode==='smp'?96:16;const edits=await all(env,'SELECT x,y,z,block,state FROM world_blocks WHERE room_id=? AND dimension=? AND x BETWEEN ? AND ? AND z BETWEEN ? AND ?',state.id,dimension,Math.floor(Math.min(...group.map(q=>q.x)))-range,Math.ceil(Math.max(...group.map(q=>q.x)))+range,Math.floor(Math.min(...group.map(q=>q.z)))-range,Math.ceil(Math.max(...group.map(q=>q.z)))+range);for(const e of edits)w.set(e.x,e.y,e.z,e.block,true,e.state?JSON.parse(e.state):null);dimensionWorlds.set(dimension,w);}));
     const worldFor=q=>dimensionWorlds.get(q.dimension),world=worldFor(p);
     const others=Object.values(state.players).filter(q=>q.id!==p.id&&q.alive&&live(q,now)&&now-(q.physicsAt||0)>=190);
     const worlds=others.map(worldFor);
@@ -135,6 +142,7 @@ export async function actRoom(env,id,profile,body) {
       catch(e){if(!(e instanceof HttpError))throw e;results.push({id:action?.id,ok:false,message:e.message,...e.details});}
       if(!state.players[p.id]||p.epoch!==body.epoch)break;
     }
+    if(state.mode==='smp'&&state.players[p.id]&&body.epoch===p.epoch)recordExploration(p,world,now);
     const progressionOps=makeProgressionOps(env,state,p,world,rev,pending,tag,now);advanceProgression(state,worldFor,now,progressionOps);
     state.drops=state.drops.filter(d=>now-d.at<300000);
     if(state.mode==='smp'&&now-(p.lastSaved||0)>5000){p.lastSaved=now;pending.push(saveStatement(env,state,p,tag));}
@@ -275,5 +283,5 @@ export async function snapshot(env,result,profileId,query={}) {
   const radius=clamp(Number(query.radius)||112,32,160),cx=Math.floor(p.x/16),cz=Math.floor(p.z/16),sameArea=query.area?.cx===cx&&query.area?.cz===cz&&query.area?.radius===radius&&query.area?.dimension===p.dimension&&query.area?.round===state.round,after=sameArea?Math.max(0,finite(Number(query.after))):0;
   const blocks=await all(env,'SELECT x,y,z,block,state,revision FROM world_blocks WHERE room_id=? AND dimension=? AND revision>? AND revision<=? AND x BETWEEN ? AND ? AND z BETWEEN ? AND ? ORDER BY revision,x,y,z LIMIT 8000',state.id,p.dimension,after,revision,cx*16-radius,cx*16+radius+15,cz*16-radius,cz*16+radius+15);
   const complete=blocks.length<8000;if(!complete){const tail=blocks.at(-1).revision;while(blocks.length&&blocks.at(-1).revision===tail)blocks.pop();}const through=complete?revision:(blocks.at(-1)?.revision||after);
-  return{server:{...SERVER_RULES[state.id],time:((Date.now()-(state.timeOrigin||Date.now()))/900000+.28)%1,phase:state.phase,round:state.round,roster:state.roster.length,winner:state.winner,startedAt:state.startedAt},revision,now:Date.now(),self:{...p,session:undefined},session:result.result?.session,actions:result.result?.actions||[],players:Object.values(state.players).filter(q=>q.id!==p.id&&live(q)).map(q=>({id:q.id,name:q.name,admin:q.admin,skin:q.skin,skinUrl:q.skinUrl,x:q.x,y:q.y,z:q.z,yaw:q.yaw,pitch:q.pitch,dimension:q.dimension,health:q.health,alive:q.alive,spectator:q.spectator,pose:q.pose,attackAt:q.attackAt,teleport:q.teleport})),blocks:blocks.map(b=>({...b,state:b.state?JSON.parse(b.state):null})),events:state.events.filter(e=>e.id>(Number(query.event)||0)),drops:state.drops.filter(d=>d.dimension===p.dimension),progression:state.progression?{...state.progression,mobs:state.progression.mobs.filter(m=>m.dimension===p.dimension),arrows:state.progression.arrows.filter(a=>a.dimension===p.dimension)}:null,area:{cx,cz,radius,after,complete,through}};
+  return{server:{...SERVER_RULES[state.id],exploration:state.exploration,time:((Date.now()-(state.timeOrigin||Date.now()))/900000+.28)%1,phase:state.phase,round:state.round,roster:state.roster.length,winner:state.winner,startedAt:state.startedAt},revision,now:Date.now(),self:{...p,session:undefined},session:result.result?.session,actions:result.result?.actions||[],players:Object.values(state.players).filter(q=>q.id!==p.id&&live(q)).map(q=>({id:q.id,name:q.name,admin:q.admin,skin:q.skin,skinUrl:q.skinUrl,x:q.x,y:q.y,z:q.z,yaw:q.yaw,pitch:q.pitch,dimension:q.dimension,health:q.health,alive:q.alive,spectator:q.spectator,pose:q.pose,attackAt:q.attackAt,teleport:q.teleport})),blocks:blocks.map(b=>({...b,state:b.state?JSON.parse(b.state):null})),events:state.events.filter(e=>e.id>(Number(query.event)||0)),drops:state.drops.filter(d=>d.dimension===p.dimension),progression:state.progression?{...state.progression,mobs:state.progression.mobs.filter(m=>m.dimension===p.dimension),arrows:state.progression.arrows.filter(a=>a.dimension===p.dimension)}:null,area:{cx,cz,radius,after,complete,through}};
 }

@@ -1,0 +1,396 @@
+{
+  "seed": 873204,
+  "options": {
+    "online": true,
+    "count": 2,
+    "round": 0
+  },
+  "capturedAt": "2026-09-14T04:20:41.962Z",
+  "source": {
+    "realms.js": "a8750b392f07a14c9780a43a1490ea43b9fe188b31f22de03217dde8feb57352",
+    "world.js": "202e7b770f4207474890102977dea2f31428cfc64ca72d59c9d5fad70ac63a53",
+    "blocks.js": "d51f4eac12d5ed2e2d66ed5795d6b72164c8b5c3eb70a69380d91edfbd9687d3"
+  },
+  "chunks": [
+    {
+      "generator": 3,
+      "cx": 0,
+      "cz": 0,
+      "hash": "708319947ccb107091338773f8b10b4f90850c45c6d7e93606ce81842b71a87d"
+    },
+    {
+      "generator": 3,
+      "cx": -1,
+      "cz": -1,
+      "hash": "83073c1c65c0c7cec962a4e455a819e8c46cad90f94ae106da92886637fb9198"
+    },
+    {
+      "generator": 3,
+      "cx": 2,
+      "cz": 0,
+      "hash": "275b9a47f2565b10b5b52e66c3fe33ca1f7104475ca25bb870c3513fa2715598"
+    },
+    {
+      "generator": 3,
+      "cx": 3,
+      "cz": -1,
+      "hash": "81694c0df72c925e9217c470678cc958532384fad5c41e50e4fdb644edc91d1c"
+    },
+    {
+      "generator": 3,
+      "cx": 4,
+      "cz": 0,
+      "hash": "3c4db15452427bb7bc15e10a775b63fcc3071070319c0e2161cf63bd9624d19b"
+    },
+    {
+      "generator": 3,
+      "cx": -4,
+      "cz": 7,
+      "hash": "797d5b6f0d31abb3012e574fbe5cdc4be02380571d74d61ed50bc666b2fbc6d5"
+    },
+    {
+      "generator": 3,
+      "cx": 16,
+      "cz": 16,
+      "hash": "0ce8ab453940cfdbd8cdbf463bf8ceb2c8c99f736826b8acd626b547fee7b8a4"
+    },
+    {
+      "generator": 3,
+      "cx": -17,
+      "cz": 7,
+      "hash": "b2f374e793b7e9c95844871f44d7fa8963c763eba2df3d8aeaa2a50b529329d7"
+    },
+    {
+      "generator": 4,
+      "cx": 0,
+      "cz": 0,
+      "hash": "4306c5be2337338468ab3fcda6dfab26445005fda79fa43d0fe0172e64e8ad88"
+    },
+    {
+      "generator": 4,
+      "cx": -1,
+      "cz": -1,
+      "hash": "60a203e8c2bfcd27b67c481817454804bf6c8c39289fad81122c64c44e7ede02"
+    },
+    {
+      "generator": 4,
+      "cx": 2,
+      "cz": 0,
+      "hash": "2a15dd2120f1f7ea1fdebaf5e6458aa53d2df93420b4d01586e4c423b93dcd63"
+    },
+    {
+      "generator": 4,
+      "cx": 3,
+      "cz": -1,
+      "hash": "b32ffb1acfb03e04c2e35fd24ab9e9c4535090b390100e6eff59317f15ed7dd9"
+    },
+    {
+      "generator": 4,
+      "cx": 4,
+      "cz": 0,
+      "hash": "dca20b8ca2f501df60763676a97a4bd065d0ab4511f6cd51680f242c0f41a367"
+    },
+    {
+      "generator": 4,
+      "cx": -4,
+      "cz": 7,
+      "hash": "f0e2bf780044dbfcd537760ade33f88b06cab9ef75f887de2332b2785c7adbb3"
+    },
+    {
+      "generator": 4,
+      "cx": 16,
+      "cz": 16,
+      "hash": "a821b77ecad75c8a3119f85d4b40a0d0dd11a1533e43940f76692e26d5cf150e"
+    },
+    {
+      "generator": 4,
+      "cx": -17,
+      "cz": 7,
+      "hash": "9caa79b99430441bab3244449bcd0eecfb9d0a6b8b416eee1c1449fd50fded51"
+    },
+    {
+      "generator": 5,
+      "cx": 0,
+      "cz": 0,
+      "hash": "4254c2787ef6db6b3fa58ae0452676ba07b9bc72c782766935393aa41aa36aea"
+    },
+    {
+      "generator": 5,
+      "cx": -1,
+      "cz": -1,
+      "hash": "83c632488b2d2ea7f3d019331d0699967459c6d537e335e8cf7b0aa8c8a69b75"
+    },
+    {
+      "generator": 5,
+      "cx": 2,
+      "cz": 0,
+      "hash": "43cc0aefa1828c0e1c38447b6aa4c1be9e624f5cdadb51a34c8f776bf4e3825c"
+    },
+    {
+      "generator": 5,
+      "cx": 3,
+      "cz": -1,
+      "hash": "e56f132b46d66bc914a038abb8e98b25e9ba3b2c11870a35db784f1d781c904b"
+    },
+    {
+      "generator": 5,
+      "cx": 4,
+      "cz": 0,
+      "hash": "4426e11b53016025d0eec62108d00831e6bea04662b4ba275457b8d9a2c7ee40"
+    },
+    {
+      "generator": 5,
+      "cx": -4,
+      "cz": 7,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 5,
+      "cx": 16,
+      "cz": 16,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 5,
+      "cx": -17,
+      "cz": 7,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 6,
+      "cx": 0,
+      "cz": 0,
+      "hash": "4a8a1ba0d0f0dc907a0a60a5eb531f44574c517c9bebd69b5a014066cd1fd948"
+    },
+    {
+      "generator": 6,
+      "cx": -1,
+      "cz": -1,
+      "hash": "63ab744173d6036808ffaf147c86670a8f6b0634d89ee5ef69d17f1c1feb8985"
+    },
+    {
+      "generator": 6,
+      "cx": 2,
+      "cz": 0,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 6,
+      "cx": 3,
+      "cz": -1,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 6,
+      "cx": 4,
+      "cz": 0,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 6,
+      "cx": -4,
+      "cz": 7,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 6,
+      "cx": 16,
+      "cz": 16,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 6,
+      "cx": -17,
+      "cz": 7,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 7,
+      "cx": 0,
+      "cz": 0,
+      "hash": "5b747a72362626cea18a1761f270ccb38f7c96f4a7816bb2a01c606fe8960414"
+    },
+    {
+      "generator": 7,
+      "cx": -1,
+      "cz": -1,
+      "hash": "c2d85a341513adf76b54f7becb606fac8a63224366da299a16bae9c869b6aaaa"
+    },
+    {
+      "generator": 7,
+      "cx": 2,
+      "cz": 0,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 7,
+      "cx": 3,
+      "cz": -1,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 7,
+      "cx": 4,
+      "cz": 0,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 7,
+      "cx": -4,
+      "cz": 7,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 7,
+      "cx": 16,
+      "cz": 16,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 7,
+      "cx": -17,
+      "cz": 7,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 8,
+      "cx": 0,
+      "cz": 0,
+      "hash": "8957a74c608bef5f57c062b85d73eced0894ccecd2ed0dda4cafadac2eeaed0a"
+    },
+    {
+      "generator": 8,
+      "cx": -1,
+      "cz": -1,
+      "hash": "d3e7ab291707ed4047b849b0d2e16e2884fd79f6c830961a0333d8e3ddbceb52"
+    },
+    {
+      "generator": 8,
+      "cx": 2,
+      "cz": 0,
+      "hash": "e528ce802c9afb24ff4cb87fd207ec5c232f27703b6b84bb166a9128021ff52f"
+    },
+    {
+      "generator": 8,
+      "cx": 3,
+      "cz": -1,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 8,
+      "cx": 4,
+      "cz": 0,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 8,
+      "cx": -4,
+      "cz": 7,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 8,
+      "cx": 16,
+      "cz": 16,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    },
+    {
+      "generator": 8,
+      "cx": -17,
+      "cz": 7,
+      "hash": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    }
+  ],
+  "anchors": {
+    "portalBodyClear": true,
+    "portalSupported": true,
+    "portalBlocks": [
+      {
+        "x": -1,
+        "y": 36,
+        "z": 0,
+        "id": 103
+      },
+      {
+        "x": -1,
+        "y": 37,
+        "z": 0,
+        "id": 103
+      },
+      {
+        "x": -1,
+        "y": 38,
+        "z": 0,
+        "id": 103
+      },
+      {
+        "x": 0,
+        "y": 36,
+        "z": 0,
+        "id": 103
+      },
+      {
+        "x": 0,
+        "y": 37,
+        "z": 0,
+        "id": 103
+      },
+      {
+        "x": 0,
+        "y": 38,
+        "z": 0,
+        "id": 103
+      }
+    ],
+    "chests": [
+      {
+        "x": 32,
+        "y": 38,
+        "z": -12,
+        "id": 24,
+        "expected": 24
+      },
+      {
+        "x": 32,
+        "y": 38,
+        "z": 12,
+        "id": 24,
+        "expected": 24
+      },
+      {
+        "x": 50,
+        "y": 38,
+        "z": -12,
+        "id": 24,
+        "expected": 24
+      },
+      {
+        "x": 50,
+        "y": 38,
+        "z": 12,
+        "id": 24,
+        "expected": 24
+      },
+      {
+        "x": 68,
+        "y": 38,
+        "z": -12,
+        "id": 24,
+        "expected": 24
+      },
+      {
+        "x": 68,
+        "y": 38,
+        "z": 12,
+        "id": 24,
+        "expected": 24
+      }
+    ],
+    "column": {
+      "h": 31,
+      "biome": "Nether Wastes",
+      "top": 99
+    },
+    "surface": 96
+  }
+}

@@ -10,11 +10,18 @@ export function installSurfaceShaders(material,shared){
    transformed.x+=sin(position.x*.47+position.z*.32+worldTime*1.7)*surfaceData.x*windStrength;
    transformed.z+=cos(position.z*.61-position.x*.23+worldTime*1.4)*surfaceData.x*windStrength*.55;
    vSurfaceWorld=(modelMatrix*vec4(transformed,1.)).xyz;`);
-  shader.fragmentShader=`varying vec2 vSurface;varying float vUp;varying float vTint;varying vec3 vSurfaceWorld;uniform float wetness,worldTime;\n`+shader.fragmentShader;
+  shader.fragmentShader=`varying vec2 vSurface;varying float vUp;varying float vTint;varying vec3 vSurfaceWorld;uniform float wetness,worldTime;uniform sampler2D tileMeans;\n`+shader.fragmentShader;
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
    vec2 texels=vMapUv*512.;vec2 footprint=clamp(fwidth(texels),vec2(.0001),vec2(1.));
    vec2 crispUv=(floor(texels)+.5+clamp((fract(texels)-.5)/footprint,vec2(-.5),vec2(.5)))/512.;
-   diffuseColor*=textureGrad(map,crispUv,dFdx(vMapUv),dFdy(vMapUv));
+   vec4 detail=textureGrad(map,mix(vMapUv,crispUv,.35),dFdx(vMapUv)*1.15,dFdy(vMapUv)*1.15);
+   vec4 average=textureLod(map,(floor(vMapUv*16.)+.5)/16.,4.);
+   // Compress fine texture contrast inside each tile; silhouettes and alpha stay crisp.
+   vec3 meanColor=texture2D(tileMeans,vMapUv).rgb;
+   detail.rgb=mix(detail.rgb,meanColor,average.a>.98?.28:.42);
+   float luma=dot(detail.rgb,vec3(.2126,.7152,.0722));
+   detail.rgb=mix(vec3(luma),detail.rgb,.94);
+   diffuseColor*=detail;
    #endif`);
   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=mix(vec3(.47,.77,.39),vec3(1.),vTint);');
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
@@ -23,11 +30,11 @@ export function installSurfaceShaders(material,shared){
    roughnessFactor=mix(roughnessFactor,.24,wet*puddle);
    diffuseColor.rgb*=1.-wet*.16;`);
   shader.fragmentShader=shader.fragmentShader.replace('#include <aomap_fragment>',`#include <aomap_fragment>
-   reflectedLight.indirectDiffuse*=vColor.r;
+   reflectedLight.indirectDiffuse*=mix(.09,1.,vColor.r);
    reflectedLight.indirectSpecular*=mix(.6,1.,vColor.r);`);
   material.userData.shader=shader;
  };
- material.customProgramCacheKey=()=> 'tidelands-surface-2';
+ material.customProgramCacheKey=()=> 'everwild-soft-surface-5';
  return material;
 }
 

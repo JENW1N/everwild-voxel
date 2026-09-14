@@ -1,13 +1,14 @@
 {
   "name": "everwild-voxel",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve-online.mjs",
     "db:generate": "drizzle-kit generate",
-    "test:server": "node --test tests/server.test.mjs"
+    "test:server": "node --test tests/server.test.mjs",
+    "test:exploration": "node --test tests/exploration.test.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

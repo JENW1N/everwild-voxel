@@ -1,4 +1,4 @@
-import * as THREE from 'three';import {cropStage,cropIds} from './farming.js?v=16';import{SIZE,HEIGHT}from './world.js?v=16';import{B,BLOCKS,opaque,boxesFor}from './blocks.js?v=16';
+import * as THREE from 'three';import {cropStage,cropIds} from './farming.js?v=18';import{SIZE,HEIGHT}from './world.js?v=18';import{B,BLOCKS,opaque,boxesFor}from './blocks.js?v=18';
 const FACES=[{n:[1,0,0],v:[[1,0,1],[1,0,0],[1,1,1],[1,1,0]],s:1},{n:[-1,0,0],v:[[0,0,0],[0,0,1],[0,1,0],[0,1,1]],s:1},{n:[0,1,0],v:[[0,1,1],[1,1,1],[0,1,0],[1,1,0]],s:1},{n:[0,-1,0],v:[[0,0,0],[1,0,0],[0,0,1],[1,0,1]],s:1},{n:[0,0,1],v:[[0,0,1],[1,0,1],[0,1,1],[1,1,1]],s:1},{n:[0,0,-1],v:[[1,0,0],[0,0,0],[1,1,0],[0,1,0]],s:1}];
 function localFace(f,r=0,axis){if(axis==='x'){if(f<2)return 2;if(f===2||f===3)return 0;}if(axis==='z'){if(f>3)return 2;if(f===2||f===3)return 0;}if(f===2||f===3)return f;const ring=[5,0,4,1],i=ring.indexOf(f);return ring[(i-r+4)%4];}
 const buffers=()=>({p:[],n:[],u:[],c:[],a:[],i:[]});

@@ -1,10 +1,10 @@
-import{installSurfaceShaders,windDepth}from './surface-shaders.js?v=16';
-import{waterMaterial}from './water.js?v=16';
-import{blockGeometry}from './effects.js?v=16';
+import{installSurfaceShaders,windDepth}from './surface-shaders.js?v=18';
+import{waterMaterial}from './water.js?v=18';
+import{blockGeometry}from './effects.js?v=18';
 import * as THREE from 'three';
-import {BLOCKS,tileName}from './blocks.js?v=16';
-import{textureNames}from './texture-pack.js?v=16';
-import{generatedNames,paintTile}from './procedural.js?v=16';
+import {BLOCKS,tileName}from './blocks.js?v=18';
+import{textureNames}from './texture-pack.js?v=18';
+import{generatedNames,paintTile}from './procedural.js?v=18';
 export const ATLAS_COLS=16,TILE=16,CELL=32;
 export async function makeMaterials(){
  const names=[...new Set([...BLOCKS.flatMap(b=>[b.tex,b.top,b.bottom,b.front]).filter(Boolean),...textureNames])];const atlas=document.createElement('canvas');atlas.width=atlas.height=512;const ctx=atlas.getContext('2d');ctx.imageSmoothingEnabled=false;const tiles={},icons={},tileCanvases={},blockIcons={};
@@ -17,13 +17,19 @@ export async function makeMaterials(){
   }blockIcons[b.id]=c.toDataURL();
  }
  const map=new THREE.CanvasTexture(atlas);map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearMipmapLinearFilter;map.anisotropy=4;map.generateMipmaps=true;map.colorSpace=THREE.SRGBColorSpace;
- const averageColors={};for(const b of BLOCKS){const tile=tileCanvases[b.top||b.tex];if(!tile)continue;const pixels=tile.getContext('2d').getImageData(0,0,16,16).data;let r=0,g=0,blue=0,n=0;for(let i=0;i<pixels.length;i+=4){if(pixels[i+3]<128)continue;r+=pixels[i];g+=pixels[i+1];blue+=pixels[i+2];n++;}averageColors[b.id]=new THREE.Color().setRGB(r/Math.max(1,n)/255,g/Math.max(1,n)/255,blue/Math.max(1,n)/255,THREE.SRGBColorSpace);}const shared={worldTime:{value:0},windStrength:{value:1},wetness:{value:0}};const terrain=installSurfaceShaders(new THREE.MeshStandardMaterial({map,vertexColors:true,roughness:.86,alphaTest:.3}),shared),plants=installSurfaceShaders(new THREE.MeshStandardMaterial({map,vertexColors:true,roughness:.92,alphaTest:.3,side:THREE.DoubleSide}),shared),depth=windDepth(shared);depth.map=map;const waterMap=await new THREE.TextureLoader().loadAsync('./assets/blocks/water.png?v=8');waterMap.colorSpace=THREE.SRGBColorSpace;waterMap.magFilter=THREE.NearestFilter;waterMap.wrapS=waterMap.wrapT=THREE.RepeatWrapping;const water=waterMaterial();
+ const meanPixels=new Uint8Array(16*16*4);for(const [name,i]of Object.entries(tiles)){const pixels=tileCanvases[name].getContext('2d').getImageData(0,0,16,16).data;let r=0,g=0,b=0,n=0;for(let j=0;j<pixels.length;j+=4){if(pixels[j+3]<128)continue;r+=pixels[j];g+=pixels[j+1];b+=pixels[j+2];n++;}const at=((15-Math.floor(i/16))*16+i%16)*4;meanPixels.set([r/Math.max(1,n),g/Math.max(1,n),b/Math.max(1,n),255],at);}const tileMeans=new THREE.DataTexture(meanPixels,16,16);tileMeans.colorSpace=THREE.SRGBColorSpace;tileMeans.magFilter=tileMeans.minFilter=THREE.NearestFilter;tileMeans.needsUpdate=true;
+ const averageColors={};for(const b of BLOCKS){const tile=tileCanvases[b.top||b.tex];if(!tile)continue;const pixels=tile.getContext('2d').getImageData(0,0,16,16).data;let r=0,g=0,blue=0,n=0;for(let i=0;i<pixels.length;i+=4){if(pixels[i+3]<128)continue;r+=pixels[i];g+=pixels[i+1];blue+=pixels[i+2];n++;}averageColors[b.id]=new THREE.Color().setRGB(r/Math.max(1,n)/255,g/Math.max(1,n)/255,blue/Math.max(1,n)/255,THREE.SRGBColorSpace);}const shared={tileMeans:{value:tileMeans},worldTime:{value:0},windStrength:{value:1},wetness:{value:0}};const terrain=installSurfaceShaders(new THREE.MeshStandardMaterial({map,vertexColors:true,roughness:.86,alphaTest:.3}),shared),plants=installSurfaceShaders(new THREE.MeshStandardMaterial({map,vertexColors:true,roughness:.92,alphaTest:.3,side:THREE.DoubleSide}),shared),depth=windDepth(shared);depth.map=map;const waterMap=await new THREE.TextureLoader().loadAsync('./assets/blocks/water.png?v=8');waterMap.colorSpace=THREE.SRGBColorSpace;waterMap.magFilter=THREE.NearestFilter;waterMap.wrapS=waterMap.wrapT=THREE.RepeatWrapping;const water=waterMaterial();
  function uv(id,face){const i=tiles[typeof id==='string'?id:tileName(id,face)]||0,x=(i%16)*32+8,y=Math.floor(i/16)*32+8,e=.05;return[(x+e)/512,1-(y+16-e)/512,(x+16-e)/512,1-(y+e)/512];}
  const iconRenderer=new THREE.WebGLRenderer({alpha:true,antialias:false});iconRenderer.setSize(48,48);iconRenderer.outputColorSpace=THREE.SRGBColorSpace;const iconScene=new THREE.Scene(),iconCamera=new THREE.OrthographicCamera(-.9,.9,.9,-.9,.1,10);iconCamera.position.set(2,1.6,-2);iconCamera.lookAt(0,0,0);iconScene.add(new THREE.HemisphereLight(0xffffff,0x777777,2));const iconLight=new THREE.DirectionalLight(0xffffff,1.8);iconLight.position.set(-3,7,4);iconScene.add(iconLight);for(const b of BLOCKS){if(!['stairs','slab','bed','fence','pane','trapdoor','lever','gate','gateOpen'].includes(b.shape))continue;const mesh=new THREE.Mesh(blockGeometry(b.id,{uv}),new THREE.MeshLambertMaterial({map,alphaTest:.3}));iconScene.add(mesh);iconRenderer.render(iconScene,iconCamera);blockIcons[b.id]=iconRenderer.domElement.toDataURL();iconScene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose();}iconRenderer.dispose();iconRenderer.forceContextLoss();
  const lava=new THREE.MeshBasicMaterial({map,vertexColors:true});
+ lava.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
+ vec4 detail=textureGrad(map,vMapUv,dFdx(vMapUv)*1.25,dFdy(vMapUv)*1.25);
+ vec3 average=textureLod(map,(floor(vMapUv*16.)+.5)/16.,4.).rgb;
+ detail.rgb=mix(detail.rgb,average,.28)*.88;diffuseColor*=detail;
+ #endif`);};lava.customProgramCacheKey=()=> 'everwild-soft-lava-1';
  const animations=await Promise.all(['water','lava','nether_portal'].map(async name=>{const image=new Image();image.src='./assets/animations/'+name+'.png?v=8';await image.decode();const tile=document.createElement('canvas');tile.width=tile.height=16;return {name,image,tile,ctx:tile.getContext('2d'),frames:Math.floor(image.height/image.width),frame:-1};}));
  const animate=time=>{for(const a of animations){const frame=Math.floor(time*(a.name==='water'?8:5))%a.frames;if(frame===a.frame)continue;a.frame=frame;a.ctx.imageSmoothingEnabled=false;a.ctx.clearRect(0,0,16,16);a.ctx.drawImage(a.image,0,frame*a.image.width,a.image.width,a.image.width,0,0,16,16);
-  if(a.name==='water'){waterMap.image=a.tile;waterMap.needsUpdate=true;}else{const i=tiles[a.name],x=i%16*32,y=Math.floor(i/16)*32;ctx.drawImage(a.tile,x+8,y+8);ctx.drawImage(a.tile,0,0,1,16,x,y+8,8,16);ctx.drawImage(a.tile,15,0,1,16,x+24,y+8,8,16);ctx.drawImage(a.tile,0,0,16,1,x+8,y,16,8);ctx.drawImage(a.tile,0,15,16,1,x+8,y+24,16,8);map.needsUpdate=true;}
+  if(a.name==='water'){waterMap.image=a.tile;waterMap.needsUpdate=true;}else{const i=tiles[a.name],x=i%16*32,y=Math.floor(i/16)*32;ctx.drawImage(a.tile,x+8,y+8);ctx.drawImage(a.tile,0,0,1,16,x,y+8,8,16);ctx.drawImage(a.tile,15,0,1,16,x+24,y+8,8,16);ctx.drawImage(a.tile,0,0,16,1,x+8,y,16,8);ctx.drawImage(a.tile,0,15,16,1,x+8,y+24,16,8);for(const[sx,sy,dx,dy]of[[0,0,0,0],[15,0,24,0],[0,15,0,24],[15,15,24,24]])ctx.drawImage(a.tile,sx,sy,1,1,x+dx,y+dy,8,8);map.needsUpdate=true;}
  }};
  return{averageColors,terrain,plants,water,lava,tiles,icons,blockIcons,atlas,map,uv,animate,shared,depth};
 }

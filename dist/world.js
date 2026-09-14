@@ -1,12 +1,12 @@
-import {RealmTerrain,decorateStronghold} from './realms.js?v=16';
-import {MainlandTerrain} from './mainland.js?v=16';
-import{TidelandsTerrain}from './tidelands.js?v=16';
-import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=16';
+import {RealmTerrain,decorateStronghold} from './realms.js?v=18';
+import {MainlandTerrain} from './mainland.js?v=18';
+import{TidelandsTerrain}from './tidelands.js?v=18';
+import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=18';
 export const SIZE=16,HEIGHT=96,SEA=27;
 const fade=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 export function hash(x,z,seed=817){let h=Math.imul(x,374761393)^Math.imul(z,668265263)^seed;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295;}
 export class World{
- constructor(seed=2026,generator=3,realmOptions={}){this.seed=seed;this.generator=generator;this.realmOptions=realmOptions;this.landmarks=[];this.terrain=generator>=4?new RealmTerrain(this):generator===3?new MainlandTerrain(this):generator===2?new TidelandsTerrain(this):null;this.editsByChunk=new Map();this.chunks=new Map();this.dirty=new Set();this.edits=new Map();this.features=3;this.containers={};this.lights=new Map();this.crops=new Map();this.states=new Map();this.onChange=null;}
+ constructor(seed=2026,generator=3,realmOptions={exploration:{revision:1,protected:{}}}){this.seed=seed;this.generator=generator;this.realmOptions=realmOptions;this.landmarks=[];this.terrain=generator>=4?new RealmTerrain(this):generator===3?new MainlandTerrain(this):generator===2?new TidelandsTerrain(this):null;this.editsByChunk=new Map();this.chunks=new Map();this.dirty=new Set();this.edits=new Map();this.features=3;this.containers={};this.lights=new Map();this.crops=new Map();this.states=new Map();this.onChange=null;}
  noise(x,z){const X=Math.floor(x),Z=Math.floor(z),u=fade(x-X),v=fade(z-Z);return mix(mix(hash(X,Z,this.seed),hash(X+1,Z,this.seed),u),mix(hash(X,Z+1,this.seed),hash(X+1,Z+1,this.seed),u),v)*2-1;}
  fbm(x,z,n=4){let s=0,a=.5;for(let i=0;i<n;i++){s+=this.noise(x,z)*a;x=x*2.03+41;z=z*2.03-13;a*=.5;}return s;}
  biome(x,z){if(this.terrain)return this.terrain.column(x,z).biome;const heat=this.fbm(x*.003-72,z*.003+61,3);const alt=this.fbm(x*.006+15,z*.006-80,3);if(alt>.26)return 'Alpine';if(heat>.27)return 'Dunes';if(heat<-.23)return 'Taiga';if(this.noise(x*.008+41,z*.008-9)>.24)return 'Birchwood';if(this.noise(x*.006-10,z*.006+30)>.27)return 'Autumn Grove';return 'Greenwood';}

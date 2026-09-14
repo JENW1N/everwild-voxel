@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { createMobModel,humanoid,animateMob } from './models.js?v=16';
-import { heldItem,disposeHeld } from './held-items.js?v=16';
-import { createDragonModel,animateDragonModel,disposeDragonModel } from './dragon-model.js?v=16';
-import { ITEMS } from './blocks.js?v=16';
+import { createMobModel,humanoid,animateMob } from './models.js?v=18';
+import { heldItem,disposeHeld } from './held-items.js?v=18';
+import { createDragonModel,animateDragonModel,disposeDragonModel } from './dragon-model.js?v=18';
+import { ITEMS } from './blocks.js?v=18';
 
 function solidPart(group,size,position,material){const m=new THREE.Mesh(new THREE.BoxGeometry(...size),material);m.position.set(...position);m.castShadow=true;group.add(m);return m;}
 export class SharedEntities {

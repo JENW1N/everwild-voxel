@@ -1,0 +1,351 @@
+{
+  "pack": "Pixel Perfection Community Edition",
+  "repository": "https://github.com/Athemis/PixelPerfectionCE",
+  "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+  "retrieved": "2026-09-14",
+  "authors": "Hugh \"XSSheep\" Rutland, Athemis, and Pixel Perfection CE contributors",
+  "license": "CC-BY-SA-4.0",
+  "sourceEvidence": [
+    {
+      "file": "source-evidence/README.md",
+      "sourcePath": "README.md",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/README.md",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "e390294f10aef3d14ae0def17b7c5c6e9d3609da",
+      "sha256": "4528feea41eb9d324f1fe7aca046471a32db60cd071c4e0b954555be56da8aba",
+      "bytes": 3459,
+      "retrieval": "verified pinned local cache",
+      "modifications": "None; original bytes preserved."
+    },
+    {
+      "file": "source-evidence/LICENSE.md",
+      "sourcePath": "LICENSE.md",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/LICENSE.md",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "033217724f8631eeb12987b30d76e8a62f275ceb",
+      "sha256": "ccf0e8ce183761bf82700126cc45a4e907b2cede024e65e3fef5c2338b9b7063",
+      "bytes": 18625,
+      "retrieval": "verified pinned local cache",
+      "modifications": "None; original bytes preserved."
+    },
+    {
+      "file": "source-evidence/content_with_issues.md",
+      "sourcePath": "content_with_issues.md",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/content_with_issues.md",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "f16cb25cac968e5f62beeb8edf3467a06f71d097",
+      "sha256": "9e4b20d574655a172fbd3410d606436f2a0b10e787e685946ce5f7d9ed1bdca6",
+      "bytes": 821,
+      "retrieval": "verified pinned local cache",
+      "modifications": "None; original bytes preserved."
+    }
+  ],
+  "assets": [
+    {
+      "file": "textures/crimson_nylium.png",
+      "sourcePath": "assets/minecraft/textures/block/crimson_nylium.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/crimson_nylium.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "4f3e4c25fc2dab7dfb94998d787d97160c30c73d",
+      "sha256": "9a723cfe0d092e9c303a22c158de02d7bfbfed162967db5e6372052a1d4f4fde",
+      "bytes": 246,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Crimson biome ground top; use existing netherrack for the lower side/bottom or retrieve the matching nylium side if required.",
+      "grayscaleStdDev": 5.08,
+      "relatedSideSourcePath": "assets/minecraft/textures/block/crimson_nylium_side.png"
+    },
+    {
+      "file": "textures/warped_nylium.png",
+      "sourcePath": "assets/minecraft/textures/block/warped_nylium.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/warped_nylium.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "a9b65768f5c75671339299a04a109aee32822d4d",
+      "sha256": "85510666c197c96b3a05944115e8908ecfc44fb195b6f3d7e3de3da7f3c3e530",
+      "bytes": 223,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Warped biome ground top; use existing netherrack for the lower side/bottom or retrieve the matching nylium side if required.",
+      "grayscaleStdDev": 10.54,
+      "relatedSideSourcePath": "assets/minecraft/textures/block/warped_nylium_side.png"
+    },
+    {
+      "file": "textures/crimson_stem.png",
+      "sourcePath": "assets/minecraft/textures/block/crimson_stem.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/crimson_stem.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "b954d72efc9b033819d1972cb3c111a1ed2ceb78",
+      "sha256": "505c4b2ddb21838074d0a0f16f803a5f81451343cdea3f0f3bf9e498c5e07c60",
+      "bytes": 263,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Crimson fungal stem side; vertical grain. A separate authored stem_top exists upstream but is not included in this bounded set.",
+      "grayscaleStdDev": 13.95,
+      "relatedTopSourcePath": "assets/minecraft/textures/block/crimson_stem_top.png"
+    },
+    {
+      "file": "textures/warped_stem.png",
+      "sourcePath": "assets/minecraft/textures/block/warped_stem.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/warped_stem.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "5019343145881e2c172e296f7cdbc3cc2fa6eb27",
+      "sha256": "ddabca297281f3159be3300846f8e10c99adb112e195900f439229498aa8c85a",
+      "bytes": 275,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Warped fungal stem side; vertical grain. A separate authored stem_top exists upstream but is not included in this bounded set.",
+      "grayscaleStdDev": 9.55,
+      "relatedTopSourcePath": "assets/minecraft/textures/block/warped_stem_top.png"
+    },
+    {
+      "file": "textures/nether_wart_block.png",
+      "sourcePath": "assets/minecraft/textures/block/nether_wart_block.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/nether_wart_block.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "e5d53c8327d656b8c4ac6aaee616e51266f78ce6",
+      "sha256": "7afce604ac14f0f7023f2b8380000b18450a9f899a9ff461d5d01d49c9938569",
+      "bytes": 292,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Dense crimson fungal canopy block.",
+      "grayscaleStdDev": 18.41
+    },
+    {
+      "file": "textures/warped_wart_block.png",
+      "sourcePath": "assets/minecraft/textures/block/warped_wart_block.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/warped_wart_block.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "66a7522970e7abaec2dc6b7a30761e9a7c95149e",
+      "sha256": "62b2a2c5cd5811c70df4f66c3666a4a2cecfb45be057d741099fab199deabdc2",
+      "bytes": 239,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Dense warped fungal canopy block.",
+      "grayscaleStdDev": 11.48
+    },
+    {
+      "file": "textures/shroomlight.png",
+      "sourcePath": "assets/minecraft/textures/block/shroomlight.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/shroomlight.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "eec3c3bbb05088b57e657d2d796898712ca192c8",
+      "sha256": "ec44505ef282f182f70e39a84d0b22410f5d07026c2c9f21e0a3d4e0847dd921",
+      "bytes": 253,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Bright warm fungal light block; use sparingly as a light accent, not a full biome ground.",
+      "grayscaleStdDev": 19.39
+    },
+    {
+      "file": "textures/basalt_side.png",
+      "sourcePath": "assets/minecraft/textures/block/basalt_side.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/basalt_side.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "4704883735db2555647cf8c1d87ee729ad522bc1",
+      "sha256": "65fcbbcce0a1751be51553b80c5c1b84083dab95b41d24bd4c5b00f75c6944dc",
+      "bytes": 245,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Natural basalt column side; pair with basalt_top.",
+      "grayscaleStdDev": 9.73
+    },
+    {
+      "file": "textures/basalt_top.png",
+      "sourcePath": "assets/minecraft/textures/block/basalt_top.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/basalt_top.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "46d60b134d0a598bc64f867e5bcae733efdc4364",
+      "sha256": "98d1fdfa5f1157d96a79861e087ae1cd3aa50c04feaf46eaf17fe2e2ccb0c2c2",
+      "bytes": 253,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Natural basalt column top/bottom; pair with basalt_side.",
+      "grayscaleStdDev": 11.44
+    },
+    {
+      "file": "textures/polished_blackstone.png",
+      "sourcePath": "assets/minecraft/textures/block/polished_blackstone.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/polished_blackstone.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "282e61cfd77fc8c3a7a967d249f1e438ed90eb36",
+      "sha256": "6f1ca62b21ef3c8663aec66c9f33bb23d4d0cb01ed943675795052ad06d5451c",
+      "bytes": 293,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Restrained dark building/trim block.",
+      "grayscaleStdDev": 13.39
+    },
+    {
+      "file": "textures/polished_blackstone_bricks.png",
+      "sourcePath": "assets/minecraft/textures/block/polished_blackstone_bricks.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/polished_blackstone_bricks.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "a023e868125baf14db7ce79c699e0f7e639b71be",
+      "sha256": "6b8ba75a2a292ef19104430c20fd906d9ed3b19a5c9efe882801772ed9630a7a",
+      "bytes": 256,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Dark masonry block, base pack variant; extra numbered variants were omitted.",
+      "grayscaleStdDev": 18.64
+    },
+    {
+      "file": "textures/soul_soil.png",
+      "sourcePath": "assets/minecraft/textures/block/soul_soil.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/soul_soil.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "661f2d574289d0ba86057429ee023b8459662780",
+      "sha256": "b49ca7529d3adab398ad49cb6d69b6d0cf89d22544632af5fe16a930e90c7e9f",
+      "bytes": 237,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        255
+      ],
+      "usage": "Muted soul-valley ground surface.",
+      "grayscaleStdDev": 8.37
+    },
+    {
+      "file": "textures/crimson_fungus.png",
+      "sourcePath": "assets/minecraft/textures/block/crimson_fungus.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/crimson_fungus.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "c126844b5d4a4f4533b8807fb2076ace3a19024d",
+      "sha256": "825136d9f2a186afdbd945e673aebe9d1158bc0f5a420d1d0c0b751db32e08dd",
+      "bytes": 252,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "usage": "Transparent crimson fungus sprite; crossed planes with alpha test, not a solid block face.",
+      "grayscaleStdDev": 43.97
+    },
+    {
+      "file": "textures/warped_fungus.png",
+      "sourcePath": "assets/minecraft/textures/block/warped_fungus.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/warped_fungus.png",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "a84f5f0d55ed8471487294155ed897ba4b82895d",
+      "sha256": "1583e72f395e2f3f27e647ce77876e6b8bfbe116c4c6552a7c368fd53b0c4abc",
+      "bytes": 293,
+      "retrieval": "pinned primary GitHub repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "alphaValues": [
+        0,
+        1,
+        255
+      ],
+      "usage": "Transparent warped fungus sprite; crossed planes with alpha test, not a solid block face.",
+      "grayscaleStdDev": 37.32
+    }
+  ],
+  "selection": "Fourteen unmodified base textures covering crimson/warped soil, stem sides, fungal canopies, a light accent, natural basalt side/top, dark masonry, soul soil, and two Nether fungi. No emissive auxiliary maps or higher-contrast numbered variants. Separate stem tops and nylium sides exist upstream and are recorded as related source paths, not downloaded here.",
+  "provenance": "Each original verified against its Git blob hash from the saved pinned repository tree. None appears in the pinned content_with_issues.md. No vanilla Minecraft extraction or generated replacement textures used."
+}

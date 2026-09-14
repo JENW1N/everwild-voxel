@@ -64,6 +64,21 @@ BLOCKS.push(
  d(106,'End portal','end_portal',{height:.08,solid:false,transparent:true,light:.7,hardness:Infinity,hidden:true}),
  d(107,'Dragon egg','dragon_egg',{hardness:3,shape:'egg',tool:'pickaxe'})
 );
+Object.assign(B,{CRIMSON_NYLIUM:108,WARPED_NYLIUM:109,CRIMSON_STEM:110,WARPED_STEM:111,CRIMSON_WART:112,WARPED_WART:113,SHROOMLIGHT:114,BLACKSTONE:115,BLACKSTONE_BRICKS:116,SOUL_SOIL:117,CRIMSON_FUNGUS:118,WARPED_FUNGUS:119});
+BLOCKS.push(
+ d(108,'Crimson nylium','netherrack',{top:'crimson_nylium',hardness:.5,tool:'shovel'}),
+ d(109,'Warped nylium','netherrack',{top:'warped_nylium',hardness:.5,tool:'shovel'}),
+ d(110,'Crimson stem','crimson_stem',{hardness:2,tool:'axe'}),
+ d(111,'Warped stem','warped_stem',{hardness:2,tool:'axe'}),
+ d(112,'Crimson wart block','nether_wart_block',{hardness:.7,tool:'hoe'}),
+ d(113,'Warped wart block','warped_wart_block',{hardness:.7,tool:'hoe'}),
+ d(114,'Shroomlight','shroomlight',{hardness:.4,light:1}),
+ d(115,'Polished blackstone','polished_blackstone',{hardness:1.5,tool:'pickaxe'}),
+ d(116,'Blackstone bricks','polished_blackstone_bricks',{hardness:2,tool:'pickaxe'}),
+ d(117,'Soul soil','soul_soil',{hardness:.5,tool:'shovel'}),
+ d(118,'Crimson fungus','crimson_fungus',{shape:'cross',solid:false,transparent:true,hardness:0}),
+ d(119,'Warped fungus','warped_fungus',{shape:'cross',solid:false,transparent:true,hardness:0})
+);
 export const ITEMS={};
 for(const b of BLOCKS) ITEMS[b.id]=b;
 for(const [id,name] of Object.entries({stick:'Stick',coal:'Coal',raw_iron:'Raw iron',iron_ingot:'Iron ingot',raw_gold:'Raw gold',gold_ingot:'Gold ingot',diamond:'Diamond',apple:'Apple',bread:'Bread',raw_meat:'Raw porkchop',cooked_meat:'Cooked porkchop',wheat:'Wheat',seed:'Seeds',feather:'Feather',leather:'Leather',string:'String',gunpowder:'Gunpowder',bucket:'Bucket',water_bucket:'Water bucket',bed:'Bed',compass:'Compass'})) ITEMS[id]={id,name,stack:['bed','bucket','water_bucket'].includes(id)?1:64};

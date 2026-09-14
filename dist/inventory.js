@@ -1,4 +1,4 @@
-import{B,BLOCKS,ITEMS}from './blocks.js?v=16';
+import{B,BLOCKS,ITEMS}from './blocks.js?v=18';
 export const RECIPES=[];
 const recipe=(id,count,pattern,ingredients,station=false)=>RECIPES.push({id,count,pattern,ingredients,station});
 recipe(B.PLANKS,4,['L'],{L:B.LOG});recipe(B.PLANKS,4,['L'],{L:B.MAPLE_LOG});recipe(B.PINE_PLANKS,4,['L'],{L:B.PINE_LOG});recipe(B.BIRCH_PLANKS,4,['L'],{L:B.BIRCH_LOG});recipe('stick',4,['P','P'],{P:'planks'});recipe(B.CRAFT,1,['PP','PP'],{P:'planks'});recipe(B.TORCH,4,['C','S'],{C:'coal',S:'stick'});
@@ -55,3 +55,4 @@ recipe('bone_meal',3,['B'],{B:'bone'});recipe(B.TORCH,4,['C','S'],{C:'charcoal',
 for(const[id,ingredient]of[[B.IRON_BLOCK,'iron_ingot'],[B.GOLD_BLOCK,'gold_ingot'],[B.DIAMOND_BLOCK,'diamond']]){recipe(id,1,['MMM','MMM','MMM'],{M:ingredient},true);recipe(ingredient,9,['M'],{M:id});}
 
 recipe('blaze_powder',2,['B'],{B:'blaze_rod'});recipe('eye_of_ender',1,['PE'],{P:'blaze_powder',E:'ender_pearl'});
+recipe(B.PLANKS,4,['L'],{L:B.CRIMSON_STEM});recipe(B.BIRCH_PLANKS,4,['L'],{L:B.WARPED_STEM});

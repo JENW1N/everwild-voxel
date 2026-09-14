@@ -20,6 +20,16 @@ Both minigames wait for jenwin to start or return everyone to the lobby. Layouts
 
 Hold right-click to draw a bow and release to shoot. Face an attack while holding a shield in either hand to block it; axes temporarily disable shields. Ender pearls teleport to a clear supported landing and cost health. Shift-click transfers inventory stacks into an open chest or furnace, or equips armor when no container is open. Right-click beds sets an Overworld respawn point. Space rises in water and climbs supported banks; Shift dives.
 
+## Exploration update
+
+Textures now use gentler contrast and filtering, with crisp block outlines and unchanged inventory icons. New worlds add Flower Meadows, Autumn Woodland and Sandstone Barrens without changing the mainland's underlying height map.
+
+The Nether has Ember Wastes, Crimson Groves, Warped Hollows, Basalt Deltas and Soul Dunes, with different ground, giant fungi, columns, ribs and atmospheric colors. The Ashen Citadel includes a causeway, accessible towers, battlements and a stair into its treasury. Broken Gold Bastions, Crimson Forager Camps, Warped Waystones and Ancient Ribcages offer distinct supply caches. Crimson and warped stems can be crafted into planks.
+
+In SMP, press **J** for the Exploration Journal. Nearby leads include distance and direction, a description, and a Track button. Discovered places and visited biomes are saved with your profile. Hold a compass or enable Exploration HUD to see your tracked destination. The world continues while the journal is open.
+
+Existing solo saves keep their original terrain; create a new solo world to see the added Overworld biomes. Existing SMP worlds preserve regions around saved builds, mined blocks, containers, and player/return positions. Travel beyond those regions for the new generation. Fresh SMP worlds use all new features. Preserved regions retain their previous fortress geometry and stored chest contents.
+
 ## Reaching the End
 
 1. Mine obsidian with a diamond pickaxe. Build a vertical obsidian frame with a 2×3 opening, then use flint and steel on its inside edge. Stand in the portal briefly to travel. Its return anchor checks support and headroom.

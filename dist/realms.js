@@ -1,10 +1,14 @@
-import { B } from './blocks.js?v=16';
-import { arenaRadius, arenaSpawn, FORTRESS, STRONGHOLD } from './online-rules.js?v=16';
+import {NetherTerrain} from './nether.js?v=18';
+import {protectedArea} from './exploration.js?v=18';
+import { B } from './blocks.js?v=18';
+import { arenaRadius, arenaSpawn, FORTRESS, STRONGHOLD } from './online-rules.js?v=18';
 
 export class RealmTerrain {
-  constructor(world){this.world=world;this.kind=world.generator;this.count=world.realmOptions.count||2;this.round=world.realmOptions.round||0;}
-  column(x,z){return{h:this.kind===4?31:this.kind===5?44:this.kind===8?48:this.kind===6?56:54,biome:({4:'Nether Wastes',5:'The End',6:'Skywars',7:'Spleef',8:'Server Lobby'})[this.kind],top:this.kind===4?B.NETHERRACK:this.kind===5?B.END_STONE:B.GRASS};}
+  constructor(world){this.world=world;this.kind=world.generator;this.count=world.realmOptions.count||2;this.round=world.realmOptions.round||0;this.nether=this.kind===4?new NetherTerrain(world):null;}
+  column(x,z){if(this.nether&&!protectedArea(this.world,x,z))return this.nether.column(x,z);return{h:this.kind===4?31:this.kind===5?44:this.kind===8?48:this.kind===6?56:54,biome:({4:'Nether Wastes',5:'The End',6:'Skywars',7:'Spleef',8:'Server Lobby'})[this.kind],top:this.kind===4?B.NETHERRACK:this.kind===5?B.END_STONE:B.GRASS};}
+  nearLandmarks(x,z,range){return this.nether?.nearLandmarks(x,z,range)||[];}
   generate(cx,cz,data){
+    if(this.nether&&!protectedArea(this.world,cx*16+8,cz*16+8,7)){this.nether.generate(cx,cz,data);return;}
     const put=(x,y,z,id)=>{x-=cx*16;z-=cz*16;if(x>=0&&x<16&&z>=0&&z<16&&y>=0&&y<96)data[x+z*16+y*256]=id;};
     const box=(x1,y1,z1,x2,y2,z2,id)=>{for(let x=Math.max(cx*16,x1);x<=Math.min(cx*16+15,x2);x++)for(let z=Math.max(cz*16,z1);z<=Math.min(cz*16+15,z2);z++)for(let y=y1;y<=y2;y++)put(x,y,z,id);};
     if(this.kind===8){
