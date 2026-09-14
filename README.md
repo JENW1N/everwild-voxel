@@ -4,7 +4,7 @@ A single-player voxel survival game across connected continents, plains, forests
 
 ## Play
 
-Online: https://everwild-voxel-jluke.jenwin2.chatgpt.site — sign in with the account that owns this private game.
+Online: https://everwild-voxel-jluke.jenwin2.chatgpt.site — access follows the site's current sharing settings.
 
 For local play, extract the game archive, install Node.js if needed, and double-click `Start-Everwild.cmd` on Windows. On other platforms run `node serve.mjs` in the extracted Everwild folder, then open http://127.0.0.1:4174. Keep the server running. ES modules require a local web server; opening `index.html` directly is insufficient.
 
