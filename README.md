@@ -63,7 +63,7 @@ This is a browser recreation with its own server protocol and artwork, not a Min
 
 | Control | Action |
 |---|---|
-| WASD / mouse | Move / look |
+| WASD / mouse | Move / look (click the game to capture the mouse; Esc releases it) |
 | Space | Jump, swim up, tread water, or climb out onto a low bank; double-tap for Creative flight |
 | Ctrl / Shift | Sprint or swim faster / sneak or dive; Shift descends while flying |
 | Hold left mouse | Mine or attack |
