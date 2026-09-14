@@ -1,0 +1,499 @@
+{
+  "pack": "Pixel Perfection Community Edition",
+  "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+  "retrieved": "2026-09-13",
+  "license": "CC-BY-SA-4.0",
+  "authors": "Hugh \"XSSheep\" Rutland, Athemis, and Pixel Perfection CE contributors",
+  "sourceEvidence": [
+    {
+      "file": "source-evidence/LICENSE.md",
+      "sourcePath": "LICENSE.md",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/LICENSE.md",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "033217724f8631eeb12987b30d76e8a62f275ceb",
+      "sha256": "ccf0e8ce183761bf82700126cc45a4e907b2cede024e65e3fef5c2338b9b7063",
+      "bytes": 18625,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved."
+    },
+    {
+      "file": "source-evidence/README.md",
+      "sourcePath": "README.md",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/README.md",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "e390294f10aef3d14ae0def17b7c5c6e9d3609da",
+      "sha256": "4528feea41eb9d324f1fe7aca046471a32db60cd071c4e0b954555be56da8aba",
+      "bytes": 3459,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved."
+    },
+    {
+      "file": "source-evidence/content_with_issues.md",
+      "sourcePath": "content_with_issues.md",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/content_with_issues.md",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "f16cb25cac968e5f62beeb8edf3467a06f71d097",
+      "sha256": "9e4b20d574655a172fbd3410d606436f2a0b10e787e685946ce5f7d9ed1bdca6",
+      "bytes": 821,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved."
+    }
+  ],
+  "assets": [
+    {
+      "file": "block/netherrack.png",
+      "sourcePath": "assets/minecraft/textures/block/netherrack.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/netherrack.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "48d843183397acfb79adbba187379bc86c64b7e2",
+      "sha256": "e2d255ee62033e2b2c34210a9722d605da5e44dbb8c0f4edec09f8f31a6674da",
+      "bytes": 270,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        255
+      ],
+      "usage": "16px block tile."
+    },
+    {
+      "file": "block/nether_bricks.png",
+      "sourcePath": "assets/minecraft/textures/block/nether_bricks.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/nether_bricks.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "5b2a8aa0221de3f76f5596f7eb03bbc4c10b2f9a",
+      "sha256": "658b4a644db1964a0fc99c60d395ede81f1615bc4d982239fe1b0e6dcec025ea",
+      "bytes": 266,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        255
+      ],
+      "usage": "16px block tile."
+    },
+    {
+      "file": "block/soul_sand.png",
+      "sourcePath": "assets/minecraft/textures/block/soul_sand.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/soul_sand.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "d27dbc6393ed413415d5c6777b71ebfb5fca8959",
+      "sha256": "69d53bc3abd5251ef21868a834c2b664ccace01c895b5c9f6db95641e080a3b9",
+      "bytes": 276,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        255
+      ],
+      "usage": "16px block tile."
+    },
+    {
+      "file": "block/end_stone.png",
+      "sourcePath": "assets/minecraft/textures/block/end_stone.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/end_stone.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "a6a34216cf8a750cbcb6caebf6f5ceb00f6a12c1",
+      "sha256": "4bbe88728181d4f04352c2ac54d156162eea647f667e58547fcc62e0d6174fdd",
+      "bytes": 276,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        255
+      ],
+      "usage": "16px block tile."
+    },
+    {
+      "file": "block/end_portal_frame_side.png",
+      "sourcePath": "assets/minecraft/textures/block/end_portal_frame_side.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/end_portal_frame_side.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "7674beacc9d1380a61235537d81fbc4615828865",
+      "sha256": "33e6287a9248d351d0d2faf967fde93558f110d47b34c9baf08af2162dd058c1",
+      "bytes": 270,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        0,
+        255
+      ],
+      "usage": "16px side face for the End frame model."
+    },
+    {
+      "file": "block/end_portal_frame_top.png",
+      "sourcePath": "assets/minecraft/textures/block/end_portal_frame_top.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/end_portal_frame_top.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "051df807beede724f44ad5c3f3819f7e73eb4f39",
+      "sha256": "4e624e003742cd333413bcab27dde0eb1edbe1b0010662451f642ea69dcb5cd6",
+      "bytes": 273,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        255
+      ],
+      "usage": "16px empty-frame top face; render Eye separately when filled."
+    },
+    {
+      "file": "block/end_portal_frame_eye.png",
+      "sourcePath": "assets/minecraft/textures/block/end_portal_frame_eye.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/end_portal_frame_eye.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "d9e089a26c8be99e887f13f151b8e4d9318ae853",
+      "sha256": "396c580d4b418bb43e9a3506202c67cc0d7f7e8a7b5a5b1a2a45c80899decd35",
+      "bytes": 243,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        0,
+        255
+      ],
+      "usage": "Eye surface/overlay texture; preserve transparent pixels and use the eye model UVs."
+    },
+    {
+      "file": "block/nether_portal.png",
+      "sourcePath": "assets/minecraft/textures/block/nether_portal.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/nether_portal.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "83cbecbbfcd3e9b129294636863c04e042ddf99e",
+      "sha256": "6789ee2a0aef64dd430c1dc3ab9ff3fb6746d90ce8fb54ea5f09cbe03494984b",
+      "bytes": 9000,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        512
+      ],
+      "mode": "P",
+      "alphaValues": [
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232
+      ],
+      "usage": "Vertical animation strip. Use per-frame UVs rather than stretching the full image onto a block.",
+      "animationMetadataFile": "block/nether_portal.png.mcmeta",
+      "animationMetadata": {
+        "animation": {}
+      },
+      "animationMetadataSha256": "802acdb8f55f30146d5ed18414b21ba35650d4e550f81825ea104131c12dc4fc",
+      "animationMetadataGitBlobSha1": "4f0718ac967ab3f0285a8d13a57f8fa96bfba55a",
+      "framePixels": [
+        16,
+        16
+      ],
+      "frameCount": 32
+    },
+    {
+      "file": "block/dragon_egg.png",
+      "sourcePath": "assets/minecraft/textures/block/dragon_egg.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/block/dragon_egg.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "9fb8554a8c57ab37d92dd1040c2ea27c0e631bbb",
+      "sha256": "9f663bd5be52c2040d7b38a72cd0627bca96791aa106e7139a3a6ade6d01a998",
+      "bytes": 285,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        255
+      ],
+      "usage": "16px block tile."
+    },
+    {
+      "file": "item/ender_pearl.png",
+      "sourcePath": "assets/minecraft/textures/item/ender_pearl.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/ender_pearl.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "3cbffd16f8c16731a8a3d35a101238bcdadec9f7",
+      "sha256": "e9446361b98eaa03e79558171c9dd1e09dd59730490acfc6273fb04790b38d1e",
+      "bytes": 290,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alphaValues": [
+        0,
+        255
+      ],
+      "usage": "16px inventory sprite with transparency."
+    },
+    {
+      "file": "item/ender_eye.png",
+      "sourcePath": "assets/minecraft/textures/item/ender_eye.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/ender_eye.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "4637d6a9a9670fd5a88500e5e120b69f4896814c",
+      "sha256": "0d186801bcb4b948c786b161e7e3cb4e6c12f85c26f54fb376f7d322f89346d3",
+      "bytes": 260,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        0,
+        255
+      ],
+      "usage": "Pack name ender_eye; map to game item eye_of_ender if that is the chosen ID."
+    },
+    {
+      "file": "item/blaze_rod.png",
+      "sourcePath": "assets/minecraft/textures/item/blaze_rod.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/blaze_rod.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "70576f94c94686c0f7996d7ab45c371452263b76",
+      "sha256": "dc97d32e34b4803d43ac79e4e57bb9f242350757ad045c5270bd39aae3415f41",
+      "bytes": 301,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        0,
+        255
+      ],
+      "usage": "16px inventory sprite with transparency."
+    },
+    {
+      "file": "item/blaze_powder.png",
+      "sourcePath": "assets/minecraft/textures/item/blaze_powder.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/blaze_powder.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "84356cb1a9164337148c485dba0e5f7f49b8b731",
+      "sha256": "f195562f5890d1267c4de9ef03139cbc50a5b7e761fa794662bc2c61eff3955f",
+      "bytes": 306,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        0,
+        255
+      ],
+      "usage": "16px inventory sprite with transparency."
+    },
+    {
+      "file": "item/end_crystal.png",
+      "sourcePath": "assets/minecraft/textures/item/end_crystal.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/item/end_crystal.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "18911adf74a08152afad93cb3571b560089a66e1",
+      "sha256": "c53fb73c58398116c8aec005d18e30853ec00b1087c0537543c641c01df064c4",
+      "bytes": 295,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        16,
+        16
+      ],
+      "mode": "P",
+      "alphaValues": [
+        0,
+        255
+      ],
+      "usage": "Inventory sprite, separate from the entity UV sheet."
+    },
+    {
+      "file": "entity/end_crystal/end_crystal.png",
+      "sourcePath": "assets/minecraft/textures/entity/end_crystal/end_crystal.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/entity/end_crystal/end_crystal.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "419a30479bb308ee67c2a76e399ce88bfec6ff11",
+      "sha256": "bf9d30e2081071b20bab4c556bed91565869c9424b8d5b69b0580b5d30dff7b0",
+      "bytes": 992,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        128,
+        64
+      ],
+      "mode": "P",
+      "alphaValues": [
+        0,
+        255
+      ],
+      "usage": "Entity UV sheet, not a seamless block tile; use UV rectangles for the crystal model."
+    },
+    {
+      "file": "entity/end_portal.png",
+      "sourcePath": "assets/minecraft/textures/entity/end_portal.png",
+      "sourceUrl": "https://raw.githubusercontent.com/Athemis/PixelPerfectionCE/28e38cab7c1f03f86364ef704f705bebcc13cb3d/assets/minecraft/textures/entity/end_portal.png",
+      "repository": "https://github.com/Athemis/PixelPerfectionCE",
+      "revision": "28e38cab7c1f03f86364ef704f705bebcc13cb3d",
+      "license": "CC-BY-SA-4.0",
+      "gitBlobSha1": "915c94b81f15cd737507ec76ee907865e435a8c8",
+      "sha256": "38608442a297f1b6ce459f32b783ba3eaed287fb0c217e3f15f7940fd18f0b0c",
+      "bytes": 10047,
+      "retrieval": "pinned primary repository",
+      "modifications": "None; original bytes preserved.",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "L",
+      "alphaValues": [
+        255
+      ],
+      "usage": "Pack End portal surface texture; non-16px effect texture, not a block-atlas tile."
+    }
+  ],
+  "provenanceNotes": "Retrieved only from pinned Pixel Perfection CE repository content and matched to its saved Git tree. No Minecraft installation, jar, or vanilla resource extraction was used. The pinned content_with_issues.md identifies only entity/banner/globe.png (replacement merged); none of this selection is listed there. This records publisher licensing evidence, not an independent authorship audit."
+}

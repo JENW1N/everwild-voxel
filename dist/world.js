@@ -1,11 +1,12 @@
-import {MainlandTerrain} from './mainland.js?v=14';
-import{TidelandsTerrain}from './tidelands.js?v=14';
-import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=14';
+import {RealmTerrain,decorateStronghold} from './realms.js?v=16';
+import {MainlandTerrain} from './mainland.js?v=16';
+import{TidelandsTerrain}from './tidelands.js?v=16';
+import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=16';
 export const SIZE=16,HEIGHT=96,SEA=27;
 const fade=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 export function hash(x,z,seed=817){let h=Math.imul(x,374761393)^Math.imul(z,668265263)^seed;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295;}
 export class World{
- constructor(seed=2026,generator=3){this.seed=seed;this.generator=generator;this.landmarks=[];this.terrain=generator===3?new MainlandTerrain(this):generator===2?new TidelandsTerrain(this):null;this.editsByChunk=new Map();this.chunks=new Map();this.dirty=new Set();this.edits=new Map();this.features=3;this.containers={};this.lights=new Map();this.crops=new Map();this.states=new Map();this.onChange=null;}
+ constructor(seed=2026,generator=3,realmOptions={}){this.seed=seed;this.generator=generator;this.realmOptions=realmOptions;this.landmarks=[];this.terrain=generator>=4?new RealmTerrain(this):generator===3?new MainlandTerrain(this):generator===2?new TidelandsTerrain(this):null;this.editsByChunk=new Map();this.chunks=new Map();this.dirty=new Set();this.edits=new Map();this.features=3;this.containers={};this.lights=new Map();this.crops=new Map();this.states=new Map();this.onChange=null;}
  noise(x,z){const X=Math.floor(x),Z=Math.floor(z),u=fade(x-X),v=fade(z-Z);return mix(mix(hash(X,Z,this.seed),hash(X+1,Z,this.seed),u),mix(hash(X,Z+1,this.seed),hash(X+1,Z+1,this.seed),u),v)*2-1;}
  fbm(x,z,n=4){let s=0,a=.5;for(let i=0;i<n;i++){s+=this.noise(x,z)*a;x=x*2.03+41;z=z*2.03-13;a*=.5;}return s;}
  biome(x,z){if(this.terrain)return this.terrain.column(x,z).biome;const heat=this.fbm(x*.003-72,z*.003+61,3);const alt=this.fbm(x*.006+15,z*.006-80,3);if(alt>.26)return 'Alpine';if(heat>.27)return 'Dunes';if(heat<-.23)return 'Taiga';if(this.noise(x*.008+41,z*.008-9)>.24)return 'Birchwood';if(this.noise(x*.006-10,z*.006+30)>.27)return 'Autumn Grove';return 'Greenwood';}
@@ -14,7 +15,7 @@ export class World{
  prune(cx,cz,radius){if(!this.terrain||this.chunks.size<=384)return;for(const [key,c] of this.chunks){if(Math.abs(c.cx)<=2&&Math.abs(c.cz)<=2)continue;if(Math.abs(c.cx-cx)>radius+2||Math.abs(c.cz-cz)>radius+2)this.chunks.delete(key);}}
  chunk(cx,cz){let key=this.key(cx,cz);if(!this.chunks.has(key))this.generate(cx,cz);return this.chunks.get(key);}
  generate(cx,cz){const data=new Uint8Array(SIZE*SIZE*HEIGHT);const key=this.key(cx,cz);this.chunks.set(key,{data,cx,cz,key});const put=(x,y,z,id)=>{x-=cx*SIZE;z-=cz*SIZE;if(x>=0&&x<SIZE&&z>=0&&z<SIZE&&y>=0&&y<HEIGHT)data[x+z*SIZE+y*SIZE*SIZE]=id;};
-  if(this.terrain){this.terrain.generate(cx,cz,data);for(const[pos,id]of this.editsByChunk.get(key)||[]){const[x,y,z]=pos.split(',').map(Number);put(x,y,z,id);if(BLOCKS[id]?.light)this.lights.set(pos,{x,y,z,id});else this.lights.delete(pos);}return this.chunks.get(key);}
+  if(this.terrain){this.terrain.generate(cx,cz,data);if(this.generator===3&&this.realmOptions.online)decorateStronghold(this,cx,cz,data);for(const[pos,id]of this.editsByChunk.get(key)||[]){const[x,y,z]=pos.split(',').map(Number);put(x,y,z,id);if(BLOCKS[id]?.light)this.lights.set(pos,{x,y,z,id});else this.lights.delete(pos);}return this.chunks.get(key);}
   for(let z=0;z<SIZE;z++)for(let x=0;x<SIZE;x++){const wx=cx*SIZE+x,wz=cz*SIZE+z,h=this.height(wx,wz),biome=this.biome(wx,wz);for(let y=0;y<=Math.max(h,SEA);y++){let id=y===0?B.BEDROCK:y>h?B.WATER:y<h-3?B.STONE:y<h?B.DIRT:B.GRASS;if((biome==='Dunes'||h<SEA+2)&&y>=h-3&&y<=h)id=y<h-1?B.SANDSTONE:B.SAND;if(h>58&&y===h)id=B.SNOW;
    if(this.features>=3&&id===B.STONE&&y>2){const random=hash(Math.floor(wx/2)+Math.floor(y/2)*173,Math.floor(wz/2),this.seed+901);if(y<18&&random<.017)id=B.DIAMOND;else if(y<20&&random>.925&&random<.943)id=B.REDSTONE_ORE;else if(y<30&&random>.975)id=B.GOLD;else if(y<49&&random>.945)id=B.IRON;else if(random<.063)id=B.COAL;const cave1=this.noise(wx*.06+y*.042,wz*.06-y*.024),cave2=this.noise(wx*.052-y*.038+39,wz*.057+y*.035+15);if(y<h-4&&y>3&&Math.abs(cave1)<.105&&Math.abs(cave2)<.13)id=y<8?B.LAVA:B.AIR;}
    put(wx,y,wz,id);}}

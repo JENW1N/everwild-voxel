@@ -1,4 +1,4 @@
-import{B,BLOCKS,ITEMS}from './blocks.js?v=14';
+import{B,BLOCKS,ITEMS}from './blocks.js?v=16';
 export const RECIPES=[];
 const recipe=(id,count,pattern,ingredients,station=false)=>RECIPES.push({id,count,pattern,ingredients,station});
 recipe(B.PLANKS,4,['L'],{L:B.LOG});recipe(B.PLANKS,4,['L'],{L:B.MAPLE_LOG});recipe(B.PINE_PLANKS,4,['L'],{L:B.PINE_LOG});recipe(B.BIRCH_PLANKS,4,['L'],{L:B.BIRCH_LOG});recipe('stick',4,['P','P'],{P:'planks'});recipe(B.CRAFT,1,['PP','PP'],{P:'planks'});recipe(B.TORCH,4,['C','S'],{C:'coal',S:'stick'});
@@ -53,3 +53,5 @@ recipe(B.OAK_STAIRS,4,['P  ','PP ','PPP'],{P:B.PLANKS},true);recipe(B.STONE_STAI
 recipe(B.TRAPDOOR,2,['PPP','PPP'],{P:'planks'},true);recipe(B.LADDER,3,['S S','SSS','S S'],{S:'stick'},true);recipe(B.LEVER,1,['S','C'],{S:'stick',C:B.COBBLE});recipe(B.REDSTONE_LAMP,1,[' R ','RGR',' R '],{R:'redstone',G:B.WORK_LAMP},true);recipe(B.GLASS_PANE,16,['GGG','GGG'],{G:B.GLASS},true);
 recipe('bone_meal',3,['B'],{B:'bone'});recipe(B.TORCH,4,['C','S'],{C:'charcoal',S:'stick'});recipe('flint_and_steel',1,['I ',' F'],{I:'iron_ingot',F:'flint'});
 for(const[id,ingredient]of[[B.IRON_BLOCK,'iron_ingot'],[B.GOLD_BLOCK,'gold_ingot'],[B.DIAMOND_BLOCK,'diamond']]){recipe(id,1,['MMM','MMM','MMM'],{M:ingredient},true);recipe(ingredient,9,['M'],{M:id});}
+
+recipe('blaze_powder',2,['B'],{B:'blaze_rod'});recipe('eye_of_ender',1,['PE'],{P:'blaze_powder',E:'ender_pearl'});

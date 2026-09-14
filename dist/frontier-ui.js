@@ -1,4 +1,4 @@
-import {B} from './blocks.js?v=14';
+import {B} from './blocks.js?v=16';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export function installFrontierUI(a){

@@ -1,7 +1,7 @@
-import {airUniforms,airGLSL} from './atmosphere.js?v=14';
-import {horizonUniforms,horizonGLSL} from './horizon.js?v=14';
+import {airUniforms,airGLSL} from './atmosphere.js?v=16';
+import {horizonUniforms,horizonGLSL} from './horizon.js?v=16';
 import * as THREE from 'three';
-import {SEA} from './world.js?v=14';
+import {SEA} from './world.js?v=16';
 
 export function waterMaterial(){
  return new THREE.ShaderMaterial({transparent:true,depthWrite:true,side:THREE.DoubleSide,uniforms:{...airUniforms,...horizonUniforms,
@@ -70,7 +70,7 @@ export class OceanRenderer{
   if(!waters.length){const target=r.getRenderTarget();r.setRenderTarget(this.output);r.render(s,c);r.setRenderTarget(target);r.render(this.postScene,this.postCamera);return;}
   for(const o of overlays)o.visible=false;const oldTarget=r.getRenderTarget(),oldClip=r.clippingPlanes,shadowUpdate=r.shadowMap.autoUpdate;
   const rainBefore=sky.rain.visible,skyParts=[sky.dome,sky.clouds,sky.stars,sky.sun,sky.moon],skyVisibility=skyParts.map(o=>o.visible),airEnabled=airUniforms.airEnabled.value,clearAlpha=r.getClearAlpha();r.getClearColor(this.captureClear);sky.rain.visible=false;airUniforms.airEnabled.value=0;
-  if(sky.immersion>0){sky.dome.visible=sky.clouds.visible=sky.stars.visible=true;sky.sun.visible=sky.airSunVisible;sky.moon.visible=sky.airMoonVisible;r.setClearColor(sky.skyMat.uniforms.bottomColor.value);}
+  if(sky.immersion>0){sky.dome.visible=true;sky.clouds.visible=!sky.specialDimension;sky.stars.visible=sky.specialDimension!=='nether';sky.sun.visible=sky.airSunVisible;sky.moon.visible=sky.airMoonVisible;r.setClearColor(sky.skyMat.uniforms.bottomColor.value);}
   try{r.setRenderTarget(this.color);r.render(s,c);}finally{airUniforms.airEnabled.value=airEnabled;sky.rain.visible=rainBefore;skyParts.forEach((o,i)=>o.visible=skyVisibility[i]);r.setClearColor(this.captureClear,clearAlpha);}r.shadowMap.autoUpdate=false;
   u.hasReflection.value=0;
   if(this.reflectEnabled&&c.position.y>SEA+.885){

@@ -52,6 +52,18 @@ BLOCKS.push(
  d(97,'Fern','fern',{shape:'cross',solid:false,transparent:true,hardness:0,tint:0x77c563}),
  d(98,'Lantern','lantern_item',{shape:'cross',solid:false,transparent:true,hardness:.5,light:1})
 );
+Object.assign(B,{NETHERRACK:99,NETHER_BRICKS:100,SOUL_SAND:101,END_STONE:102,NETHER_PORTAL:103,END_FRAME:104,END_FRAME_EYE:105,END_PORTAL:106,DRAGON_EGG:107});
+BLOCKS.push(
+ d(99,'Netherrack','netherrack',{hardness:.4,tool:'pickaxe'}),
+ d(100,'Nether bricks','nether_bricks',{hardness:2,tool:'pickaxe'}),
+ d(101,'Soul sand','soul_sand',{hardness:.5,tool:'shovel'}),
+ d(102,'End stone','end_stone',{hardness:3,tool:'pickaxe'}),
+ d(103,'Nether portal','nether_portal',{solid:false,transparent:true,light:.7,hardness:Infinity,hidden:true}),
+ d(104,'End portal frame','end_portal_frame_side',{top:'end_portal_frame_top',height:.8125,hardness:Infinity,interact:'end_frame',hidden:true}),
+ d(105,'End portal frame with Eye','end_portal_frame_side',{top:'end_frame_filled',height:.8125,hardness:Infinity,interact:'end_frame',hidden:true}),
+ d(106,'End portal','end_portal',{height:.08,solid:false,transparent:true,light:.7,hardness:Infinity,hidden:true}),
+ d(107,'Dragon egg','dragon_egg',{hardness:3,shape:'egg',tool:'pickaxe'})
+);
 export const ITEMS={};
 for(const b of BLOCKS) ITEMS[b.id]=b;
 for(const [id,name] of Object.entries({stick:'Stick',coal:'Coal',raw_iron:'Raw iron',iron_ingot:'Iron ingot',raw_gold:'Raw gold',gold_ingot:'Gold ingot',diamond:'Diamond',apple:'Apple',bread:'Bread',raw_meat:'Raw porkchop',cooked_meat:'Cooked porkchop',wheat:'Wheat',seed:'Seeds',feather:'Feather',leather:'Leather',string:'String',gunpowder:'Gunpowder',bucket:'Bucket',water_bucket:'Water bucket',bed:'Bed',compass:'Compass'})) ITEMS[id]={id,name,stack:['bed','bucket','water_bucket'].includes(id)?1:64};
@@ -95,3 +107,5 @@ export function boxesFor(id,state={}){
 export const solid=id=>BLOCKS[id]?.solid||false;
 export const opaque=id=>solid(id)&&!BLOCKS[id].transparent&&!BLOCKS[id].shape&&!BLOCKS[id].height;
 export function tileName(id,face=0){let b=BLOCKS[id];return face===2?(b.top||b.tex):face===3?(b.bottom||b.tex):face===5?(b.front||b.tex):b.tex;}
+
+for(const[id,name]of [['ender_pearl','Ender pearl'],['eye_of_ender','Eye of Ender'],['blaze_rod','Blaze rod'],['blaze_powder','Blaze powder']])ITEMS[id]={id,name,stack:64};

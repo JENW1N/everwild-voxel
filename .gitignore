@@ -1,0 +1,7 @@
+node_modules/
+.local/
+.sites-runtime/
+dist/client/
+dist/server/
+dist/.openai/
+

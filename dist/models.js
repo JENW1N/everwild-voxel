@@ -14,7 +14,7 @@ export function skinBox(name,dims,uv,inflate=0){
   const rects=[[u+d+w,v+d,d,h],[u,v+d,d,h],[u+d,v,w,d],[u+d+w,v,w,d],[u+d,v+d,w,h],[u+2*d+w,v+d,w,h]];
   rects.forEach(([x,y,W,H],f)=>{const e=.005,coords=[[x+e,y+e],[x+W-e,y+e],[x+e,y+H-e],[x+W-e,y+H-e]];for(let i=0;i<4;i++)a.setXY(f*4+i,coords[i][0]/64,1-coords[i][1]/th);});geometries.set(key,g);
  }
- const mesh=new THREE.Mesh(geometries.get(key),skinMaterial(name));mesh.castShadow=mesh.receiveShadow=true;return mesh;
+ const mesh=new THREE.Mesh(geometries.get(key),skinMaterial(name));mesh.userData.skinPart=true;mesh.userData.outerSkin=inflate>0;mesh.castShadow=mesh.receiveShadow=true;return mesh;
 }
 function joint(parent,x,y,z){const j=new THREE.Group();j.position.set(x,y,z);parent.add(j);return j;}
 function part(parent,name,size,uv,pos=[0,0,0],rotation=0,inflate=0){const p=skinBox(name,size,uv,inflate);p.position.set(...pos);p.rotation.x=rotation;parent.add(p);return p;}

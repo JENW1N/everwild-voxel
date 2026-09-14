@@ -5,3 +5,5 @@ export const itemTextures={"apple": "./assets/items/apple.png?v=8", "stick": "./
 textureNames.push("carrot_stage_0","carrot_stage_1","carrot_stage_2","carrot_stage_3","wheat_stage_0","wheat_stage_1","wheat_stage_2","wheat_stage_3","wheat_stage_4","wheat_stage_5","wheat_stage_6","wheat_stage_7");
 Object.assign(itemTextures,{boat:'./assets/items/boat.png',raw_fish:'./assets/items/raw_fish.png',cooked_fish:'./assets/items/cooked_fish.png',field_journal:'./assets/items/field_journal.png',nautilus_shell:'./assets/items/nautilus_shell.png'});
 Object.assign(itemTextures,{"bow_pulling_0": "./assets/items/bow_pulling_0.png?v=8", "bow_pulling_1": "./assets/items/bow_pulling_1.png?v=8", "bow_pulling_2": "./assets/items/bow_pulling_2.png?v=8", "carrot": "./assets/items/carrot.png?v=8", "lava_bucket": "./assets/items/lava_bucket.png?v=8", "rotten_flesh": "./assets/items/rotten_flesh.png?v=8", "shears": "./assets/items/shears.png?v=8"});
+
+Object.assign(itemTextures,{ender_pearl:'./assets/items/ender_pearl.png',eye_of_ender:'./assets/items/ender_eye.png',blaze_rod:'./assets/items/blaze_rod.png',blaze_powder:'./assets/items/blaze_powder.png'});

@@ -1,6 +1,5 @@
 {
-  "static": {
-    "directory": "dist"
-  },
-  "project_id": "appgprj_6aa373bd514c8191a0534f38787a8192"
+  "project_id": "appgprj_6aa373bd514c8191a0534f38787a8192",
+  "d1": "DB",
+  "r2": "BUCKET"
 }

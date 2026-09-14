@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {SEA,hash} from './world.js?v=14';
-import {B} from './blocks.js?v=14';
+import {SEA,hash} from './world.js?v=16';
+import {B} from './blocks.js?v=16';
 
 const TILE=64,STEP=2,MAP=64;
 export const horizonUniforms={detailMap:{value:null},detailOrigin:{value:new THREE.Vector2()},horizonCenter:{value:new THREE.Vector2()},horizonRange:{value:480},detailRadius:{value:8}};
@@ -22,7 +22,7 @@ export class Horizon{
  }
  attach(world){for(const m of this.tiles.values()){this.scene.remove(m);m.geometry.dispose();}this.tiles.clear();this.queue=[];this.world=world;this.center=this.maskKey='';this.active=null;}
  update(position,chunks){
-  this.sea.visible=!!this.world.terrain;if(!this.sea.visible)return;
+  this.sea.visible=!!this.world.terrain&&this.world.generator<4;if(!this.sea.visible)return;
   horizonUniforms.detailRadius.value=chunks.radius;this.range=Math.max(288,Math.min(640,chunks.radius*48+96));horizonUniforms.horizonRange.value=this.range;horizonUniforms.horizonCenter.value.set(position.x,position.z);this.sea.position.x=position.x;this.sea.position.z=position.z;
   const cx=Math.floor(position.x/16),cz=Math.floor(position.z/16),maskKey=cx+','+cz+','+chunks.revision;
   if(maskKey!==this.maskKey){this.maskKey=maskKey;const ox=cx-32,oz=cz-32;horizonUniforms.detailOrigin.value.set(ox,oz);this.data.fill(0);for(const g of chunks.meshes.values()){const x=g.userData.cx-ox,z=g.userData.cz-oz;if(x>=0&&z>=0&&x<64&&z<64)this.data[x+z*64]=255;}this.map.needsUpdate=true;}

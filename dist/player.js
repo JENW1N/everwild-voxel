@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {B,BLOCKS} from './blocks.js?v=14';
+import {B,BLOCKS} from './blocks.js?v=16';
 
 // Gameplay advances in 20 fixed ticks per second; the camera interpolates between them.
 export class Player {
@@ -80,7 +80,7 @@ export class Player {
   this.moveAxis('y',this.velocity.y*dt);this.water=this.world.submergedAt(p.x,p.y+.4,p.z);this.eyeWater=this.world.submergedAt(p.x,p.y+this.eyeHeight,p.z);
   if(!this.flying&&!this.water&&!this.lava&&!this.climbing)this.velocity.y=Math.max(-78.4,(this.velocity.y-1.6)*.98);
   if(this.flying&&this.collision(p.x,p.y-.002,p.z)&&this.velocity.y<=0){this.flying=false;this.grounded=true;}
-  if(p.y<1){p.set(8,this.world.surface(8,16)+.02,16);this.velocity.set(0,0,0);this.previous.copy(p);}
+  if(p.y<1&&this.onVoid){this.onVoid();return;}if(p.y<1){p.set(8,this.world.surface(8,16)+.02,16);this.velocity.set(0,0,0);this.previous.copy(p);}
   const distance=Math.hypot(p.x-bx,p.z-bz);if(this.grounded&&distance>.005){this.walk+=distance;const step=Math.floor(this.walk/1.8);if(step!==this.lastStep){this.lastStep=step;this.onStep(this.world.get(p.x,p.y-.05,p.z));}if(this.sprinting)this.exhaust(distance*.1);}else if(this.water)this.exhaust(distance*.01);
   this.blockTime=this.blocking?this.blockTime+dt:0;
   this.survivalTick(dt);
