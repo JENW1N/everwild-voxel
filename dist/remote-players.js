@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { playerModel,dressPlayer } from './pixel-ui.js?v=20';
-import { heldItem,disposeHeld } from './held-items.js?v=20';
-import { applySkin,disposeSkin } from './skins.js?v=20';
-import { ITEMS } from './blocks.js?v=20';
+import { playerModel,dressPlayer } from './pixel-ui.js?v=21';
+import { heldItem,disposeHeld } from './held-items.js?v=21';
+import { applySkin,disposeSkin } from './skins.js?v=21';
+import { ITEMS } from './blocks.js?v=21';
 
 export class RemotePlayers {
   constructor(a){this.a=a;this.players=new Map();}

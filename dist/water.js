@@ -1,7 +1,7 @@
-import {airUniforms,airGLSL} from './atmosphere.js?v=20';
-import {horizonUniforms,horizonGLSL} from './horizon.js?v=20';
+import {airUniforms,airGLSL} from './atmosphere.js?v=21';
+import {horizonUniforms,horizonGLSL} from './horizon.js?v=21';
 import * as THREE from 'three';
-import {SEA} from './world.js?v=20';
+import {SEA} from './world.js?v=21';
 
 export function waterMaterial(){
  return new THREE.ShaderMaterial({transparent:true,depthWrite:true,side:THREE.DoubleSide,uniforms:{...airUniforms,...horizonUniforms,

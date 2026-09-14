@@ -1,7 +1,8 @@
+import {SKIN_PRESETS,SKIN_ALIASES} from '../dist/skin-catalog.js';
 import {first,run} from './database.js';
 import { HttpError, requireIdentity, readJson, readLimited } from './http.js';
 
-export const SKINS = ['classic', 'herobrine', 'ranger', 'arctic', 'ember', 'violet'];
+export const SKINS = [...SKIN_PRESETS.map(s=>s.id),...Object.keys(SKIN_ALIASES)];
 export function publicProfile(p) {
   return { id: p.id, name: p.name, admin: typeof p.admin==='boolean'?p.admin:p.name_key === 'jenwin', skin: p.skin, skinUrl: p.skin_key ? '/api/skins/' + encodeURIComponent(p.skin_key) : null };
 }

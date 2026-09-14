@@ -1,6 +1,6 @@
-import{humanoid}from './models.js?v=20';
+import{humanoid}from './models.js?v=21';
 import * as THREE from 'three';
-import {ITEMS} from './blocks.js?v=20';
+import {ITEMS} from './blocks.js?v=21';
 
 const patterns={
  heart:['01100110','12211221','12322221','12222221','01222210','00122100','00011000','00000000'],
@@ -21,5 +21,5 @@ export function dressPlayer(model,inventory){
 }
 export class AvatarPreview{
  constructor(){this.renderer=new THREE.WebGLRenderer({alpha:true,antialias:false});this.canvas=this.renderer.domElement;this.canvas.className='avatar-canvas';this.renderer.setSize(156,210);this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.scene=new THREE.Scene();this.camera=new THREE.PerspectiveCamera(30,156/210,.01,10);this.camera.position.set(0,1.1,4.7);this.camera.lookAt(0,1,0);this.scene.add(new THREE.HemisphereLight(0xffffff,0x777777,2.1));const light=new THREE.DirectionalLight(0xffffff,1.5);light.position.set(-3,6,5);this.scene.add(light);this.model=playerModel();this.scene.add(this.model);}
- update(inventory,mouse){dressPlayer(this.model,inventory);const r=this.canvas.getBoundingClientRect(),dx=(mouse.x-r.x-r.width/2)/Math.max(100,r.width),dy=(mouse.y-r.y-r.height/2)/Math.max(100,r.height);this.model.rotation.y=THREE.MathUtils.clamp(dx*.22,-.55,.55);this.model.userData.head.rotation.y=THREE.MathUtils.clamp(dx*.16,-.35,.35);this.model.userData.head.rotation.x=THREE.MathUtils.clamp(dy*.14,-.3,.3);this.renderer.render(this.scene,this.camera);}
+ update(inventory,mouse){dressPlayer(this.model,this.skinPreview?{armor:[]}:inventory);const r=this.canvas.getBoundingClientRect(),dx=(mouse.x-r.x-r.width/2)/Math.max(100,r.width),dy=(mouse.y-r.y-r.height/2)/Math.max(100,r.height);this.model.rotation.y=(this.rotationOffset||0)+THREE.MathUtils.clamp(dx*.22,-.55,.55);this.model.userData.head.rotation.y=THREE.MathUtils.clamp(dx*.16,-.35,.35);this.model.userData.head.rotation.x=THREE.MathUtils.clamp(dy*.14,-.3,.3);this.renderer.render(this.scene,this.camera);}
 }

@@ -1,7 +1,7 @@
-import {RealmTerrain,decorateStronghold} from './realms.js?v=20';
-import {MainlandTerrain} from './mainland.js?v=20';
-import{TidelandsTerrain}from './tidelands.js?v=20';
-import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=20';
+import {RealmTerrain,decorateStronghold} from './realms.js?v=21';
+import {MainlandTerrain} from './mainland.js?v=21';
+import{TidelandsTerrain}from './tidelands.js?v=21';
+import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=21';
 export const SIZE=16,HEIGHT=96,SEA=27;
 const fade=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 export function hash(x,z,seed=817){let h=Math.imul(x,374761393)^Math.imul(z,668265263)^seed;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295;}

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {playerModel} from './pixel-ui.js?v=20';
-import {applySkin,disposeSkin} from './skins.js?v=20';
+import {playerModel} from './pixel-ui.js?v=21';
+import {applySkin,disposeSkin} from './skins.js?v=21';
 
 const clamp=THREE.MathUtils.clamp;
 const randomFor=key=>{let n=[...key].reduce((v,c)=>(Math.imul(v,31)+c.charCodeAt(0))|0,17);return()=>{n=(Math.imul(n,1664525)+1013904223)|0;return(n>>>0)/4294967296;};};

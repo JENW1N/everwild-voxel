@@ -1,8 +1,8 @@
-import {GameUI} from './ui.js?v=20';
-import {B,BLOCKS,ITEMS} from './blocks.js?v=20';
-import {RECIPES,newStack,matches,requirements,itemName,SMELTING,FUEL} from './inventory.js?v=20';
-import {itemTextures} from './texture-pack.js?v=20';
-import {hudIcon,AvatarPreview} from './pixel-ui.js?v=20';
+import {GameUI} from './ui.js?v=21';
+import {B,BLOCKS,ITEMS} from './blocks.js?v=21';
+import {RECIPES,newStack,matches,requirements,itemName,SMELTING,FUEL} from './inventory.js?v=21';
+import {itemTextures} from './texture-pack.js?v=21';
+import {hudIcon,AvatarPreview} from './pixel-ui.js?v=21';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const category=item=>typeof item.id==='number'?(item.interact||item.shape==='wire'?'utility':item.shape==='cross'||item.climb?'nature':'blocks'):item.equipment!==undefined||item.damage||item.tool||item.shield||item.weapon?'equipment':item.food?'food':'materials';
 export class ClassicUI extends GameUI{
