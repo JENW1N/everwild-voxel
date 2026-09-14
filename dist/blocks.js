@@ -74,10 +74,10 @@ export function boxesFor(id,state={}){
  else if(b.shape==='door'||b.shape==='trapdoorOpen'||b.shape==='ladder')boxes=[[0,0,0,1,1,b.shape==='ladder'?.125:.1875]];
  else if(b.shape==='doorOpen')boxes=[[0,0,0,.1875,1,1]];
  else if(b.shape==='trapdoor')boxes=[[0,state.top?.8125:0,0,1,state.top?1:.1875,1]];
- else if(b.shape==='bed')boxes=[[0,0,0,1,.5625,1]];
+ else if(b.shape==='bed'){const z=id===B.BED?.75:.0625;boxes=state.visual?[[0,.1875,0,1,.5625,1],[.0625,0,z,.25,.1875,z+.1875],[.75,0,z,.9375,.1875,z+.1875]]:[[0,0,0,1,.5625,1]];}
  else if(b.shape==='fence'||b.shape==='pane'){
   const fence=b.shape==='fence',lo=fence?.375:.4375,hi=1-lo,h=fence&&!state.visual?1.5:1;boxes=[[lo,0,lo,hi,h,hi]];
-  const links=state.connections??[true,true,true,true];for(let i=0;i<4;i++)if(links[i])boxes.push(i<2?[i===0?.5:0,0,lo,i===0?1:.5,h,hi]:[lo,0,i===2?.5:0,hi,h,i===2?1:.5]);
+  const links=state.connections??[true,true,true,true];for(let i=0;i<4;i++)if(links[i]){if(fence&&state.visual){for(const y of[.375,.75])boxes.push(i<2?[i===0?.5:0,y,.4375,i===0?1:.5,y+.125,.5625]:[.4375,y,i===2?.5:0,.5625,y+.125,i===2?1:.5]);}else boxes.push(i<2?[i===0?.5:0,0,lo,i===0?1:.5,h,hi]:[lo,0,i===2?.5:0,hi,h,i===2?1:.5]);}
  }
  else if(b.shape==='gate'||b.shape==='gateOpen'){
   if(b.shape==='gate'&&!state.visual)boxes=[[0,0,.375,1,1.5,.625]];
@@ -86,7 +86,7 @@ export function boxesFor(id,state={}){
   }
  }
  else if(b.shape==='wire')boxes=[[0,0,0,1,.0625,1]];
- else if(b.shape==='lever')boxes=[[.3,0,.3,.7,.6,.7]];
+ else if(b.shape==='lever')boxes=state.visual?[[.25,0,.3125,.75,.1875,.6875],[state.on?.55:.3,.1875,.4375,state.on?.675:.425,.6,.5625]]:[[.3,0,.3,.7,.6,.7]];
  else if(b.shape==='torch')boxes=[[.4,0,.4,.6,.8,.6]];
  else if(b.shape==='cross')boxes=[[.1,0,.1,.9,1,.9]];
  else boxes=[[0,0,0,1,b.height||1,1]];

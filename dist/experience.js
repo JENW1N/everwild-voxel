@@ -1,4 +1,4 @@
-import {ITEMS} from './blocks.js?v=13';
+import {ITEMS} from './blocks.js?v=14';
 
 // Presentation state never changes movement speeds, attack timing or item selection.
 export class Experience {

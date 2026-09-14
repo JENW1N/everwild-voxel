@@ -1,6 +1,6 @@
-import {B,BLOCKS} from './blocks.js?v=13';
-import {hash,SEA,HEIGHT} from './world.js?v=13';
-import {TidelandsTerrain} from './tidelands.js?v=13';
+import {B,BLOCKS} from './blocks.js?v=14';
+import {hash,SEA,HEIGHT} from './world.js?v=14';
+import {TidelandsTerrain} from './tidelands.js?v=14';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);},mix=(a,b,t)=>a+(b-a)*t;
 
 // Independent generator version: old saves continue to use their original terrain.

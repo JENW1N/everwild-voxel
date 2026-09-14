@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {SEA,hash} from './world.js?v=13';
-import {B} from './blocks.js?v=13';
+import {SEA,hash} from './world.js?v=14';
+import {B} from './blocks.js?v=14';
 
 const TILE=64,STEP=2,MAP=64;
 export const horizonUniforms={detailMap:{value:null},detailOrigin:{value:new THREE.Vector2()},horizonCenter:{value:new THREE.Vector2()},horizonRange:{value:480},detailRadius:{value:8}};

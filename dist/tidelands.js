@@ -1,5 +1,5 @@
-import {B,BLOCKS} from './blocks.js?v=13';
-import {hash,SEA,SIZE,HEIGHT} from './world.js?v=13';
+import {B,BLOCKS} from './blocks.js?v=14';
+import {hash,SEA,SIZE,HEIGHT} from './world.js?v=14';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
 const HABITATS=['Cedar Coast','Sunlit Atoll','Basalt Headlands','Cloudpine Highlands','Fern Valley','Amber Woodland'];

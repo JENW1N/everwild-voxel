@@ -1,6 +1,6 @@
-import {MainlandTerrain} from './mainland.js?v=13';
-import{TidelandsTerrain}from './tidelands.js?v=13';
-import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=13';
+import {MainlandTerrain} from './mainland.js?v=14';
+import{TidelandsTerrain}from './tidelands.js?v=14';
+import {B,BLOCKS,solid,boxesFor} from './blocks.js?v=14';
 export const SIZE=16,HEIGHT=96,SEA=27;
 const fade=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 export function hash(x,z,seed=817){let h=Math.imul(x,374761393)^Math.imul(z,668265263)^seed;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295;}
@@ -28,18 +28,18 @@ export class World{
  waterSurfaceAt(x,y,z){const by=Math.floor(y);if(!this.waterAt(x,by,z))return null;if(this.waterAt(x,by+1,z))return by+1;const f=this.fluids?.get([Math.floor(x),by,Math.floor(z)].join(','));return by+(f?.falling?1:.875-(f?.level||0)*.095);}
  submergedAt(x,y,z){const top=this.waterSurfaceAt(x,y,z);return top!==null&&y<top;}
  skyVisible(x,y,z){for(let yy=Math.floor(y);yy<HEIGHT;yy++){const id=this.get(x,yy,z);if(BLOCKS[id]?.solid&&![B.GLASS,B.GLASS_PANE].includes(id))return false;}return true;}
- boxesAt(x,y,z,visual=false){const id=this.get(x,y,z),b=BLOCKS[id],state={...this.stateAt(x,y,z),visual};if(b?.shape==='fence'||b?.shape==='pane'){state.connections=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dz])=>{const n=this.get(x+dx,y,z+dz);return n===id||[B.FENCE_GATE,B.FENCE_GATE_OPEN].includes(n)||!!BLOCKS[n]?.solid&&!BLOCKS[n].shape&&(b.shape==='pane'||!BLOCKS[n].transparent);});}return boxesFor(id,state);}
+ boxesAt(x,y,z,visual=false){const id=this.get(x,y,z),b=BLOCKS[id],state={...this.stateAt(x,y,z),visual};if(b?.shape==='fence'||b?.shape==='pane'){state.connections=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dz])=>{const n=this.get(x+dx,y,z+dz);return n===id||[B.FENCE_GATE,B.FENCE_GATE_OPEN].includes(n)||!!BLOCKS[n]?.solid&&!BLOCKS[n].shape&&(b.shape==='pane'||!BLOCKS[n].transparent&&!BLOCKS[n].height);});}return boxesFor(id,state);}
  stateAt(x,y,z){return this.states.get([Math.floor(x),Math.floor(y),Math.floor(z)].join(','))||{};}
  setState(x,y,z,state){this.states.set([x,y,z].join(','),{...state});this.dirty.add(this.key(Math.floor(x/SIZE),Math.floor(z/SIZE)));this.onChange?.(x,y,z,this.get(x,y,z),this.get(x,y,z));}
- ray(origin,dir,max=6,includeLiquids=false){
+ ray(origin,dir,max=6,includeLiquids=false,solidOnly=false){
   const axes=['x','y','z'],p={x:Math.floor(origin.x),y:Math.floor(origin.y),z:Math.floor(origin.z)},step={},delta={},tmax={};
   for(const a of axes){step[a]=Math.sign(dir[a]);delta[a]=dir[a]===0?Infinity:Math.abs(1/dir[a]);tmax[a]=dir[a]===0?Infinity:(dir[a]>0?p[a]+1-origin[a]:origin[a]-p[a])*delta[a];}
   let distance=0;
   for(let n=0;n<512&&distance<=max;n++){
    const id=this.get(p.x,p.y,p.z);
-   if(id&&(includeLiquids||!BLOCKS[id].liquid)){
+   if(id&&(!solidOnly||BLOCKS[id].solid)&&(includeLiquids||!BLOCKS[id].liquid)){
     let nearest=null;
-    for(const box of this.boxesAt(p.x,p.y,p.z,true)){let enter=0,leave=max,normal={x:0,y:0,z:0},valid=true;
+    for(const box of this.boxesAt(p.x,p.y,p.z,!solidOnly)){let enter=0,leave=max,normal={x:0,y:0,z:0},valid=true;
      for(let i=0;i<3;i++){const a=axes[i],lo=p[a]+box[i],hi=p[a]+box[i+3];if(Math.abs(dir[a])<1e-10){if(origin[a]<lo||origin[a]>hi){valid=false;break;}continue;}
       let t1=(lo-origin[a])/dir[a],t2=(hi-origin[a])/dir[a];if(t1>t2)[t1,t2]=[t2,t1];if(t1>enter){enter=t1;normal={x:0,y:0,z:0};normal[a]=-Math.sign(dir[a]);}leave=Math.min(leave,t2);if(enter>leave){valid=false;break;}}
      if(valid&&leave>=0&&enter<=max&&(!nearest||enter<nearest.distance))nearest={...p,id,distance:enter,normal,box,point:{x:origin.x+dir.x*enter,y:origin.y+dir.y*enter,z:origin.z+dir.z*enter}};

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {B,BLOCKS} from './blocks.js?v=13';
+import {B,BLOCKS} from './blocks.js?v=14';
 
 // Gameplay advances in 20 fixed ticks per second; the camera interpolates between them.
 export class Player {
@@ -68,7 +68,7 @@ export class Player {
   this.climbing=!!(BLOCKS[this.world.get(p.x,p.y,p.z)]?.climb||BLOCKS[this.world.get(p.x,p.y+1,p.z)]?.climb);
   if(this.flying){this.velocity.y=((k.Space?1:0)-(k.ShiftLeft?1:0))*speed;this.grounded=false;this.fallStart=p.y;}
   else if(this.water||this.lava){this.velocity.y*=this.lava?.5:.8;this.velocity.y-=.4;const descend=!!(k.ShiftLeft||k.ShiftRight);if(k.Space&&!descend)this.velocity.y=Math.min(4,this.velocity.y+1.1);else if(descend&&!k.Space)this.velocity.y=Math.max(-3.5,this.velocity.y-.65);if(this.water&&k.Space&&!descend&&this.velocity.y>0){const surface=this.world.waterSurfaceAt(p.x,p.y+.4,p.z);if(surface!==null&&!this.world.submergedAt(p.x,surface+.13,p.z))this.velocity.y=Math.min(this.velocity.y,Math.max(0,(surface-.42-p.y)/dt));}this.jumpBuffer=0;this.fallStart=p.y;}
-  else if(this.climbing){this.velocity.y=Math.max(this.velocity.y,this.sneaking?0:-3);if(k.Space||moving)this.velocity.y=2.8;this.fallStart=p.y;}
+  else if(this.climbing){this.velocity.y=this.sneaking?0:k.Space||moving?2.8:Math.max(-3,Math.min(0,this.velocity.y)-1.6);this.jumpBuffer=0;this.groundGrace=0;this.fallStart=p.y;}
   else if((this.jumpQueued||this.jumpBuffer>0||k.Space)&&(this.grounded||this.groundGrace>0)&&this.jumpDelay===0){this.velocity.y=8.4;this.grounded=false;this.groundGrace=0;this.jumpBuffer=0;this.jumpDelay=.5;this.exhaust(this.sprinting?.2:.05);if(this.sprinting){this.velocity.x-=Math.sin(this.yaw)*4;this.velocity.z-=Math.cos(this.yaw)*4;}}
   this.jumpQueued=false;
   let dx=this.velocity.x*dt,dz=this.velocity.z*dt;

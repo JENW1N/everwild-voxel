@@ -1,4 +1,4 @@
-import * as THREE from 'three';import {cropStage,cropIds} from './farming.js?v=13';import{SIZE,HEIGHT}from './world.js?v=13';import{B,BLOCKS,opaque,boxesFor}from './blocks.js?v=13';
+import * as THREE from 'three';import {cropStage,cropIds} from './farming.js?v=14';import{SIZE,HEIGHT}from './world.js?v=14';import{B,BLOCKS,opaque,boxesFor}from './blocks.js?v=14';
 const FACES=[{n:[1,0,0],v:[[1,0,1],[1,0,0],[1,1,1],[1,1,0]],s:1},{n:[-1,0,0],v:[[0,0,0],[0,0,1],[0,1,0],[0,1,1]],s:1},{n:[0,1,0],v:[[0,1,1],[1,1,1],[0,1,0],[1,1,0]],s:1},{n:[0,-1,0],v:[[0,0,0],[1,0,0],[0,0,1],[1,0,1]],s:1},{n:[0,0,1],v:[[0,0,1],[1,0,1],[0,1,1],[1,1,1]],s:1},{n:[0,0,-1],v:[[1,0,0],[0,0,0],[1,1,0],[0,1,0]],s:1}];
 function localFace(f,r=0,axis){if(axis==='x'){if(f<2)return 2;if(f===2||f===3)return 0;}if(axis==='z'){if(f>3)return 2;if(f===2||f===3)return 0;}if(f===2||f===3)return f;const ring=[5,0,4,1],i=ring.indexOf(f);return ring[(i-r+4)%4];}
 const buffers=()=>({p:[],n:[],u:[],c:[],a:[],i:[]});
@@ -20,12 +20,6 @@ export class ChunkRenderer{
  const state=w.stateAt(wx,y,wz),rotation=state.rotation||0;
  if(block.shape||block.height){
   let boxes=w.boxesAt(wx,y,wz,true),out=block.transparent?plantsB:opaqueB;
-  if(block.shape==='fence'){
-   boxes=[[.375,0,.375,.625,1,.625]];
-   for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]]){const neighbor=w.get(wx+dx,y,wz+dz);if(neighbor===id||[B.FENCE_GATE,B.FENCE_GATE_OPEN].includes(neighbor)||opaque(neighbor)){for(const h of[.375,.75])boxes.push(dx?[dx>0?.5:0,h,.4375,dx>0?1:.5,h+.125,.5625]:[.4375,h,dz>0?.5:0,.5625,h+.125,dz>0?1:.5]);}}
-  }
-  if(block.shape==='lever')boxes=[[.25,0,.3125,.75,.1875,.6875],[state.on?.55:.3,.1875,.4375,state.on?.675:.425,.6,.5625]];
-  if(block.shape==='bed'){const z0=id===B.BED?.75:.0625;boxes=[[0,.1875,0,1,.5625,1],[.0625,0,z0,.25,.1875,z0+.1875],[.75,0,z0,.9375,.1875,z0+.1875]].map(b=>{let[x,y,z,X,Y,Z]=b;for(let r=0;r<rotation;r++)[x,z,X,Z]=[1-Z,x,1-z,X];return[x,y,z,X,Y,Z];});}
   for(const box of boxes)for(let f=0;f<6;f++){
    if(block.shape==='wire'&&f!==2)continue;if(block.shape==='ladder'&&Math.abs(FACES[f].n[rotation%2?0:2])===0)continue;
    const def=FACES[f],verts=def.v.map(([vx,vy,vz])=>[wx+box[0]+vx*(box[3]-box[0]),y+box[1]+vy*(box[4]-box[1]),wz+box[2]+vz*(box[5]-box[2])]);

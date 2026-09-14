@@ -1,5 +1,5 @@
-import {B,BLOCKS,solid} from './blocks.js?v=13';
-import {newStack} from './inventory.js?v=13';
+import {B,BLOCKS,solid} from './blocks.js?v=14';
+import {newStack} from './inventory.js?v=14';
 import * as THREE from 'three';
 
 export const cropIds=[B.WHEAT,B.CARROTS];
@@ -18,7 +18,7 @@ export class Farming {
    if(solid(above)||moisture===0&&!cropIds.includes(above)){w.set(x,y,z,B.DIRT);continue;}
    if(moisture!==state.moisture)w.setState(x,y,z,{...state,moisture});
   }
-  for(const[k,age]of [...w.crops]){const[x,y,z]=k.split(',').map(Number),id=w.get(x,y,z);if(!cropIds.includes(id)){w.crops.delete(k);continue;}if(w.get(x,y-1,z)!==B.FARMLAND){w.set(x,y,z,0);this.a.dropItem(newStack(id===B.CARROTS?'carrot':'seed'),new THREE.Vector3(x,y,z));continue;}if(age>=120||!this.lit(x,y,z))continue;
+  for(const[k,age]of [...w.crops]){const[x,y,z]=k.split(',').map(Number),id=w.get(x,y,z);if(!cropIds.includes(id)){w.crops.delete(k);continue;}if(w.get(x,y-1,z)!==B.FARMLAND){w.set(x,y,z,0);this.a.dropItem(newStack(id===B.CARROTS?'carrot':'seed'),new THREE.Vector3(x+.5,y,z+.5));continue;}if(age>=120||!this.lit(x,y,z))continue;
    const wet=(w.stateAt(x,y-1,z).moisture??7)>0,next=Math.min(120,age+elapsed*(wet?1:.3));w.crops.set(k,next);if(cropStage(next)!==cropStage(age))w.dirty.add(w.key(Math.floor(x/16),Math.floor(z/16)));
   }
  }

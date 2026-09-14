@@ -1,7 +1,7 @@
-import {airUniforms,airGLSL} from './atmosphere.js?v=13';
-import {horizonUniforms,horizonGLSL} from './horizon.js?v=13';
+import {airUniforms,airGLSL} from './atmosphere.js?v=14';
+import {horizonUniforms,horizonGLSL} from './horizon.js?v=14';
 import * as THREE from 'three';
-import {SEA} from './world.js?v=13';
+import {SEA} from './world.js?v=14';
 
 export function waterMaterial(){
  return new THREE.ShaderMaterial({transparent:true,depthWrite:true,side:THREE.DoubleSide,uniforms:{...airUniforms,...horizonUniforms,
@@ -66,9 +66,9 @@ export class OceanRenderer{
   const {renderer:r,scene:s,camera:c,material:m,sky}=this,u=m.uniforms;
   r.getDrawingBufferSize(this.size);if(this.width!==this.size.x||this.height!==this.size.y){this.width=this.size.x;this.height=this.size.y;this.color.setSize(Math.max(1,Math.floor(this.width*.75)),Math.max(1,Math.floor(this.height*.75)));this.output.setSize(this.width,this.height);}
   u.size.value.copy(this.size);u.waterTime.value=time;u.wind.value=sky.wind.length();u.daylight.value=sky.daylight;u.rain.value=sky.rainAmount;u.sunDirection.value.copy(sky.sunDirection);u.skyTop.value.copy(sky.skyMat.uniforms.topColor.value);u.skyBottom.value.copy(sky.skyMat.uniforms.bottomColor.value);u.fogColor.value.copy(s.fog.color);u.fogNear.value=s.fog.near;u.fogFar.value=s.fog.far;u.near.value=c.near;u.far.value=c.far;
-  const waters=[];s.traverse(o=>{if(o.isMesh&&o.material===m&&o.visible){waters.push(o);o.visible=false;}});
+  const overlays=[];s.traverse(o=>{if(o.visible&&o.userData.interactionOverlay)overlays.push(o);});const waters=[];s.traverse(o=>{if(o.isMesh&&o.material===m&&o.visible){waters.push(o);o.visible=false;}});
   if(!waters.length){const target=r.getRenderTarget();r.setRenderTarget(this.output);r.render(s,c);r.setRenderTarget(target);r.render(this.postScene,this.postCamera);return;}
-  const oldTarget=r.getRenderTarget(),oldClip=r.clippingPlanes,shadowUpdate=r.shadowMap.autoUpdate;
+  for(const o of overlays)o.visible=false;const oldTarget=r.getRenderTarget(),oldClip=r.clippingPlanes,shadowUpdate=r.shadowMap.autoUpdate;
   const rainBefore=sky.rain.visible,skyParts=[sky.dome,sky.clouds,sky.stars,sky.sun,sky.moon],skyVisibility=skyParts.map(o=>o.visible),airEnabled=airUniforms.airEnabled.value,clearAlpha=r.getClearAlpha();r.getClearColor(this.captureClear);sky.rain.visible=false;airUniforms.airEnabled.value=0;
   if(sky.immersion>0){sky.dome.visible=sky.clouds.visible=sky.stars.visible=true;sky.sun.visible=sky.airSunVisible;sky.moon.visible=sky.airMoonVisible;r.setClearColor(sky.skyMat.uniforms.bottomColor.value);}
   try{r.setRenderTarget(this.color);r.render(s,c);}finally{airUniforms.airEnabled.value=airEnabled;sky.rain.visible=rainBefore;skyParts.forEach((o,i)=>o.visible=skyVisibility[i]);r.setClearColor(this.captureClear,clearAlpha);}r.shadowMap.autoUpdate=false;
@@ -79,7 +79,7 @@ export class OceanRenderer{
     u.reflectionMatrix.value.copy(this.bias).multiply(mc.projectionMatrix).multiply(mc.matrixWorldInverse);
    }u.hasReflection.value=1;
   }
-  r.clippingPlanes=oldClip;r.setRenderTarget(this.output);for(const o of waters)o.visible=true;r.render(s,c);r.setRenderTarget(oldTarget);r.render(this.postScene,this.postCamera);r.shadowMap.autoUpdate=shadowUpdate;
+  r.clippingPlanes=oldClip;r.setRenderTarget(this.output);for(const o of waters)o.visible=true;for(const o of overlays)o.visible=true;r.render(s,c);r.setRenderTarget(oldTarget);r.render(this.postScene,this.postCamera);r.shadowMap.autoUpdate=shadowUpdate;
  }
  dispose(){this.color.dispose();this.mirror.dispose();this.output.dispose();this.postMaterial.dispose();}
 }

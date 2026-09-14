@@ -73,6 +73,12 @@ Camera immersion follows the visible source/flowing water surface. Looking up fr
 
 ## Feel and presentation
 
+Ladders stop when you hold Shift, including while pressing forward; releasing the controls lets you slide down at a bounded speed. Mining progress restarts when you change tools, hotbar slots, block types or block shape state. Target outlines and cracks follow complete stairs, fences and other partial shapes, with contrast adjusted for sheltered areas.
+
+Dropped items collide independently along each axis, settle on slabs, and float at the actual water surface. Solid walls block collection; a full inventory leaves the item in the world. Q tosses one item in the direction you are looking, with the spawn kept clear of nearby walls. Drops retain their stack, durability, age and velocity in saves.
+
+Direct sunlight fades before its shadows switch off at twilight. Nearby torch lights are chosen by full three-dimensional distance so a light in a cave takes priority over distant lights overhead. Dropped items receive local lighting and shadows.
+
 Held items ease into view, respond subtly to turning and sprinting, and settle after a landing. Material footsteps and landing sounds distinguish wood, stone, grass and loose ground. Hand lighting adapts smoothly between daylight and shelter. Core movement and combat timings remain the same.
 
 Creature sounds have stereo direction, distance falloff and wall occlusion. Outdoor birds fade at night and under cover; wind, rain, nearby water and underwater sound share a smooth ambience mix. Entering water produces a short splash. Optional music and ambient recordings follow the master volume.
