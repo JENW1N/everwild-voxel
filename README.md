@@ -6,17 +6,32 @@ A browser voxel game with shared survival, Skywars and Spleef, plus the existing
 
 Online: https://everwild-voxel-jluke.jenwin2.chatgpt.site — access follows the site's current sharing settings.
 
-For the multiplayer source package, use Node.js 24 or newer and pnpm: run `pnpm install`, then `pnpm dev`, and open http://127.0.0.1:4173. Keep the server running. Its sign-in screen is explicitly a loopback-only development identity fixture, with SQLite and skin storage under `.local/`. Production uses Sites sign-in, D1 and R2. The older standalone game archive remains a single-player package.
+## Run or deploy
+
+The complete client, bundled assets, authoritative multiplayer server, database migrations, and tests are in this repository. [Deploy on Replit](REPLIT.md) with one Reserved VM and persistent PostgreSQL.
+
+For local play, install Node.js 24+, then run:
+
+```sh
+npx --yes pnpm@11.19.0 install --frozen-lockfile
+node scripts/serve-production.mjs
+```
+
+Open **http://localhost:3000**, choose Multiplayer, create an account, then choose your player name. Local worlds and accounts save under `.local/portable/`. Use `pnpm test` to run regression tests. `pnpm dev` enables automatic restarts. The optional `pnpm dev:sites` adapter on port4173 is a loopback-only fixture for the separate Sites identity integration.
 
 ## Multiplayer
 
-Choose **Multiplayer**, sign in with ChatGPT, and create a profile. Names are permanent, case-insensitive and unique across the three rooms. A duplicate name shows available alternatives. Presets include Classic, Herobrine, Ranger, Arctic, Ember and Violet; custom PNG skins accept the Classic/wide 64×64 or legacy 64×32 layout (64 KB maximum). The unique profile named **jenwin** has administrator controls.
+Choose **Multiplayer**, sign in or create an account, and create a profile. The existing Sites-hosted version uses ChatGPT sign-in; the standalone/Replit server uses its own accounts. Names are permanent, case-insensitive and unique across the three rooms. A duplicate name shows available alternatives. Presets include Classic, Herobrine, Ranger, Arctic, Ember and Violet; custom PNG skins accept the Classic/wide 64×64 or legacy 64×32 layout (64 KB maximum). On the standalone server, the optional `ADMIN_ACCOUNT_ID` setting grants administrator controls to an account UUID. Player names never grant those privileges. The existing Sites integration retains its original owner rules.
 
 - **Everwild SMP:** shared mainland terrain, saved inventories/builds/chests, crafting and smelting, PvP, armor, shields, bows, food, item drops and bed respawns. Overworld, Nether and End share persistent progression.
-- **Skywars:** wait in the courtyard lobby. Jenwin starts a round with at least two players, and everyone present enters an island arena with supplies and shared chest loot. Last living contender wins. Late arrivals wait for the next round.
+- **Skywars:** wait in the courtyard lobby. Rounds start automatically with at least two players, and everyone present enters an island arena with supplies and shared chest loot. Last living contender wins. Late arrivals spectate the current round.
 - **Spleef:** an explorable waiting lobby and three snow floors. Break the floor beneath opponents; player damage and building are disabled. Last survivor wins.
 
-Both minigames wait for jenwin to start or return everyone to the lobby. Layouts scale to the current roster; the configured limit is 64 players per room. Live browser testing uses two simultaneous players; 64-client performance has not been load-tested. Tab shows the player list and Escape opens the server menu. The world continues while menus are open.
+Both minigames start a **2-minute countdown with 2–3 players**. At **4 or more**, the remaining countdown shortens to **at most 30 seconds** and never extends an already shorter deadline. Fewer than 2 cancels it. After a win or draw, everyone returns to the lobby after 15 seconds and another countdown begins.
+
+Eliminated players and late arrivals automatically spectate. Follow a live player, move the mouse to orbit, press **[ / ]** to switch players, or **V** for free camera. Free camera uses WASD, Space to rise, Shift to descend, and Ctrl for faster flight. Onscreen controls also switch cameras. If a followed player dies or leaves, the camera selects another contender. Spectators cannot damage players, mine, build, or move inventory. They enter the next round normally.
+
+The standalone server runs a 20 Hz authoritative room clock over a persistent WebSocket connection, with input prediction, remote-player interpolation, and HTTP reconnect fallback. Nearby terrain edits are cached independently so distant players do not load the area between them. Tab shows the player list and Escape opens the server menu. The world continues while menus are open. Layouts scale with the roster; the configured room cap is 64, but 64-player performance has not been verified.
 
 Hold right-click to draw a bow and release to shoot. Face an attack while holding a shield in either hand to block it; axes temporarily disable shields. Ender pearls teleport to a clear supported landing and cost health. Shift-click transfers inventory stacks into an open chest or furnace, or equips armor when no container is open. Right-click beds sets an Overworld respawn point. Space rises in water and climbs supported banks; Shift dives.
 

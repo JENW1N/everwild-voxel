@@ -5,3 +5,8 @@ dist/client/
 dist/server/
 dist/.openai/
 
+
+.env
+.env.*
+!.env.example
+*.log

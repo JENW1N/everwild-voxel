@@ -1,4 +1,4 @@
-import { B } from './blocks.js?v=18';
+import { B } from './blocks.js?v=19';
 export const SERVER_RULES = {
   smp: { id:'smp', name:'Everwild SMP', mode:'smp', description:'A shared survival world. Build, explore, and take on the dragon together.', capacity:64, seed:873204 },
   skywars: { id:'skywars', name:'Skywars', mode:'skywars', description:'Loot your island. Bridge to the center. Last player standing wins.', capacity:64, seed:732410 },

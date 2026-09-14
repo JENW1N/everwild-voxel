@@ -38,12 +38,12 @@ test('skin uploads validate actual PNG data and persist bytes',async()=>{const f
   for(const height of [32,64]){const bytes=png(64,height);const result=await f.call('skin','profile/skin',bytes);assert.equal(result.status,200,JSON.stringify(result.data));assert.equal(result.data.profile.skin,'custom');const response=await worker.fetch(new Request('https://game.test'+result.data.profile.skinUrl),f.env);assert.equal(response.status,200);assert.deepEqual(new Uint8Array(await response.arrayBuffer()),new Uint8Array(bytes));}
 }finally{f.env.close();}});
 
-test('only admin starts rounds, all present players enter, late joiners stay in lobby',async()=>{const f=await fixture();try{await f.profile('admin','jenwin');await f.profile('p2','Second');await f.profile('p3','Third');await f.profile('late','LatePlayer');const admin=await f.join('admin','skywars');
+test('only admin starts rounds, all present players enter, late joiners spectate the arena',async()=>{const f=await fixture();try{await f.profile('admin','jenwin');await f.profile('p2','Second');await f.profile('p3','Third');await f.profile('late','LatePlayer');const admin=await f.join('admin','skywars');
   let result=await f.call('admin','servers/skywars/tick',tick(admin,1,[{type:'start'}]));assert.equal(result.data.actions[0].ok,false);assert.equal(result.data.server.phase,'lobby');
   const p2=await f.join('p2','skywars'),p3=await f.join('p3','skywars');
-  result=await f.call('p2','servers/skywars/tick',tick(p2,1,[{type:'start'}]));assert.equal(result.data.actions[0].ok,false);assert.match(result.data.actions[0].message,/jenwin/);
+  result=await f.call('p2','servers/skywars/tick',tick(p2,1,[{type:'start'}]));assert.equal(result.data.actions[0].ok,false);assert.match(result.data.actions[0].message,/administrator/);
   result=await f.call('admin','servers/skywars/tick',tick(admin,2,[{type:'start'}]));assert.equal(result.data.server.phase,'playing');assert.equal(result.data.server.roster,3);assert.equal(result.data.self.dimension,'skywars');assert.ok(result.data.players.every(p=>p.dimension==='skywars'));
-  const late=await f.join('late','skywars');assert.equal(late.self.dimension,'lobby');assert.equal(late.self.spectator,true);
+  const late=await f.join('late','skywars');assert.equal(late.self.dimension,'skywars');assert.equal(late.self.spectator,true);assert.equal(late.self.alive,false);
   const oldEpoch=await f.call('p3','servers/skywars/tick',tick(p3,1,[{type:'drop'}]));assert.equal(oldEpoch.data.actions[0].ok,false);
   const reset=await f.call('admin','servers/skywars/tick',tick({...admin,self:result.data.self},3,[{type:'reset'}]));assert.equal(reset.data.server.phase,'lobby');assert.ok(reset.data.players.every(p=>p.dimension==='lobby'));
 }finally{f.env.close();}});

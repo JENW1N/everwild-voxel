@@ -1,0 +1,28 @@
+name: Verify game
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: everwild
+          POSTGRES_PASSWORD: test-only-password
+          POSTGRES_DB: everwild_tests
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U everwild -d everwild_tests"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npx --yes pnpm@11.19.0 install --frozen-lockfile
+      - run: npx --yes pnpm@11.19.0 test
+        env:
+          PORTABLE_TEST_DATABASE_URL: postgresql://everwild:test-only-password@localhost:5432/everwild_tests
+      - run: npx --yes pnpm@11.19.0 build

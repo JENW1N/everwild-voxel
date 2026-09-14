@@ -1,7 +1,7 @@
-import {B,BLOCKS} from './blocks.js?v=18';
-import {hash,SEA,HEIGHT} from './world.js?v=18';
-import {TidelandsTerrain} from './tidelands.js?v=18';
-import {protectedArea} from './exploration.js?v=18';
+import {B,BLOCKS} from './blocks.js?v=19';
+import {hash,SEA,HEIGHT} from './world.js?v=19';
+import {TidelandsTerrain} from './tidelands.js?v=19';
+import {protectedArea} from './exploration.js?v=19';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);},mix=(a,b,t)=>a+(b-a)*t;
 
 // Independent generator version: old saves continue to use their original terrain.

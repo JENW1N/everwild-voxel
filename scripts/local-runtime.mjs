@@ -2,7 +2,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdir, readFile, writeFile, readdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 
-// Development/test adapter only. Production uses Sites-managed D1 and R2.
+// Shared SQLite adapter: disk for development, memory for the portable PostgreSQL projection.
+// The Sites Worker receives managed D1/R2 bindings directly.
 export async function localEnvironment(directory, { memory=false }={}) {
   await mkdir(directory,{recursive:true});
   const sqlite = new DatabaseSync(memory?':memory:':path.join(directory,'world.sqlite'));

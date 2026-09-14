@@ -1,0 +1,11 @@
+entrypoint = "scripts/serve-production.mjs"
+modules = ["nodejs-24"]
+run = ["node", "scripts/serve-production.mjs"]
+
+[deployment]
+build = "npx --yes pnpm@11.19.0 install --frozen-lockfile && npx --yes pnpm@11.19.0 run build"
+run = ["env", "NODE_ENV=production", "node", "scripts/serve-production.mjs"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80

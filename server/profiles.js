@@ -3,29 +3,29 @@ import { HttpError, requireIdentity, readJson, readLimited } from './http.js';
 
 export const SKINS = ['classic', 'herobrine', 'ranger', 'arctic', 'ember', 'violet'];
 export function publicProfile(p) {
-  return { id: p.id, name: p.name, admin: p.name_key === 'jenwin', skin: p.skin, skinUrl: p.skin_key ? '/api/skins/' + encodeURIComponent(p.skin_key) : null };
+  return { id: p.id, name: p.name, admin: typeof p.admin==='boolean'?p.admin:p.name_key === 'jenwin', skin: p.skin, skinUrl: p.skin_key ? '/api/skins/' + encodeURIComponent(p.skin_key) : null };
 }
 export async function profileFor(request, env, required = true) {
   const id = requireIdentity(request);
   const p = await first(env,'SELECT * FROM profiles WHERE user_id = ?',id);
   if (!p && required) throw new HttpError(409, 'Choose your player name first.', { needsProfile: true });
-  return p;
+  return p&&env.PORTABLE_AUTH?{...p,admin:p.user_id===env.ADMIN_USER_ID?.()}:p;
 }
 export async function createProfile(request, env) {
   const userId = requireIdentity(request);
   const data = await readJson(request, 1024);
   const existing = await first(env,'SELECT * FROM profiles WHERE user_id = ?',userId);
-  if (existing) return publicProfile(existing);
+  if (existing) return publicProfile(env.PORTABLE_AUTH?{...existing,admin:existing.user_id===env.ADMIN_USER_ID?.()}:existing);
   const name = typeof data.name === 'string' ? data.name.trim() : '';
   if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) throw new HttpError(400, 'Use 3–16 letters, numbers, or underscores.');
   const p = { id: crypto.randomUUID(), user_id: userId, name, name_key: name.toLowerCase(), skin: SKINS.includes(data.skin) ? data.skin : 'classic', skin_key: null };
-  const now = Date.now();
+  if(env.PORTABLE_AUTH)p.admin=userId===env.ADMIN_USER_ID?.();const now = Date.now();
   try {
     await run(env,'INSERT INTO profiles (id,user_id,name,name_key,skin,created_at,updated_at) VALUES (?,?,?,?,?,?,?)',p.id, userId, name, p.name_key, p.skin, now, now);
   } catch (error) {
     // The database unique indexes, not a preflight query, arbitrate concurrent claims.
     const owned = await first(env,'SELECT * FROM profiles WHERE user_id = ?',userId);
-    if (owned) return publicProfile(owned);
+    if (owned) return publicProfile(env.PORTABLE_AUTH?{...owned,admin:owned.user_id===env.ADMIN_USER_ID?.()}:owned);
     const taken = await first(env,'SELECT id FROM profiles WHERE name_key = ?',p.name_key);
     if (!taken) throw error;
     const suggestions = [];

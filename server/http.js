@@ -12,7 +12,7 @@ export function identity(request) {
 }
 export function requireIdentity(request) {
   const id = identity(request);
-  if (!id) throw new HttpError(401, 'Sign in with ChatGPT to create a profile and join a server.');
+  if (!id) throw new HttpError(401, 'Sign in to create a profile and join a server.');
   return id;
 }
 export function requireSameOrigin(request) {

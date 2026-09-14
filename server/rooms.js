@@ -1,3 +1,4 @@
+import {editedWorld,invalidateWorlds} from './world-cache.js';
 import {recordExploration} from '../dist/exploration-journal.js';
 import {explorationProtection} from '../dist/exploration.js';
 import {interactBlock,placeBlock} from './building.js';
@@ -20,7 +21,7 @@ const freshInventory = mode => { const inv = new Inventory(); for (const [id,n] 
 function freshRoom(id) { return { id, mode:id, seed:SERVER_RULES[id].seed, phase:id==='smp'?'survival':'lobby', round:0, players:{}, roster:[], events:[], nextEvent:1, drops:[], winner:null, startedAt:0, time:0.28,timeOrigin:Date.now(),exploration:{revision:1,protected:{overworld:[],nether:[]}} }; }
 function event(state,type,data={}) { state.events.push({ id:state.nextEvent++, type, at:Date.now(), ...data }); if(state.events.length>80)state.events.shift(); }
 function live(player,now=Date.now()) { return now-player.seen<LIVE_MS; }
-function rosterAlive(state) { return state.roster.map(id=>state.players[id]).filter(p=>p&&p.alive&&live(p)); }
+function rosterAlive(state) { return state.roster.map(id=>state.players[id]).filter(p=>p&&p.alive&&!p.spectator&&live(p)); }
 function requireActive(state,p) { if (!p.alive || p.spectator || (state.mode!=='smp'&&state.phase!=='playing')) throw new HttpError(409,state.mode==='smp'?'Respawn to continue your adventure.':'Wait for the next round to play.'); }
 function makePlayer(profile, state, saved) {
   const p = { ...publicProfile(profile), x:8.5,y:55,z:8.5, yaw:0,pitch:0,dimension:state.mode==='smp'?'overworld':'lobby', health:20,food:20,oxygen:20,alive:true,spectator:false, inventory:freshInventory(state.mode==='smp'?'smp':'lobby'), seq:0,invRevision:0,seen:Date.now(),session:crypto.randomUUID(),blocking:false,attackAt:0,teleport:1,epoch:state.round,fallTop:0,lastGroundAt:Date.now(),airStartY:0 };
@@ -38,7 +39,9 @@ export async function listRooms(env) {
   return Object.values(SERVER_RULES).map(def=>{const r=stored[def.id];return{...def,players:r?Object.values(r.players).filter(p=>live(p)).length:0,phase:r?.phase||(def.mode==='smp'?'survival':'lobby'),round:r?.round||0};});
 }
 
-export async function transactRoom(env,id,operation) {
+const roomQueues=new WeakMap();
+export async function transactRoom(env,id,operation){let queues=roomQueues.get(env.DB);if(!queues)roomQueues.set(env.DB,queues=new Map());const previous=queues.get(id)||Promise.resolve();const next=previous.catch(()=>{}).then(()=>transactRoomInner(env,id,operation));queues.set(id,next);try{return await next;}catch(error){invalidateWorlds(env,id);throw error;}finally{if(queues.get(id)===next)queues.delete(id);}}
+async function transactRoomInner(env,id,operation) {
   if(!SERVER_RULES[id])throw new HttpError(404,'Server not found.');
   await run(env,'INSERT OR IGNORE INTO rooms (id,revision,commit_tag,data,updated_at) VALUES (?,0,?,?,?)',id,crypto.randomUUID(),JSON.stringify(freshRoom(id)),Date.now());
   for(let attempt=0;attempt<9;attempt++) {
@@ -50,11 +53,12 @@ export async function transactRoom(env,id,operation) {
     }
     for(const p of Object.values(state.players))if(Date.now()-p.seen>PAUSE_MS){expired.set(p.id,p);if(state.mode==='smp')pending.push(saveStatement(env,state,p,tag));delete state.players[p.id];}
     const result=await operation(state,row.revision+1,pending,tag,expired);
+    advanceMatch(env,state,pending,tag,Date.now());
     const update=statement(env,'UPDATE rooms SET revision=?,commit_tag=?,data=?,updated_at=? WHERE id=? AND revision=?',row.revision+1,tag,JSON.stringify(state),Date.now(),id,row.revision);
     // A unique commit tag guards every dependent write in the same atomic D1
     // batch. A losing compare-and-swap cannot write another player's inventory.
     const out=await env.DB.batch([update,...pending]);
-    if(out[0].meta.changes===1)return{state,revision:row.revision+1,result};
+    if(out[0].meta.changes===1)return{state,revision:row.revision+1,result};invalidateWorlds(env,id);
   }
   throw new HttpError(503,'The server is busy. Retrying is safe.');
 }
@@ -75,7 +79,7 @@ function dropStack(p,s,now){return {id:crypto.randomUUID(),item:s.id,count:s.cou
 function storeInv(p,inv) { p.inventory=inv.serialize();p.invRevision++; }
 function eliminate(state,p,reason,killer=null) {
   if(!p.alive)return;
-  p.health=0;p.alive=false;p.blocking=false;p.spectator=state.mode!=='smp';p.container=null;p.mining=null;p.bowAt=0;p.bowSlot=null;
+  p.health=0;p.alive=false;p.blocking=false;p.spectator=state.mode!=='smp';if(p.spectator)enterSpectator(state,p);p.container=null;p.mining=null;p.bowAt=0;p.bowSlot=null;
   if(state.mode==='smp') {
     for(const s of [...p.inventory.slots,...p.inventory.armor,...p.inventory.offhand,p.inventory.cursor,...p.inventory.grid])if(s)state.drops.push(dropStack(p,s,Date.now()));
     p.inventory=new Inventory().serialize();p.invRevision++;
@@ -85,7 +89,7 @@ function eliminate(state,p,reason,killer=null) {
 function settleRound(state) {
   if(state.mode==='smp'||state.phase!=='playing')return;
   const survivors=rosterAlive(state);
-  if(survivors.length<=1){state.phase='finished';state.winner=survivors[0]?.name||null;event(state,'round_end',{winner:state.winner});}
+  if(survivors.length<=1){state.phase='finished';state.winner=survivors[0]?.name||null;state.finishedAt=Date.now();event(state,'round_end',{winner:state.winner});}
 }
 function damage(state,p,amount,reason,killer) {
   const inv=invFor(p), armor=inv.armorPoints;
@@ -101,7 +105,8 @@ export async function joinRoom(env,id,profile) {
     const previous=state.players[profile.id]||(state.mode==='smp'?expired.get(profile.id):null);
     const saved=state.mode==='smp'?await first(env,'SELECT data FROM player_saves WHERE profile_id=? AND room_id=?',profile.id,id):null;
     const p=makePlayer(profile,state,previous||(saved?JSON.parse(saved.data):null));
-    if(previous&&state.mode!=='smp')Object.assign(p,{...previous,...publicProfile(profile),session:crypto.randomUUID(),seen:Date.now(),seq:0});
+    if(previous&&state.mode!=='smp'&&previous.round===state.round)Object.assign(p,{...previous,...publicProfile(profile),session:crypto.randomUUID(),seen:Date.now(),seq:0});
+    if(state.mode!=='smp'){p.round=state.round;if(state.phase==='playing'||state.phase==='finished'){if(!previous||!live(previous)||!state.roster.includes(p.id)||previous.round!==state.round||previous.spectator||!previous.alive)enterSpectator(state,p);}else{Object.assign(p,lobbySpawn());p.dimension='lobby';p.alive=true;p.spectator=false;p.inventory=new Inventory().serialize();}}
     if(state.mode==='smp'&&!previous&&!saved){const world=await terrain(env,state,p);p.y=world.surface(8,8);}
     state.players[p.id]=p;event(state,'join',{player:p.id,name:p.name});
     if(state.mode==='smp')pending.push(saveStatement(env,state,p,tag));
@@ -120,15 +125,13 @@ export async function actRoom(env,id,profile,body) {
     const now=Date.now(), dt=Math.min(.6,Math.max(.01,(now-p.seen)/1000));
     // One edited world per dimension is shared by physics, portals, and projectiles.
     // An arrow must not fall back to pristine terrain when its shooter is idle.
-    const points=[...Object.values(state.players).filter(q=>live(q,now)),...(state.progression?.arrows||[]),...Object.values(state.players).filter(q=>q.netherReturn).map(q=>({...q.netherReturn,dimension:'overworld'})),{dimension:'overworld',x:192,z:-192},{dimension:'nether',x:0,z:0},{dimension:'end',x:0,z:56}];
-    const dimensionWorlds=new Map();
-    await Promise.all([...new Set(points.map(q=>q.dimension))].map(async dimension=>{const group=points.filter(q=>q.dimension===dimension),w=new World(state.seed,REALMS[dimension]||3,{online:true,exploration:state.exploration,count:Math.max(2,state.roster.length),round:state.round}),range=state.mode==='smp'?96:16;const edits=await all(env,'SELECT x,y,z,block,state FROM world_blocks WHERE room_id=? AND dimension=? AND x BETWEEN ? AND ? AND z BETWEEN ? AND ?',state.id,dimension,Math.floor(Math.min(...group.map(q=>q.x)))-range,Math.ceil(Math.max(...group.map(q=>q.x)))+range,Math.floor(Math.min(...group.map(q=>q.z)))-range,Math.ceil(Math.max(...group.map(q=>q.z)))+range);for(const e of edits)w.set(e.x,e.y,e.z,e.block,true,e.state?JSON.parse(e.state):null);dimensionWorlds.set(dimension,w);}));
+    const dimensionWorlds=await roomWorlds(env,state,rev-1,now);
     const worldFor=q=>dimensionWorlds.get(q.dimension),world=worldFor(p);
-    const others=Object.values(state.players).filter(q=>q.id!==p.id&&q.alive&&live(q,now)&&now-(q.physicsAt||0)>=190);
+    const others=Object.values(state.players).filter(q=>q.id!==p.id&&q.alive&&!q.spectator&&live(q,now)&&now-(q.physicsAt||0)>=190);
     const worlds=others.map(worldFor);
     others.forEach((q,i)=>simulatePlayer(state,q,now-(q.inputAt||0)<500?q.lastInput:null,worlds[i],now));
     p.yaw=clamp(body.yaw,-100000,100000);p.pitch=clamp(body.pitch,-1.56,1.56);p.seen=now;p.seq=seq;p.skin=profile.skin;p.skinUrl=publicProfile(profile).skinUrl;
-    p.lastInput=body.epoch===p.epoch?sanitizeInput(body.input):null;p.inputAt=now;if(p.alive)simulatePlayer(state,p,p.lastInput,world,now);
+    p.lastInput=body.epoch===p.epoch?sanitizeInput(body.input):null;p.inputAt=now;if(p.alive&&!p.spectator)simulatePlayer(state,p,p.lastInput,world,now);
     p.yaw=clamp(body.yaw,-100000,100000);p.pitch=clamp(body.pitch,-1.56,1.56);
     p.inventory.selected=Math.floor(clamp(body.selected,0,8));if(p.mining){const m=p.mining,hit=world.ray({x:p.x,y:p.y+1.62,z:p.z},direction(p),5.2);if(body.mining===false||m.slot!==p.inventory.selected||!hit||hit.x!==m.x||hit.y!==m.y||hit.z!==m.z)p.mining=null;}
     if(p.container){try{const c=await loadContainer(env,state,p,p.container,world,now);p.container.data=c.data;p.container.revision=c.revision;if(p.container.kind==='furnace'){p.container.revision=rev;pending.push(writeContainer(env,state,p,p.container.position,c.data,rev,tag));}}catch{p.container=null;}}
@@ -171,28 +174,35 @@ function simulatePlayer(state,p,input,world,now) {
   if(!sim.health)eliminate(state,p,p.y<2?'the void':'the environment');else if(p.dimension==='lobby'){p.health=p.food=p.oxygen=20;}
 }
 
+
+function beginRound(env,state,start,now,pending,tag){const players=Object.values(state.players).filter(q=>live(q,now));if(start&&players.length<2)return false;state.countdownAt=null;state.finishedAt=null;invalidateWorlds(env,state.id);
+    state.round++;state.phase=start?'playing':'lobby';state.roster=start?players.map(q=>q.id):[];state.winner=null;state.startedAt=now;state.drops=[];delete state.progression;
+    pending.push(statement(env,'DELETE FROM world_blocks WHERE room_id=? AND EXISTS(SELECT 1 FROM rooms WHERE id=? AND commit_tag=?)',state.id,state.id,tag));
+    pending.push(statement(env,'DELETE FROM containers WHERE room_id=? AND EXISTS(SELECT 1 FROM rooms WHERE id=? AND commit_tag=?)',state.id,state.id,tag));
+    Object.values(state.players).forEach(q=>{const i=players.indexOf(q);Object.assign(q,start?arenaSpawn(state.mode,Math.max(0,i),players.length):lobbySpawn());q.dimension=start?state.mode:'lobby';q.health=20;q.food=20;q.oxygen=20;q.alive=true;q.spectator=start&&i<0;q.alive=!q.spectator;q.blocking=false;q.container=null;q.mining=null;q.bowAt=0;q.bowSlot=null;q.portalSince=0;q.portalAfter=0;q.inventory=start?freshInventory(state.mode):new Inventory().serialize();q.invRevision++;q.epoch=(q.epoch||0)+1;q.round=state.round;q.teleport++;q.fallTop=q.y;q.airStartY=q.y;q.lastGroundAt=now;q.vx=q.vy=q.vz=0;q.physics={fallStart:q.y};q.physicsAt=now;q.physicsRemainder=0;});
+    event(state,start?'round_start':'lobby',{round:state.round,players:players.length});
+return true;}
+function advanceMatch(env,state,pending,tag,now){if(state.mode==='smp')return;for(const p of Object.values(state.players))if(p.spectator&&p.spectating!==null&&!validSpectatorTarget(state,state.players[p.spectating]))p.spectating=rosterAlive(state)[0]?.id||null;settleRound(state);if(state.phase==='finished'){state.finishedAt??=now;if(now-state.finishedAt>=15000)beginRound(env,state,false,now,pending,tag);return;}if(state.phase!=='lobby')return;const count=Object.values(state.players).filter(q=>live(q,now)).length;if(count<2){state.countdownAt=null;return;}if(!state.countdownAt)state.countdownAt=now+(count>=4?30000:120000);else if(count>=4)state.countdownAt=Math.min(state.countdownAt,now+30000);if(now>=state.countdownAt)beginRound(env,state,true,now,pending,tag);}
+
 async function command(env,state,p,a,world,rev,pending,tag,now) {
   if(!a||typeof a.type!=='string')throw new HttpError(400,'Invalid action.');
   const ok=extra=>({id:a.id,ok:true,...extra});
   if(a.type==='leave') { if(state.mode==='smp')pending.push(saveStatement(env,state,p,tag));delete state.players[p.id];event(state,'leave',{player:p.id,name:p.name});settleRound(state);return ok(); }
   if(a.type==='start'||a.type==='reset') {
-    if(!p.admin)throw new HttpError(403,'Only jenwin can start or reset a game.');
+    if(!p.admin)throw new HttpError(403,'Only the server administrator can start or reset a game.');
     if(state.mode==='smp')throw new HttpError(400,'SMP is always open.');
     if(a.type==='start'&&state.phase==='playing')throw new HttpError(409,'A round is already running.');
-    const players=Object.values(state.players).filter(q=>live(q));
-    if(a.type==='start'&&players.length<2)throw new HttpError(409,'At least two players must be in the lobby.');
-    state.round++;state.phase=a.type==='start'?'playing':'lobby';state.roster=a.type==='start'?players.map(q=>q.id):[];state.winner=null;state.startedAt=now;state.drops=[];delete state.progression;
-    pending.push(statement(env,'DELETE FROM world_blocks WHERE room_id=? AND EXISTS(SELECT 1 FROM rooms WHERE id=? AND commit_tag=?)',state.id,state.id,tag));
-    pending.push(statement(env,'DELETE FROM containers WHERE room_id=? AND EXISTS(SELECT 1 FROM rooms WHERE id=? AND commit_tag=?)',state.id,state.id,tag));
-    players.forEach((q,i)=>{Object.assign(q,a.type==='start'?arenaSpawn(state.mode,i,players.length):lobbySpawn());q.dimension=a.type==='start'?state.mode:'lobby';q.health=20;q.food=20;q.oxygen=20;q.alive=true;q.spectator=false;q.blocking=false;q.container=null;q.mining=null;q.bowAt=0;q.bowSlot=null;q.portalSince=0;q.portalAfter=0;q.inventory=a.type==='start'?freshInventory(state.mode):new Inventory().serialize();q.invRevision++;q.epoch=state.round;q.teleport++;q.fallTop=q.y;q.airStartY=q.y;q.lastGroundAt=now;q.vx=q.vy=q.vz=0;q.physics={fallStart:q.y};q.physicsAt=now;q.physicsRemainder=0;});
-    event(state,a.type==='start'?'round_start':'lobby',{round:state.round,players:players.length});return ok();
+    if(a.type==='start'&&Object.values(state.players).filter(q=>live(q)).length<2)throw new HttpError(409,'At least two players must be in the lobby.');
+    beginRound(env,state,a.type==='start',now,pending,tag);return ok();
   }
   if(a.type==='respawn') {
     if(p.alive)throw new HttpError(409,'You are already alive.');
     if(state.mode==='smp'){p.dimension='overworld';const base=await terrain(env,state,{...p,x:p.spawn?.x??8.5,z:p.spawn?.z??8.5});const bed=p.spawn&&[B.BED,B.BED_HEAD].includes(base.get(...p.spawn.bed));const destination=bed&&safePortalExit(base,p.spawn)||{x:8.5,y:base.surface(8,8),z:8.5};Object.assign(p,{...destination,health:20,food:20,oxygen:20,alive:true,spectator:false});}
-    else{Object.assign(p,lobbySpawn());p.dimension='lobby';p.health=20;p.alive=true;p.spectator=state.phase==='playing';p.inventory=new Inventory().serialize();}
+    else{if(state.phase==='playing'||state.phase==='finished')enterSpectator(state,p);else{Object.assign(p,lobbySpawn());p.dimension='lobby';p.health=20;p.alive=true;p.spectator=false;}p.inventory=new Inventory().serialize();}
     p.epoch++;p.teleport++;p.vx=p.vy=p.vz=0;p.physics={fallStart:p.y};p.physicsAt=now;p.physicsRemainder=0;p.fallTop=p.y;p.lastGroundAt=now;p.airStartY=p.y;return ok();
   }
+  if(a.type==='spectate'){if(state.mode==='smp'||!p.spectator)throw new HttpError(403,'Spectating is unavailable.');if(a.target!==null&&!state.roster.includes(a.target))throw new HttpError(400,'Choose a player in this round.');const target=state.players[a.target];if(a.target!==null&&!validSpectatorTarget(state,target))throw new HttpError(409,'That player is no longer in the round.');p.spectating=target?.id||null;return ok();}
+  if(p.spectator&&a.type!=='respawn')throw new HttpError(403,'Spectators cannot interact with the match.');
   if(a.type==='inventory') {
     if(!p.alive)throw new HttpError(409,'Respawn before moving items.');
     if(a.revision!==p.invRevision)throw new HttpError(409,'Inventory changed. Try that move again.');
@@ -280,8 +290,27 @@ function nearBlock(world,p,id) { for(let x=Math.floor(p.x)-3;x<=p.x+3;x++)for(le
 export async function snapshot(env,result,profileId,query={}) {
   const {state,revision}=result,p=state.players[profileId];
   if(!p)return{left:true};
-  const radius=clamp(Number(query.radius)||112,32,160),cx=Math.floor(p.x/16),cz=Math.floor(p.z/16),sameArea=query.area?.cx===cx&&query.area?.cz===cz&&query.area?.radius===radius&&query.area?.dimension===p.dimension&&query.area?.round===state.round,after=sameArea?Math.max(0,finite(Number(query.after))):0;
+  const focus=p.spectator&&validSpectatorTarget(state,state.players[p.spectating])?state.players[p.spectating]:null,limit=80+Math.max(30,state.roster.length*3.4),free=p.spectator&&!focus&&Array.isArray(query.camera)?{x:clamp(query.camera[0],-limit,limit),z:clamp(query.camera[1],-limit,limit)}:null,view=focus||free||p;
+  const radius=clamp(Number(query.radius)||112,32,160),cx=Math.floor(view.x/16),cz=Math.floor(view.z/16),sameArea=query.area?.cx===cx&&query.area?.cz===cz&&query.area?.radius===radius&&query.area?.dimension===p.dimension&&query.area?.round===state.round,after=sameArea?Math.max(0,finite(Number(query.after))):0;
   const blocks=await all(env,'SELECT x,y,z,block,state,revision FROM world_blocks WHERE room_id=? AND dimension=? AND revision>? AND revision<=? AND x BETWEEN ? AND ? AND z BETWEEN ? AND ? ORDER BY revision,x,y,z LIMIT 8000',state.id,p.dimension,after,revision,cx*16-radius,cx*16+radius+15,cz*16-radius,cz*16+radius+15);
   const complete=blocks.length<8000;if(!complete){const tail=blocks.at(-1).revision;while(blocks.length&&blocks.at(-1).revision===tail)blocks.pop();}const through=complete?revision:(blocks.at(-1)?.revision||after);
-  return{server:{...SERVER_RULES[state.id],exploration:state.exploration,time:((Date.now()-(state.timeOrigin||Date.now()))/900000+.28)%1,phase:state.phase,round:state.round,roster:state.roster.length,winner:state.winner,startedAt:state.startedAt},revision,now:Date.now(),self:{...p,session:undefined},session:result.result?.session,actions:result.result?.actions||[],players:Object.values(state.players).filter(q=>q.id!==p.id&&live(q)).map(q=>({id:q.id,name:q.name,admin:q.admin,skin:q.skin,skinUrl:q.skinUrl,x:q.x,y:q.y,z:q.z,yaw:q.yaw,pitch:q.pitch,dimension:q.dimension,health:q.health,alive:q.alive,spectator:q.spectator,pose:q.pose,attackAt:q.attackAt,teleport:q.teleport})),blocks:blocks.map(b=>({...b,state:b.state?JSON.parse(b.state):null})),events:state.events.filter(e=>e.id>(Number(query.event)||0)),drops:state.drops.filter(d=>d.dimension===p.dimension),progression:state.progression?{...state.progression,mobs:state.progression.mobs.filter(m=>m.dimension===p.dimension),arrows:state.progression.arrows.filter(a=>a.dimension===p.dimension)}:null,area:{cx,cz,radius,after,complete,through}};
+  return{server:{...SERVER_RULES[state.id],exploration:state.exploration,time:((Date.now()-(state.timeOrigin||Date.now()))/900000+.28)%1,phase:state.phase,round:state.round,roster:state.roster.length,winner:state.winner,startedAt:state.startedAt,countdownAt:state.countdownAt||null,resetAt:state.phase==='finished'?(state.finishedAt||Date.now())+15000:null},revision,now:Date.now(),self:{...p,session:undefined},session:result.result?.session,actions:result.result?.actions||[],players:Object.values(state.players).filter(q=>q.id!==p.id&&live(q)).map(q=>({id:q.id,name:q.name,admin:q.admin,skin:q.skin,skinUrl:q.skinUrl,x:q.x,y:q.y,z:q.z,yaw:q.yaw,pitch:q.pitch,dimension:q.dimension,health:q.health,alive:q.alive,spectator:q.spectator,pose:q.pose,attackAt:q.attackAt,teleport:q.teleport})),blocks:blocks.map(b=>({...b,state:b.state?JSON.parse(b.state):null})),events:state.events.filter(e=>e.id>(Number(query.event)||0)),drops:state.drops.filter(d=>d.dimension===p.dimension),progression:state.progression?{...state.progression,mobs:state.progression.mobs.filter(m=>m.dimension===p.dimension),arrows:state.progression.arrows.filter(a=>a.dimension===p.dimension)}:null,area:{cx,cz,radius,after,complete,through}};
 }
+
+function enterSpectator(state,p){const target=rosterAlive(state).find(q=>q.id!==p.id);p.spectator=true;p.alive=false;p.health=0;p.dimension=state.mode;p.spectating=target?.id||null;Object.assign(p,target?{x:target.x,y:target.y+5,z:target.z}:arenaSpawn(state.mode,0,Math.max(2,state.roster.length)));p.vx=p.vy=p.vz=0;p.blocking=false;p.container=null;p.mining=null;p.bowAt=0;p.inventory=new Inventory().serialize();p.invRevision++;p.epoch++;p.teleport++;}
+
+async function roomWorlds(env,state,revision,now){
+ const points=[...Object.values(state.players).filter(q=>live(q,now)),...(state.progression?.arrows||[]),...(state.progression?.mobs||[]),...Object.values(state.players).filter(q=>q.netherReturn).map(q=>({...q.netherReturn,dimension:'overworld'})),...(state.mode==='smp'?[{dimension:'overworld',x:192,z:-192},{dimension:'nether',x:0,z:0},{dimension:'end',x:0,z:56}]:[])];
+ const worlds=new Map();await Promise.all([...new Set(points.map(q=>q.dimension))].map(async dimension=>worlds.set(dimension,await editedWorld(env,state,dimension,points.filter(q=>q.dimension===dimension),revision))));return worlds;
+}
+export async function pulseRoom(env,id){return transactRoom(env,id,async(state,rev,pending,tag)=>{
+ const now=Date.now(),players=Object.values(state.players).filter(q=>live(q,now));if(!players.length)return{};
+ const worlds=await roomWorlds(env,state,rev-1,now),worldFor=q=>worlds.get(q.dimension);
+ for(const p of players){if(p.alive&&!p.spectator){simulatePlayer(state,p,now-(p.inputAt||0)<500?p.lastInput:null,worldFor(p),now);if(state.mode==='smp')portalTick(state,p,worldFor(p),now,(type,data)=>event(state,type,data),worldFor);}}
+ advanceProgression(state,worldFor,now,makeProgressionOps(env,state,players[0],worldFor(players[0]),rev,pending,tag,now));state.drops=state.drops.filter(d=>now-d.at<300000);
+ if(state.mode==='smp')for(const p of players)if(now-(p.lastSaved||0)>5000){p.lastSaved=now;pending.push(saveStatement(env,state,p,tag));}
+ return{};
+});}
+
+function validSpectatorTarget(state,target){return !!target&&target.alive&&!target.spectator&&live(target)&&state.roster.includes(target.id)&&target.dimension===state.mode;}
+export async function socketSnapshot(env,id,profileId,session,query={}){const row=await first(env,'SELECT data,revision FROM rooms WHERE id=?',id);if(!row)throw new HttpError(404,'Room not found.');const state=JSON.parse(row.data);if(state.players[profileId]?.session!==session)throw new HttpError(409,'Your session ended.',{rejoin:true});return snapshot(env,{state,revision:row.revision},profileId,query);}

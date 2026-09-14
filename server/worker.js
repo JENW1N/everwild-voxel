@@ -12,7 +12,7 @@ export default {
       const route = url.pathname;
       if (route === '/api/profile' && request.method === 'GET') {
         const signedIn = !!identity(request), profile = signedIn ? await profileFor(request,env,false) : null;
-        return json({ signedIn, profile:profile?publicProfile(profile):null, skins:SKINS, signInUrl:'/signin-with-chatgpt?return_to=%2F%3Fmultiplayer%3D1' });
+        return json({ signedIn, profile:profile?publicProfile(profile):null, skins:SKINS, accountId:env.PORTABLE_AUTH?identity(request):undefined,authMode:env.PORTABLE_AUTH?'account':'chatgpt',realtime:env.REALTIME_ENDPOINT||null,signInUrl:env.PORTABLE_AUTH?null:'/signin-with-chatgpt?return_to=%2F%3Fmultiplayer%3D1' });
       }
       if (route === '/api/profile' && request.method === 'POST') return json({ profile:await createProfile(request,env) },201);
       if (route === '/api/profile/skin' && request.method === 'POST') return json({ profile:await setSkin(request,env) });

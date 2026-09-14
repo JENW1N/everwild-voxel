@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { playerModel,dressPlayer } from './pixel-ui.js?v=18';
-import { heldItem,disposeHeld } from './held-items.js?v=18';
-import { applySkin,disposeSkin } from './skins.js?v=18';
-import { ITEMS } from './blocks.js?v=18';
+import { playerModel,dressPlayer } from './pixel-ui.js?v=19';
+import { heldItem,disposeHeld } from './held-items.js?v=19';
+import { applySkin,disposeSkin } from './skins.js?v=19';
+import { ITEMS } from './blocks.js?v=19';
 
 export class RemotePlayers {
   constructor(a){this.a=a;this.players=new Map();}
@@ -14,7 +14,7 @@ export class RemotePlayers {
     }
   }
   nameTag(r,name,admin){const canvas=document.createElement('canvas');canvas.width=512;canvas.height=64;const c=canvas.getContext('2d');c.fillStyle='rgba(0,0,0,.48)';c.fillRect(0,0,512,64);c.fillStyle=admin?'#ffe184':'#ffffff';c.font='bold 32px monospace';c.textAlign='center';c.textBaseline='middle';c.fillText(name,256,33);const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;const material=new THREE.SpriteMaterial({map,depthTest:true,depthWrite:false,transparent:true});r.tag=new THREE.Sprite(material);r.tag.scale.set(2.5,.3125,1);r.tag.position.y=2.35;r.model.add(r.tag);}
-  update(dt){for(const r of this.players.values()){const p=r.data,d=r.model.userData;r.model.visible=p.dimension===this.a.online.dimension&&p.alive&&!p.spectator;if(!r.model.visible)continue;r.blend=Math.min(1,r.blend+dt/.2);const last=r.model.position.clone();r.model.position.lerpVectors(r.from,r.to,r.blend);const speed=r.model.position.distanceTo(last)/Math.max(.001,dt);r.walk+=speed*dt*3.2;r.model.rotation.y=THREE.MathUtils.lerp(r.model.rotation.y,r.model.rotation.y+Math.atan2(Math.sin(p.yaw+Math.PI-r.model.rotation.y),Math.cos(p.yaw+Math.PI-r.model.rotation.y)),1-Math.exp(-dt*14));d.head.rotation.x=-p.pitch;const move=Math.min(1,speed/3),swim=p.pose?.swimming,sneak=p.pose?.sneaking;
+  update(dt){for(const r of this.players.values()){const p=r.data,d=r.model.userData;r.model.visible=p.dimension===this.a.online.dimension&&p.alive&&!p.spectator;if(!r.model.visible)continue;r.blend=Math.min(1,r.blend+dt/(this.a.online.wsReady?.075:.14));const last=r.model.position.clone();r.model.position.lerpVectors(r.from,r.to,r.blend);const speed=r.model.position.distanceTo(last)/Math.max(.001,dt);r.walk+=speed*dt*3.2;r.model.rotation.y=THREE.MathUtils.lerp(r.model.rotation.y,r.model.rotation.y+Math.atan2(Math.sin(p.yaw+Math.PI-r.model.rotation.y),Math.cos(p.yaw+Math.PI-r.model.rotation.y)),1-Math.exp(-dt*14));d.head.rotation.x=-p.pitch;const move=Math.min(1,speed/3),swim=p.pose?.swimming,sneak=p.pose?.sneaking;
     d.body.rotation.x=swim?.3:sneak?.38:0;d.body.position.y=sneak?.64:.75;for(let i=0;i<2;i++){d.legs[i].rotation.x=Math.sin(r.walk+i*Math.PI)*.7*move;d.arms[i].rotation.x=-d.legs[i].rotation.x;d.arms[i].rotation.z=0;}
     const swingAge=(Date.now()-p.attackAt)/1000;if(swingAge<.3)d.arms[0].rotation.x=-Math.sin(swingAge/.3*Math.PI)*1.9;
     if(p.pose?.blocking){const arm=p.pose.offhand==='shield'?1:0;d.arms[arm].rotation.x=-1.3;d.arms[arm].rotation.z=arm?.35:-.35;}

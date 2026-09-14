@@ -1,21 +1,30 @@
 {
   "name": "everwild-voxel",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "dev": "node scripts/serve-online.mjs",
+    "dev": "node --watch scripts/serve-production.mjs",
     "db:generate": "drizzle-kit generate",
     "test:server": "node --test tests/server.test.mjs",
-    "test:exploration": "node --test tests/exploration.test.mjs"
+    "test:exploration": "node --test tests/exploration.test.mjs",
+    "start": "node scripts/serve-production.mjs",
+    "dev:sites": "node scripts/serve-online.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
-    "three": "0.186.0"
+    "pg": "^8.23.0",
+    "three": "0.186.0",
+    "ws": "^8.21.3"
   },
   "devDependencies": {
     "drizzle-kit": "0.31.10",
     "esbuild": "0.25.12"
-  }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.19.0"
 }
